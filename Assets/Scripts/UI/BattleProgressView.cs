@@ -46,11 +46,109 @@ namespace Poker_Card
         [SerializeField] private string _roundDigitSet = "라운드숫자";
         [SerializeField] private float _roundDigitGapCss = 8f;
 
+        [Header("라운드 왼쪽 메뉴 버튼 (프로토타입 b-menu: 48x42, 라운드 글자와 12px 간격, 1440 기준)")]
+        [SerializeField] private string _menuSkinPath = "컴포넌트/라운드표시";
+        [SerializeField] private float _menuWidthCss = 48f;
+        [SerializeField] private float _menuHeightCss = 42f;
+        [SerializeField] private float _menuGapCss = 12f;
+        [SerializeField] private float _menuShadowCss = 4f;
+        [SerializeField] private Color _menuColor = new Color(0.247f, 0.298f, 0.278f, 1f);
+        [SerializeField] private Color _menuShadowColor = new Color(0.133f, 0.165f, 0.153f, 1f);
+
+        // "로비로 나가기"는 홈 탭으로 어둡게 바뀌며 넘어간다.
+        [SerializeField] private string _lobbyTabId = "home";
+        [SerializeField] private float _leaveFadeSeconds = 0.35f;
+
         private RectTransform _roundDigits;
 
         private void Awake()
         {
             SkinSteps();
+            BuildMenuButton();
+        }
+
+        // 라운드 글자 자리 왼쪽 끝에 메뉴 버튼(☰)을 두고, 라운드 글자는 그만큼 오른쪽으로 민다. 누르면 설정 창이 뜬다.
+        private void BuildMenuButton()
+        {
+            if (_roundText == null)
+            {
+                return;
+            }
+
+            float s = RuneUiKit.Scale;
+            float width = _menuWidthCss * s;
+            float height = _menuHeightCss * s;
+            float shift = width + _menuGapCss * s;
+            var textRect = _roundText.rectTransform;
+            float left = textRect.anchoredPosition.x - textRect.sizeDelta.x * textRect.pivot.x;
+
+            var image = UiBuild.AddImage("MenuButton", (RectTransform)textRect.parent, _menuColor);
+            var rect = image.rectTransform;
+            rect.anchorMin = textRect.anchorMin;
+            rect.anchorMax = textRect.anchorMax;
+            rect.pivot = new Vector2(0f, 0.5f);
+            rect.sizeDelta = new Vector2(width, height);
+            rect.anchoredPosition = new Vector2(left, textRect.anchoredPosition.y + textRect.sizeDelta.y * (0.5f - textRect.pivot.y));
+
+            var sprite = RuneUiKit.LoadBoxSprite(_menuSkinPath, "b-menu_배경");
+            if (sprite != null)
+            {
+                image.sprite = sprite;
+                image.type = sprite.border != Vector4.zero ? Image.Type.Sliced : Image.Type.Simple;
+                image.color = Color.white;
+            }
+
+            var shadow = image.gameObject.AddComponent<Shadow>();
+            shadow.effectDistance = new Vector2(0f, -_menuShadowCss * s);
+            shadow.effectColor = _menuShadowColor;
+            AddMenuGlyph(rect);
+
+            var button = image.gameObject.AddComponent<Button>();
+            UiBuild.SetButtonColors(button, Color.white);
+            var canvas = _roundText.canvas != null ? _roundText.canvas.rootCanvas : null;
+            var font = _roundText.font;
+
+            // 항복은 전투 진행을 맡은 컨트롤러가 처리한다. 씬에 하나뿐이라 시작할 때 한 번 찾아 둔다.
+            var controller = FindAnyObjectByType<BattleController>();
+            button.onClick.AddListener(() =>
+            {
+                if (canvas == null)
+                {
+                    return;
+                }
+
+                var root = (RectTransform)canvas.transform;
+                bool canSurrender = controller != null && controller.CanSurrender;
+                UiSettingsWindow.OpenBattleMenu(root, font, canSurrender,
+                    () => controller?.Surrender(),
+                    () => UiScreenFade.Create(root, _leaveFadeSeconds).GoTo(UiLobbyChrome.GetSceneName(_lobbyTabId)));
+            });
+
+            // 왼쪽 끝만 버튼만큼 오른쪽으로 옮기고 오른쪽 끝은 그대로 둔다.
+            textRect.anchoredPosition += new Vector2(shift * (1f - textRect.pivot.x), 0f);
+            textRect.sizeDelta -= new Vector2(shift, 0f);
+        }
+
+        // 에셋의 ☰ 글자 그림을 버튼 안 같은 자리에 놓는다(기본 글꼴에는 ☰가 없다).
+        private void AddMenuGlyph(RectTransform button)
+        {
+            var layers = RuneUiKit.GetLayerRects(_menuSkinPath, "b-menu_글자");
+            var sprite = layers.Count > 0 ? RuneUiKit.LoadLayerFile(_menuSkinPath, layers[0].File) : null;
+            if (sprite == null)
+            {
+                return;
+            }
+
+            float s = RuneUiKit.Scale;
+            var image = layers[0].Image;
+            var box = layers[0].Box;
+            var glyph = UiBuild.AddImage("Glyph", button, Color.white);
+            glyph.sprite = sprite;
+            glyph.raycastTarget = false;
+            var rect = glyph.rectTransform;
+            rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(0f, 1f);
+            rect.anchoredPosition = new Vector2(image.x - box.x, -(image.y - box.y)) * s;
+            rect.sizeDelta = image.size * s;
         }
 
         // 라운드 숫자만 에셋 글자 그림으로 그린다. "ROUND" 글자는 그대로 두고 그 오른쪽에 숫자를 붙인다.

@@ -53,6 +53,10 @@ namespace Poker_Card
         private bool IsPunching => _punchTime < _punchDuration;
         private bool IsBannerShowing => _bannerTime < _bannerTotal;
 
+        // 설정 창의 "화면 흔들림·섬광" 선택을 씬 값에 곱하고 더한다. 씬에서 끈 경우(0)는 설정과 상관없이 꺼진 채로 둔다.
+        private float ShakeScale => _shakeScale * Core.GameFxSettings.ShakeScale;
+        private bool FlashLow => _flashLow || Core.GameFxSettings.FlashLow;
+
         private void Awake()
         {
             _flashTime = _flashDuration = 0f;
@@ -72,7 +76,7 @@ namespace Poker_Card
         public void Flash(Color color, float opacity, float duration)
         {
             // 섬광 줄이기: 약하고 느리게 보여 눈이 덜 부시게 한다.
-            if (_flashLow)
+            if (FlashLow)
             {
                 opacity = Mathf.Min(opacity * _lowFlashOpacityFactor, _lowFlashOpacityLimit);
                 duration *= _lowFlashSlowFactor;
@@ -87,7 +91,7 @@ namespace Poker_Card
 
         public void Shake(float power)
         {
-            if (_shakeScale <= 0f)
+            if (ShakeScale <= 0f)
             {
                 return;
             }
@@ -100,7 +104,7 @@ namespace Poker_Card
 
         public void Punch(float scale)
         {
-            if (_shakeScale <= 0f)
+            if (ShakeScale <= 0f)
             {
                 return;
             }
@@ -163,8 +167,8 @@ namespace Poker_Card
 
             _shakeTime += dt;
             float decay = 1f - Mathf.Clamp01(_shakeTime / _shakeDuration);
-            float amplitude = _shakeAmplitude * _shakePower * _shakeScale * decay;
-            float rotation = _shakeRotationDegrees * _shakePower * _shakeScale * decay;
+            float amplitude = _shakeAmplitude * _shakePower * ShakeScale * decay;
+            float rotation = _shakeRotationDegrees * _shakePower * ShakeScale * decay;
             _shakeTarget.anchoredPosition = new Vector2(Random.Range(-1f, 1f), Random.Range(-1f, 1f)) * amplitude;
             _shakeTarget.localRotation = Quaternion.Euler(0f, 0f, Random.Range(-1f, 1f) * rotation);
         }

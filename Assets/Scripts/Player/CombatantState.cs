@@ -106,6 +106,13 @@ namespace Effect_Card
             }
         }
 
+        // 항복: 맞은 것이 아니므로 피해 알림(HpLost) 없이 HP만 0으로 만든다. 불사도 발동하지 않는다.
+        public void Surrender()
+        {
+            Hp = 0;
+            Changed?.Invoke();
+        }
+
         public void SetImmune(bool value)
         {
             IsImmune = value;

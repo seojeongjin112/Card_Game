@@ -41,6 +41,14 @@ namespace Poker_Card
         [SerializeField] private float _hpDelay = 0.85f;
         [SerializeField] private Vector2 _buttonSize = new Vector2(360f, 80f);
         [SerializeField] private float _buttonY = -250f;
+
+        // 새 게임 왼쪽에 놓는 "로비로 가기" 버튼(회색). 두 버튼을 가운데에 나란히 둔다.
+        [SerializeField] private Vector2 _lobbyButtonSize = new Vector2(280f, 80f);
+        [SerializeField] private float _buttonGap = 24f;
+        [SerializeField] private string _lobbySkinPath = "컴포넌트/설정_창";
+        [SerializeField] private string _lobbySkinLayer = "051_3_stReset_btn_배경";
+        [SerializeField] private Color _lobbyButtonColor = new Color(0.247f, 0.298f, 0.278f, 1f);
+        [SerializeField] private Color _lobbyButtonShadow = new Color(0.133f, 0.165f, 0.153f, 1f);
         [SerializeField] private float _buttonDelay = 1f;
         [SerializeField] private Color _buttonColor = new Color(0.96f, 0.38f, 0.27f, 1f);
         [SerializeField] private int _buttonFontSize = 32;
@@ -70,6 +78,8 @@ namespace Poker_Card
         private Text _hp;
         private Button _button;
         private CanvasGroup _buttonGroup;
+        private Button _lobbyButton;
+        private CanvasGroup _lobbyGroup;
         private Font _font;
         private Sprite _raySprite;
         private float _clock = -1f;
@@ -100,6 +110,31 @@ namespace Poker_Card
             _button.onClick.RemoveAllListeners();
             _button.onClick.AddListener(() => action());
             _button.GetComponentInChildren<Text>().text = label;
+        }
+
+        // 로비로 가는 방법을 받으면 새 게임 왼쪽에 버튼이 생긴다. 받지 않으면 새 게임 하나만 가운데에 둔다.
+        public void SetLobbyAction(Action action, string label)
+        {
+            _lobbyButton.onClick.RemoveAllListeners();
+            _lobbyButton.onClick.AddListener(() => action());
+            _lobbyButton.GetComponentInChildren<Text>().text = label;
+            _lobbyButton.gameObject.SetActive(true);
+            LayoutButtons();
+        }
+
+        private void LayoutButtons()
+        {
+            var main = (RectTransform)_button.transform;
+            if (!_lobbyButton.gameObject.activeSelf)
+            {
+                main.anchoredPosition = new Vector2(0f, _buttonY);
+                return;
+            }
+
+            float total = _lobbyButtonSize.x + _buttonGap + _buttonSize.x;
+            float left = -total * 0.5f;
+            ((RectTransform)_lobbyButton.transform).anchoredPosition = new Vector2(left + _lobbyButtonSize.x * 0.5f, _buttonY);
+            main.anchoredPosition = new Vector2(left + _lobbyButtonSize.x + _buttonGap + _buttonSize.x * 0.5f, _buttonY);
         }
 
         public void Show(bool win, int round, int myHp, int enemyHp, string winFormat, string loseFormat, string hpFormat)
@@ -179,6 +214,39 @@ namespace Poker_Card
             var label = AddText("Label", Vector2.zero, _buttonSize, _buttonFontSize, Color.white, FontStyle.Bold);
             label.transform.SetParent(rect, false);
             label.rectTransform.anchoredPosition = Vector2.zero;
+
+            BuildLobbyButton();
+        }
+
+        private void BuildLobbyButton()
+        {
+            var go = new GameObject("LobbyButton", typeof(RectTransform));
+            go.layer = gameObject.layer;
+            go.transform.SetParent(transform, false);
+            var rect = (RectTransform)go.transform;
+            rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(0.5f, 0.5f);
+            rect.sizeDelta = _lobbyButtonSize;
+            var image = go.AddComponent<Image>();
+            image.color = _lobbyButtonColor;
+            var sprite = RuneUiKit.LoadBoxSprite(_lobbySkinPath, _lobbySkinLayer);
+            if (sprite != null)
+            {
+                image.sprite = sprite;
+                image.type = sprite.border != Vector4.zero ? Image.Type.Sliced : Image.Type.Simple;
+                image.color = Color.white;
+            }
+
+            var shadow = go.AddComponent<Shadow>();
+            shadow.effectDistance = new Vector2(0f, -_buttonShadowCss * RuneUiKit.Scale);
+            shadow.effectColor = _lobbyButtonShadow;
+            _lobbyButton = go.AddComponent<Button>();
+            _lobbyButton.targetGraphic = image;
+            _lobbyGroup = go.AddComponent<CanvasGroup>();
+
+            var label = AddText("Label", Vector2.zero, _lobbyButtonSize, _buttonFontSize, Color.white, FontStyle.Bold);
+            label.transform.SetParent(rect, false);
+            label.rectTransform.anchoredPosition = Vector2.zero;
+            go.SetActive(false);
         }
 
         // 글자 수가 바뀌면 글자 오브젝트를 다시 만든다. 가운데 정렬로 한 줄에 늘어놓는다.
@@ -308,6 +376,8 @@ namespace Poker_Card
             float buttonK = Mathf.Clamp01((_clock - _buttonDelay) / _riseSeconds);
             _buttonGroup.alpha = buttonK;
             _buttonGroup.blocksRaycasts = buttonK >= 1f;
+            _lobbyGroup.alpha = buttonK;
+            _lobbyGroup.blocksRaycasts = buttonK >= 1f;
         }
 
         // 프로토타입의 evIn: 투명한 채 아래에 있다가 위로 올라오며 나타난다.

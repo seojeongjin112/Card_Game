@@ -92,6 +92,13 @@ namespace Effect_Card
             PlayerPrefs.Save();
         }
 
+        // 저장한 덱을 지운다. 저장된 덱이 없으면 불러올 때 기본 덱이 나오므로, 이것이 곧 "기본 덱으로 되돌리기"다.
+        public static void ResetToDefault()
+        {
+            PlayerPrefs.DeleteKey(Key);
+            PlayerPrefs.Save();
+        }
+
         // 장수가 가득 차고 영웅·전설 제한을 넘지 않는 덱인지 확인한다.
         public static bool IsComplete(IReadOnlyList<EffectCardData> deck, EffectRuleSet ruleSet)
         {

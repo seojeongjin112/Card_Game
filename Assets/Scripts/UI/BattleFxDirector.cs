@@ -327,6 +327,9 @@ namespace Poker_Card
         [SerializeField] private string _endLoseFormat = "패배 · {0}라운드";
         [SerializeField] private string _endHpFormat = "나 HP {0} · 상대 HP {1}";
         [SerializeField] private string _endRestartLabel = "새 게임";
+        [SerializeField] private string _endLobbyLabel = "로비로 가기";
+        [SerializeField] private string _endLobbyTabId = "home";
+        [SerializeField] private float _endLobbyFadeSeconds = 0.35f;
 
         [Header("쇼다운 점수판 (프로토타입 sd)")]
         [SerializeField] private float _boardHeight = 236f;
@@ -626,6 +629,13 @@ namespace Poker_Card
             {
                 _endOverlay.SetButtonAction(_resultView.TriggerNext, _endRestartLabel);
             }
+
+            // 결과 화면에서 바로 홈으로 돌아갈 수 있게 한다. 화면 전체를 덮는 어두운 막이 지나간 뒤 씬이 바뀐다.
+            var rootCanvas = layer.GetComponentInParent<Canvas>();
+            var fadeRoot = rootCanvas != null ? (RectTransform)rootCanvas.rootCanvas.transform : layer;
+            _endOverlay.SetLobbyAction(
+                () => UiScreenFade.Create(fadeRoot, _endLobbyFadeSeconds).GoTo(UiLobbyChrome.GetSceneName(_endLobbyTabId)),
+                _endLobbyLabel);
         }
 
         // 내 HP가 위험하면 붉게, 양쪽 모두 벼랑 끝이면 보라색으로 화면 가장자리가 숨 쉰다. 접전은 들어갈 때와 나올 때 기준을 달리한다.

@@ -338,6 +338,31 @@ namespace Poker_Card
             }
         }
 
+        // 이미 승패가 난 전투나 시작 전에는 항복할 수 없다(프로토타입: 끝난 전투에서는 항복 버튼이 꺼진다).
+        public bool CanSurrender => _round > 0 && !_state.IsOver;
+
+        // 항복(프로토타입 bmSur): 내 HP를 0으로 만들고 이번 대전을 패배로 끝낸다.
+        // 효과 카드 고르기 중이었다면 새 카드는 받지 않고 닫는다.
+        public void Surrender()
+        {
+            if (!CanSurrender)
+            {
+                return;
+            }
+
+            var draft = _coordinator != null ? _coordinator.Player.Draft : null;
+            if (draft != null && draft.IsOpen)
+            {
+                draft.Skip();
+            }
+
+            _state.Player.Surrender();
+            _isSettled = true;
+            _handView.SetLocked(true);
+            _resultView.ShowRoundResult(new BattleOutcome(BattleWinner.Enemy, 0), _enemy.Best.Result, true, BattleWinner.Enemy);
+            BattleEnded?.Invoke(BattleWinner.Enemy, _round);
+        }
+
         private void RefreshHp()
         {
             _playerHpBar.SetHp(_state.PlayerHp, _state.MaxHp);

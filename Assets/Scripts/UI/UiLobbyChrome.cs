@@ -23,7 +23,14 @@ namespace Poker_Card
         private const string HeaderPath = "컴포넌트/상단_헤더";
         private const string TabBarPath = "컴포넌트/하단_탭바";
         private const float ButtonShadowCss = 4f;
-        private static readonly Color ButtonShadowColor = new Color(0.133f, 0.165f, 0.153f, 1f);
+        private static readonly Color SettingsShadowColor = new Color(0.133f, 0.165f, 0.153f, 1f);
+        private static readonly Color MuteShadowColor = new Color(0.561f, 0.165f, 0.09f, 1f);
+        private const string SettingsLabel = "설정";
+        private const string SoundGlyph = "♪";
+        private const string MutedGlyph = "×";
+        private const float SettingsButtonWidth = 76f;
+        private const float MuteButtonWidth = 56f;
+        private const float HeaderButtonGap = 20f;
 
         public static string[] TabIds { get; } = { "home", "cards", "deck" };
         public static string[] TabLabels { get; } = { "홈", "카드", "덱" };
@@ -74,19 +81,56 @@ namespace Poker_Card
                 UiBuild.Place(page.rectTransform, x, 28f, 200f, 30f);
             }
 
+            // 오른쪽 끝부터: 설정 버튼, 음소거 버튼, (있으면) 화면별 버튼 순서로 왼쪽으로 놓는다(프로토타입 헤더).
+            float right = UiBuild.StageWidth - 56f;
+            var settings = AddHeaderButton(stage, font, SettingsLabel, "hdSet_hd-set_배경", SettingsShadowColor,
+                () => UiSettingsWindow.Open(stage, font, ReloadScene));
+            right = PlaceHeaderButton(settings, right, SettingsButtonWidth);
+
+            Text muteLabel = null;
+            var mute = AddHeaderButton(stage, font, string.Empty, "hdSnd_hd-snd_배경", MuteShadowColor, () =>
+            {
+                Core.GameAudioSettings.Muted = !Core.GameAudioSettings.Muted;
+                muteLabel.text = Core.GameAudioSettings.Muted ? MutedGlyph : SoundGlyph;
+            });
+            muteLabel = mute.GetComponentInChildren<Text>();
+            muteLabel.text = Core.GameAudioSettings.Muted ? MutedGlyph : SoundGlyph;
+            right = PlaceHeaderButton(mute, right, MuteButtonWidth);
+
             if (!string.IsNullOrEmpty(buttonLabel))
             {
-                var button = UiBuild.AddButton("TopButton", stage, font, GrayButton, buttonLabel, 22, onButton);
-                UiBuild.Place(button.rectTransform, UiBuild.StageWidth - 56f - 120f, 20f, 120f, 46f);
-                if (SetSkin(button, RuneUiKit.LoadBoxSprite(HeaderPath, "hdSet_hd-set_배경")))
-                {
-                    // 그림에 이미 회색이 들어 있으므로 버튼 색조를 흰색 기준으로 바꿔 두 번 어두워지지 않게 한다.
-                    UiBuild.SetButtonColors(button.GetComponent<Button>(), Color.white);
-                    var shadow = button.gameObject.AddComponent<Shadow>();
-                    shadow.effectDistance = new Vector2(0f, -ButtonShadowCss * RuneUiKit.Scale);
-                    shadow.effectColor = ButtonShadowColor;
-                }
+                var button = AddHeaderButton(stage, font, buttonLabel, "hdSet_hd-set_배경", SettingsShadowColor, onButton);
+                PlaceHeaderButton(button, right, 120f);
             }
+        }
+
+        // 헤더 오른쪽 버튼: 에셋 그림(회색·빨강)에 아래 그림자. 그림이 이미 색을 가지므로 버튼 색조는 흰색 기준이다.
+        private static Image AddHeaderButton(RectTransform stage, Font font, string label, string layer, Color shadowColor,
+            UnityEngine.Events.UnityAction onClick)
+        {
+            var button = UiBuild.AddButton("TopButton", stage, font, GrayButton, label, 22, onClick);
+            if (SetSkin(button, RuneUiKit.LoadBoxSprite(HeaderPath, layer)))
+            {
+                UiBuild.SetButtonColors(button.GetComponent<Button>(), Color.white);
+                var shadow = button.gameObject.AddComponent<Shadow>();
+                shadow.effectDistance = new Vector2(0f, -ButtonShadowCss * RuneUiKit.Scale);
+                shadow.effectColor = shadowColor;
+            }
+
+            return button;
+        }
+
+        // right에 오른쪽 끝을 맞춰 놓고, 다음 버튼이 놓일 오른쪽 끝을 돌려준다.
+        private static float PlaceHeaderButton(Image button, float right, float width)
+        {
+            UiBuild.Place(button.rectTransform, right - width, 20f, width, 46f);
+            return right - width - HeaderButtonGap;
+        }
+
+        // 덱을 기본으로 되돌렸으면 지금 화면을 다시 열어 새 덱을 보여 준다.
+        private static void ReloadScene()
+        {
+            UnityEngine.SceneManagement.SceneManager.LoadScene(UnityEngine.SceneManagement.SceneManager.GetActiveScene().name);
         }
 
         // 아래쪽 탭 줄. 지금 화면의 탭은 금색 글자와 위쪽 금색 띠로 표시하고, 다른 탭을 누르면 onSelect가 불린다.
