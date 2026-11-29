@@ -23,6 +23,48 @@ namespace Poker_Card
         private RectTransform _digits;
         private Text _hpLabel;
         private Text _maxLabel;
+        private Image[] _digitImages = new Image[0];
+        private Color _digitTint = Color.white;
+        private float _digitsWidth;
+        private float _maxLabelX;
+
+        // 피격 반응이 HP 숫자를 키우고 붉게 물들일 대상이 숫자 그림인지 알려 준다. 시작 전에 정해져야 해서 Awake에서 만든다.
+        public bool HasReadout => _digits != null;
+
+        private void Awake()
+        {
+            if (RuneUiKit.HasCharset(_digitSet))
+            {
+                BuildReadout();
+            }
+        }
+
+        // 프로토타입 hpHit: HP 숫자가 커졌다 돌아오며 붉게 번쩍인다. 숫자 그림이 바뀌어도 같은 색이 이어지게 색을 기억해 둔다.
+        public void SetHitFlash(float scale, Color tint)
+        {
+            if (_digits == null)
+            {
+                return;
+            }
+
+            _digits.localScale = new Vector3(scale, scale, 1f);
+            _digitTint = tint;
+            ApplyDigitTint();
+
+            // 숫자는 왼쪽 끝을 기준으로 커지므로, 커진 만큼 최대값 글자를 오른쪽으로 비켜 겹치지 않게 한다.
+            _maxLabel.rectTransform.anchoredPosition = new Vector2(_maxLabelX + _digitsWidth * (scale - 1f), _aboveBarGap);
+        }
+
+        private void ApplyDigitTint()
+        {
+            foreach (var image in _digitImages)
+            {
+                if (image != null)
+                {
+                    image.color = _digitTint;
+                }
+            }
+        }
 
         // 채움 막대는 스프라이트 없이도 그려지도록 앵커의 오른쪽 끝을 비율대로 옮겨 길이를 줄인다.
         public void SetHp(int current, int max)
@@ -51,8 +93,15 @@ namespace Poker_Card
             _digits.anchoredPosition = new Vector2(labelWidth + _partGap, _aboveBarGap + _digitFontSize * 0.5f);
             float height = RuneUiKit.GetCharsetHeightCss(_digitSet) * _digitFontSize / _assetDigitFontCss;
             float width = RuneUiKit.SetDigits(_digits, _digitSet, Mathf.Max(0, current).ToString(), height, false);
+
+            // 숫자를 다시 그릴 때만 그림 목록을 새로 잡는다. 지운 숫자는 꺼져 있어서 목록에 들어오지 않는다.
+            _digitImages = _digits.GetComponentsInChildren<Image>();
+            ApplyDigitTint();
             _maxLabel.text = max.ToString();
-            _maxLabel.rectTransform.anchoredPosition = new Vector2(labelWidth + _partGap * 2f + width, _aboveBarGap);
+            _digitsWidth = width;
+            _maxLabelX = labelWidth + _partGap * 2f + width;
+            float grow = _digits.localScale.x - 1f;
+            _maxLabel.rectTransform.anchoredPosition = new Vector2(_maxLabelX + _digitsWidth * grow, _aboveBarGap);
         }
 
         private void BuildReadout()

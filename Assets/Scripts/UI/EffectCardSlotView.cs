@@ -470,19 +470,41 @@ namespace Poker_Card
             }
         }
 
+        // 카드 그림을 띄운 슬롯은 바탕이 투명이라 바탕 테두리 빛이 보이지 않는다. 그때는 카드 그림의 바탕 겹에 빛을 단다.
+        // 카드가 바뀌면 그림이 새로 만들어지므로 날아올 때마다 대상을 다시 고른다.
         private void EnsureGlow()
         {
-            if (_glow == null)
+            Graphic target = null;
+            if (_artHolder != null && _artHolder.gameObject.activeSelf && _artFace != null && _artFace.gameObject.activeSelf)
             {
-                _glow = _background.gameObject.GetComponent<Outline>();
-                if (_glow == null)
-                {
-                    _glow = _background.gameObject.AddComponent<Outline>();
-                }
+                target = _artFace.FrameGraphic;
+            }
 
-                _glow.effectDistance = _glowDistance;
+            if (target == null)
+            {
+                target = _background;
+            }
+
+            if (_glow != null && _glow.gameObject == target.gameObject)
+            {
+                return;
+            }
+
+            if (_glow != null)
+            {
                 _glow.effectColor = Color.clear;
             }
+
+            _glow = target.GetComponent<Outline>();
+            if (_glow == null)
+            {
+                _glow = target.gameObject.AddComponent<Outline>();
+            }
+
+            // 카드 그림은 슬롯보다 작게 줄여 놓았으므로, 그만큼 빛 두께를 키워 화면에서 같은 두께로 보이게 한다.
+            float relative = target.transform.lossyScale.x / Mathf.Max(0.0001f, transform.lossyScale.x);
+            _glow.effectDistance = _glowDistance / Mathf.Max(0.0001f, relative);
+            _glow.effectColor = Color.clear;
         }
 
         // 패시브 발동 연출: 발동하는 카드만 밝고 크게, 나머지는 흐리게 해서 어느 카드가 점수에 더해지는지 눈에 띄게 한다.

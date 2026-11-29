@@ -10,6 +10,7 @@ namespace Poker_Card
         private readonly RectTransform _hud;
         private readonly Image _background;
         private readonly Text _hpText;
+        private readonly HpBarView _hpView;
         private readonly Settings _settings;
         private Color _restBackground;
         private Color _restTextColor;
@@ -40,6 +41,18 @@ namespace Poker_Card
             _hud = hud;
             _background = hud.GetComponent<Image>();
             _hpText = bar != null ? bar.GetComponentInChildren<Text>(true) : null;
+
+            // HP 숫자를 막대 위 숫자 그림으로 보여 주는 경우에는 그쪽을 번쩍인다. 막대 안 글자는 숨겨져 있다.
+            _hpView = bar != null ? bar.GetComponent<HpBarView>() : null;
+            if (_hpView != null && _hpView.HasReadout)
+            {
+                _hpText = null;
+            }
+            else
+            {
+                _hpView = null;
+            }
+
             _settings = settings;
         }
 
@@ -101,6 +114,12 @@ namespace Poker_Card
                 _hpText.transform.localScale = Vector3.one * Mathf.Lerp(_settings.TextScale, 1f, textK);
                 _hpText.color = Color.Lerp(_settings.TextFlashColor, _restTextColor, textK);
             }
+
+            if (_hpView != null)
+            {
+                float textK = Mathf.Clamp01(_time / _settings.TextDuration);
+                _hpView.SetHitFlash(Mathf.Lerp(_settings.TextScale, 1f, textK), Color.Lerp(_settings.TextFlashColor, Color.white, textK));
+            }
         }
 
         private void Finish()
@@ -117,6 +136,11 @@ namespace Poker_Card
             {
                 _hpText.transform.localScale = Vector3.one;
                 _hpText.color = _restTextColor;
+            }
+
+            if (_hpView != null)
+            {
+                _hpView.SetHitFlash(1f, Color.white);
             }
 
             _time = -1f;

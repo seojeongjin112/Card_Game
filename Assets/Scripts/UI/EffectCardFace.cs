@@ -56,6 +56,9 @@ namespace Poker_Card
 
         public RectTransform Rect => (RectTransform)transform;
 
+        // 카드 그림의 맨 아래 겹(카드 바탕). 장착 빛처럼 카드 테두리를 따라 그리는 효과를 붙일 자리다. 그림이 없으면 null이다.
+        public Graphic FrameGraphic => _artPart != null && _artPart.Layers.Count > 0 ? _artPart.Layers[0].Image : null;
+
         // 카드 크기에 비례해 모든 요소를 배치한다. 같은 모양을 크고 작게 재사용하려는 것이다.
         public static EffectCardFace Create(RectTransform parent, Font font, Vector2 size)
         {
