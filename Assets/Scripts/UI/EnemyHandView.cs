@@ -9,6 +9,15 @@ namespace Poker_Card
         [SerializeField] private Image[] _faces;
         [SerializeField] private Sprite _backSprite;
 
+        [Header("상대 덱 더미 (RuneUI 카드 뒷면 더미 그림, 프로토타입 pile 두 겹 그림자)")]
+        [SerializeField] private Image _deckPile;
+        [SerializeField] private string _deckSkinPath = "컴포넌트/효과덱_더미";
+        [SerializeField] private string _deckSkinLayer = "pile_배경";
+        [SerializeField] private float _deckFirstShadowCss = 3f;
+        [SerializeField] private Color _deckFirstShadowColor = new Color(0.031f, 0.125f, 0.098f, 1f);
+        [SerializeField] private float _deckSecondShadowCss = 6f;
+        [SerializeField] private Color _deckSecondShadowColor = new Color(0.024f, 0.094f, 0.071f, 1f);
+
         [Header("뒷면이 내려앉는 연출 (프로토타입 dealOp)")]
         [SerializeField] private Vector2 _dropOffset = new Vector2(0f, 80f);
         [SerializeField] private float _dropRotation = 20f;
@@ -26,6 +35,7 @@ namespace Poker_Card
 
         private void Awake()
         {
+            SkinDeckPile();
             _appliedOffsets = new Vector2[_faces.Length];
             _groups = new CanvasGroup[_faces.Length];
             for (int i = 0; i < _faces.Length; i++)
@@ -93,6 +103,30 @@ namespace Poker_Card
                 _faces[i].rectTransform.localRotation = Quaternion.Euler(0f, 0f, _dropRotation * remain);
                 _groups[i].alpha = _dropTime - i * _dropStagger <= 0f ? 0f : Mathf.Clamp01(progress);
             }
+        }
+
+        // 상대 덱 자리를 내 효과 덱과 같은 카드 뒷면 더미 그림으로 바꾼다. 연결이 없거나 그림이 없으면 그대로 둔다.
+        private void SkinDeckPile()
+        {
+            var sprite = _deckPile != null ? RuneUiKit.LoadBoxSprite(_deckSkinPath, _deckSkinLayer) : null;
+            if (sprite == null)
+            {
+                return;
+            }
+
+            _deckPile.sprite = sprite;
+            _deckPile.type = sprite.border != Vector4.zero ? Image.Type.Sliced : Image.Type.Simple;
+            _deckPile.color = Color.white;
+            AddDeckShadow(_deckFirstShadowCss, _deckFirstShadowColor);
+            AddDeckShadow(_deckSecondShadowCss, _deckSecondShadowColor);
+        }
+
+        private void AddDeckShadow(float css, Color color)
+        {
+            var shadow = _deckPile.gameObject.AddComponent<Shadow>();
+            float distance = css * RuneUiKit.Scale;
+            shadow.effectDistance = new Vector2(distance, -distance);
+            shadow.effectColor = color;
         }
     }
 }

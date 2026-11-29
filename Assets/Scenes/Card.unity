@@ -273,6 +273,21 @@ MonoBehaviour:
   _emptyColor: {r: 0.3, g: 0.3, b: 0.3, a: 1}
   _dimmedTint: {r: 0.5, g: 0.5, b: 0.5, a: 1}
   _selectedScale: 1.08
+  _hiddenArtPath: "\uCEF4\uD3EC\uB10C\uD2B8/\uC0C1\uB300_\uD6A8\uACFC\uCE74\uB4DC/\uBE44\uACF5\uAC1C_\uB4B7\uBA74"
+  _artActiveLabel: "\uC561\uD2F0\uBE0C"
+  _artPassiveLabel: "\uD328\uC2DC\uBE0C"
+  _artGradeLetters:
+  - C
+  - R
+  - E
+  - L
+  _artDimmedTint: {r: 0.6, g: 0.6, b: 0.6, a: 1}
+  _artGrayTint: {r: 0.55, g: 0.55, b: 0.55, a: 1}
+  _tagHeightFactor: 0.13
+  _tagFontFactor: 0.07
+  _tagPaddingFactor: 0.08
+  _tagColor: {r: 0.067, g: 0.067, b: 0.067, a: 1}
+  _tagTextColor: {r: 1, g: 1, b: 1, a: 1}
   _spotlightDimAlpha: 0.3
   _spotlightScale: 1.12
   _spotlightGrayAmount: 0.7
@@ -348,6 +363,19 @@ MonoBehaviour:
   _rankFormat: "\uD604\uC7AC \uC871\uBCF4  {0}"
   _rankEmptyText: "\u2014"
   _rankValueFormat: "{0} \xB7 {1}\uC810"
+  _rerollIdleFormat: "\uB9AC\uB864 {0} \xB7 \uB300\uAE30"
+  _rerollActiveFormat: "\uB9AC\uB864 {0} \xB7 \uC120\uD0DD \uC911"
+  _chipIdlePath: "\uCEF4\uD3EC\uB10C\uD2B8/\uB3C4\uAD6C\uC904/\uAE30\uBCF8"
+  _chipActivePath: "\uCEF4\uD3EC\uB10C\uD2B8/\uB3C4\uAD6C\uC904/\uB9AC\uB864\uBAA8\uB4DC"
+  _chipLayer: "tRr_tchip_\uBC30\uACBD"
+  _chipIdleColor: {r: 0.071, g: 0.247, b: 0.2, a: 1}
+  _chipActiveColor: {r: 0.902, g: 0.639, b: 0.235, a: 1}
+  _chipIdleTextColor: {r: 0.875, g: 0.953, b: 0.918, a: 1}
+  _chipActiveTextColor: {r: 0.067, g: 0.067, b: 0.067, a: 1}
+  _chipGapCss: 18
+  _chipHeightCss: 21
+  _chipFontCss: 12
+  _chipPaddingCss: 16
 --- !u!1 &27008850
 GameObject:
   m_ObjectHideFlags: 0
@@ -420,6 +448,21 @@ MonoBehaviour:
   _emptyColor: {r: 0.3, g: 0.3, b: 0.3, a: 1}
   _dimmedTint: {r: 0.5, g: 0.5, b: 0.5, a: 1}
   _selectedScale: 1.08
+  _hiddenArtPath: "\uCEF4\uD3EC\uB10C\uD2B8/\uC0C1\uB300_\uD6A8\uACFC\uCE74\uB4DC/\uBE44\uACF5\uAC1C_\uB4B7\uBA74"
+  _artActiveLabel: "\uC561\uD2F0\uBE0C"
+  _artPassiveLabel: "\uD328\uC2DC\uBE0C"
+  _artGradeLetters:
+  - C
+  - R
+  - E
+  - L
+  _artDimmedTint: {r: 0.6, g: 0.6, b: 0.6, a: 1}
+  _artGrayTint: {r: 0.55, g: 0.55, b: 0.55, a: 1}
+  _tagHeightFactor: 0.13
+  _tagFontFactor: 0.07
+  _tagPaddingFactor: 0.08
+  _tagColor: {r: 0.067, g: 0.067, b: 0.067, a: 1}
+  _tagTextColor: {r: 1, g: 1, b: 1, a: 1}
   _spotlightDimAlpha: 0.3
   _spotlightScale: 1.12
   _spotlightGrayAmount: 0.7
@@ -1147,6 +1190,21 @@ MonoBehaviour:
   _emptyColor: {r: 0.3, g: 0.3, b: 0.3, a: 1}
   _dimmedTint: {r: 0.5, g: 0.5, b: 0.5, a: 1}
   _selectedScale: 1.08
+  _hiddenArtPath: "\uCEF4\uD3EC\uB10C\uD2B8/\uC0C1\uB300_\uD6A8\uACFC\uCE74\uB4DC/\uBE44\uACF5\uAC1C_\uB4B7\uBA74"
+  _artActiveLabel: "\uC561\uD2F0\uBE0C"
+  _artPassiveLabel: "\uD328\uC2DC\uBE0C"
+  _artGradeLetters:
+  - C
+  - R
+  - E
+  - L
+  _artDimmedTint: {r: 0.6, g: 0.6, b: 0.6, a: 1}
+  _artGrayTint: {r: 0.55, g: 0.55, b: 0.55, a: 1}
+  _tagHeightFactor: 0.13
+  _tagFontFactor: 0.07
+  _tagPaddingFactor: 0.08
+  _tagColor: {r: 0.067, g: 0.067, b: 0.067, a: 1}
+  _tagTextColor: {r: 1, g: 1, b: 1, a: 1}
   _spotlightDimAlpha: 0.3
   _spotlightScale: 1.12
   _spotlightGrayAmount: 0.7
@@ -1358,6 +1416,15 @@ MonoBehaviour:
   _fill: {fileID: 1598075981}
   _label: {fileID: 1687311853}
   _format: "\uC0C1\uB300 HP {0} / {1}"
+  _digitSet: "HP\uC22B\uC790_\uD50C\uB808\uC774\uC5B4"
+  _hpLabelText: HP
+  _digitFontSize: 36
+  _assetDigitFontCss: 46
+  _hpLabelFontSize: 17
+  _maxFontSize: 22
+  _mutedColor: {r: 0.624, g: 0.796, b: 0.722, a: 1}
+  _aboveBarGap: 5
+  _partGap: 8
 --- !u!224 &165790416
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1564,6 +1631,21 @@ MonoBehaviour:
   _emptyColor: {r: 0.3, g: 0.3, b: 0.3, a: 1}
   _dimmedTint: {r: 0.5, g: 0.5, b: 0.5, a: 1}
   _selectedScale: 1.08
+  _hiddenArtPath: "\uCEF4\uD3EC\uB10C\uD2B8/\uC0C1\uB300_\uD6A8\uACFC\uCE74\uB4DC/\uBE44\uACF5\uAC1C_\uB4B7\uBA74"
+  _artActiveLabel: "\uC561\uD2F0\uBE0C"
+  _artPassiveLabel: "\uD328\uC2DC\uBE0C"
+  _artGradeLetters:
+  - C
+  - R
+  - E
+  - L
+  _artDimmedTint: {r: 0.6, g: 0.6, b: 0.6, a: 1}
+  _artGrayTint: {r: 0.55, g: 0.55, b: 0.55, a: 1}
+  _tagHeightFactor: 0.13
+  _tagFontFactor: 0.07
+  _tagPaddingFactor: 0.08
+  _tagColor: {r: 0.067, g: 0.067, b: 0.067, a: 1}
+  _tagTextColor: {r: 1, g: 1, b: 1, a: 1}
   _spotlightDimAlpha: 0.3
   _spotlightScale: 1.12
   _spotlightGrayAmount: 0.7
@@ -2208,6 +2290,21 @@ MonoBehaviour:
   _emptyColor: {r: 0.3, g: 0.3, b: 0.3, a: 1}
   _dimmedTint: {r: 0.5, g: 0.5, b: 0.5, a: 1}
   _selectedScale: 1.08
+  _hiddenArtPath: "\uCEF4\uD3EC\uB10C\uD2B8/\uC0C1\uB300_\uD6A8\uACFC\uCE74\uB4DC/\uBE44\uACF5\uAC1C_\uB4B7\uBA74"
+  _artActiveLabel: "\uC561\uD2F0\uBE0C"
+  _artPassiveLabel: "\uD328\uC2DC\uBE0C"
+  _artGradeLetters:
+  - C
+  - R
+  - E
+  - L
+  _artDimmedTint: {r: 0.6, g: 0.6, b: 0.6, a: 1}
+  _artGrayTint: {r: 0.55, g: 0.55, b: 0.55, a: 1}
+  _tagHeightFactor: 0.13
+  _tagFontFactor: 0.07
+  _tagPaddingFactor: 0.08
+  _tagColor: {r: 0.067, g: 0.067, b: 0.067, a: 1}
+  _tagTextColor: {r: 1, g: 1, b: 1, a: 1}
   _spotlightDimAlpha: 0.3
   _spotlightScale: 1.12
   _spotlightGrayAmount: 0.7
@@ -3273,6 +3370,21 @@ MonoBehaviour:
   _emptyColor: {r: 0.3, g: 0.3, b: 0.3, a: 1}
   _dimmedTint: {r: 0.5, g: 0.5, b: 0.5, a: 1}
   _selectedScale: 1.08
+  _hiddenArtPath: "\uCEF4\uD3EC\uB10C\uD2B8/\uC0C1\uB300_\uD6A8\uACFC\uCE74\uB4DC/\uBE44\uACF5\uAC1C_\uB4B7\uBA74"
+  _artActiveLabel: "\uC561\uD2F0\uBE0C"
+  _artPassiveLabel: "\uD328\uC2DC\uBE0C"
+  _artGradeLetters:
+  - C
+  - R
+  - E
+  - L
+  _artDimmedTint: {r: 0.6, g: 0.6, b: 0.6, a: 1}
+  _artGrayTint: {r: 0.55, g: 0.55, b: 0.55, a: 1}
+  _tagHeightFactor: 0.13
+  _tagFontFactor: 0.07
+  _tagPaddingFactor: 0.08
+  _tagColor: {r: 0.067, g: 0.067, b: 0.067, a: 1}
+  _tagTextColor: {r: 1, g: 1, b: 1, a: 1}
   _spotlightDimAlpha: 0.3
   _spotlightScale: 1.12
   _spotlightGrayAmount: 0.7
@@ -3365,6 +3477,13 @@ MonoBehaviour:
   _currentScale: 1.04
   _transitionSeconds: 0.2
   _barPaddingX: 6
+  _panelSkinPath: "\uCEF4\uD3EC\uB10C\uD2B8/\uC871\uBCF4\uC810\uC218\uD45C/\uAE30\uBCF8"
+  _panelSkinLayer: "htable_\uBC30\uACBD"
+  _barSkinPath: "\uCEF4\uD3EC\uB10C\uD2B8/\uC871\uBCF4\uC810\uC218\uD45C/\uD604\uC7AC\uC871\uBCF4\uAC15\uC870"
+  _barSkinLayer: "on_\uBC30\uACBD"
+  _scoreDigitSet: "\uC871\uBCF4\uC810\uC218\uD45C_\uC22B\uC790"
+  _assetNameFontCss: 12
+  _assetDigitFontCss: 20
   _tipTitleFormat: "{0} \xB7 {1}\uC810"
   _guides:
   - _rank: 9
@@ -3649,6 +3768,21 @@ MonoBehaviour:
   _emptyColor: {r: 0.3, g: 0.3, b: 0.3, a: 1}
   _dimmedTint: {r: 0.5, g: 0.5, b: 0.5, a: 1}
   _selectedScale: 1.08
+  _hiddenArtPath: "\uCEF4\uD3EC\uB10C\uD2B8/\uC0C1\uB300_\uD6A8\uACFC\uCE74\uB4DC/\uBE44\uACF5\uAC1C_\uB4B7\uBA74"
+  _artActiveLabel: "\uC561\uD2F0\uBE0C"
+  _artPassiveLabel: "\uD328\uC2DC\uBE0C"
+  _artGradeLetters:
+  - C
+  - R
+  - E
+  - L
+  _artDimmedTint: {r: 0.6, g: 0.6, b: 0.6, a: 1}
+  _artGrayTint: {r: 0.55, g: 0.55, b: 0.55, a: 1}
+  _tagHeightFactor: 0.13
+  _tagFontFactor: 0.07
+  _tagPaddingFactor: 0.08
+  _tagColor: {r: 0.067, g: 0.067, b: 0.067, a: 1}
+  _tagTextColor: {r: 1, g: 1, b: 1, a: 1}
   _spotlightDimAlpha: 0.3
   _spotlightScale: 1.12
   _spotlightGrayAmount: 0.7
@@ -4174,6 +4308,21 @@ MonoBehaviour:
   _emptyColor: {r: 0.3, g: 0.3, b: 0.3, a: 1}
   _dimmedTint: {r: 0.5, g: 0.5, b: 0.5, a: 1}
   _selectedScale: 1.08
+  _hiddenArtPath: "\uCEF4\uD3EC\uB10C\uD2B8/\uC0C1\uB300_\uD6A8\uACFC\uCE74\uB4DC/\uBE44\uACF5\uAC1C_\uB4B7\uBA74"
+  _artActiveLabel: "\uC561\uD2F0\uBE0C"
+  _artPassiveLabel: "\uD328\uC2DC\uBE0C"
+  _artGradeLetters:
+  - C
+  - R
+  - E
+  - L
+  _artDimmedTint: {r: 0.6, g: 0.6, b: 0.6, a: 1}
+  _artGrayTint: {r: 0.55, g: 0.55, b: 0.55, a: 1}
+  _tagHeightFactor: 0.13
+  _tagFontFactor: 0.07
+  _tagPaddingFactor: 0.08
+  _tagColor: {r: 0.067, g: 0.067, b: 0.067, a: 1}
+  _tagTextColor: {r: 1, g: 1, b: 1, a: 1}
   _spotlightDimAlpha: 0.3
   _spotlightScale: 1.12
   _spotlightGrayAmount: 0.7
@@ -4657,6 +4806,21 @@ MonoBehaviour:
   _emptyColor: {r: 0.3, g: 0.3, b: 0.3, a: 1}
   _dimmedTint: {r: 0.5, g: 0.5, b: 0.5, a: 1}
   _selectedScale: 1.08
+  _hiddenArtPath: "\uCEF4\uD3EC\uB10C\uD2B8/\uC0C1\uB300_\uD6A8\uACFC\uCE74\uB4DC/\uBE44\uACF5\uAC1C_\uB4B7\uBA74"
+  _artActiveLabel: "\uC561\uD2F0\uBE0C"
+  _artPassiveLabel: "\uD328\uC2DC\uBE0C"
+  _artGradeLetters:
+  - C
+  - R
+  - E
+  - L
+  _artDimmedTint: {r: 0.6, g: 0.6, b: 0.6, a: 1}
+  _artGrayTint: {r: 0.55, g: 0.55, b: 0.55, a: 1}
+  _tagHeightFactor: 0.13
+  _tagFontFactor: 0.07
+  _tagPaddingFactor: 0.08
+  _tagColor: {r: 0.067, g: 0.067, b: 0.067, a: 1}
+  _tagTextColor: {r: 1, g: 1, b: 1, a: 1}
   _spotlightDimAlpha: 0.3
   _spotlightScale: 1.12
   _spotlightGrayAmount: 0.7
@@ -4877,6 +5041,15 @@ MonoBehaviour:
   _enemyHud: {fileID: 1685511353}
   _playerBar: {fileID: 2095705133}
   _enemyBar: {fileID: 165790416}
+  _hudSkin:
+    _playerPath: "\uCEF4\uD3EC\uB10C\uD2B8/HUD_\uD50C\uB808\uC774\uC5B4/\uAE30\uBCF8"
+    _enemyPath: "\uCEF4\uD3EC\uB10C\uD2B8/HUD_\uC0C1\uB300/\uAE30\uBCF8"
+    _panelLayer: "_hud_\uBC30\uACBD"
+    _barLayer: "hpbar_\uBC30\uACBD"
+    _fillLayer: "fill_\uBC30\uACBD"
+    _shadowCss: 5
+    _shadowColor: {r: 0, g: 0, b: 0, a: 0.3}
+    _barBorderCss: 3
   _eventBox: {fileID: 1733849625}
   _roundFormat: ROUND {0}
   _firstRoundSub: "\uB098 VS AI"
@@ -4897,6 +5070,11 @@ MonoBehaviour:
   - {r: 1, g: 0.35, b: 0.24, a: 1}
   _damageFormat: -{0}
   _healFormat: +{0} HP
+  _damageDigitSet: "\uB370\uBBF8\uC9C0_\uC77C\uBC18"
+  _heavyDamageDigitScale: 1.6
+  _healDigitSet: "\uD68C\uBCF5_\uC22B\uC790"
+  _damageDigitFormat: -{0}
+  _healDigitFormat: +{0}HP
   _shieldAddedFormat: "\uC2E4\uB4DC +{0}"
   _shieldAbsorbedFormat: "\uC2E4\uB4DC -{0}"
   _heavyHitRatio: 0.12
@@ -5497,6 +5675,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Poker_Card.EffectPileView
   _text: {fileID: 227556778}
   _format: "\uD6A8\uACFC \uB371\n{0}\uC7A5"
+  _skinPath: "\uCEF4\uD3EC\uB10C\uD2B8/\uD6A8\uACFC\uB371_\uB354\uBBF8"
+  _pileLayer: "pile_\uBC30\uACBD"
+  _badgeLayer: "poolN_num_\uBC30\uACBD"
+  _firstShadowCss: 3
+  _firstShadowColor: {r: 0.031, g: 0.125, b: 0.098, a: 1}
+  _secondShadowCss: 6
+  _secondShadowColor: {r: 0.024, g: 0.094, b: 0.071, a: 1}
+  _badgePadding: {x: 16, y: 8}
+  _countDigitSet: "\uD6A8\uACFC\uB371_\uB0A8\uC740\uC7A5\uC218"
+  _labelText: "\uD6A8\uACFC \uB371"
+  _labelBadgeLayer: "span_\uBC30\uACBD"
+  _labelCenterFromTop: 0.34
+  _countCenterFromTop: 0.58
+  _glyphPaddingCss: 8
 --- !u!224 &674669002
 RectTransform:
   m_ObjectHideFlags: 0
@@ -6102,6 +6294,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Poker_Card.EffectBattleLogView
   _text: {fileID: 1563384447}
+  _skinPath: "\uCEF4\uD3EC\uB10C\uD2B8/\uC804\uD22C\uB85C\uADF8"
+  _skinLayer: "log_\uBC30\uACBD"
   _maxLines: 40
   _lineFormat: R{0}  {1}
   _playerLabel: "\uB098"
@@ -6558,6 +6752,21 @@ MonoBehaviour:
   _emptyColor: {r: 0.3, g: 0.3, b: 0.3, a: 1}
   _dimmedTint: {r: 0.5, g: 0.5, b: 0.5, a: 1}
   _selectedScale: 1.08
+  _hiddenArtPath: "\uCEF4\uD3EC\uB10C\uD2B8/\uC0C1\uB300_\uD6A8\uACFC\uCE74\uB4DC/\uBE44\uACF5\uAC1C_\uB4B7\uBA74"
+  _artActiveLabel: "\uC561\uD2F0\uBE0C"
+  _artPassiveLabel: "\uD328\uC2DC\uBE0C"
+  _artGradeLetters:
+  - C
+  - R
+  - E
+  - L
+  _artDimmedTint: {r: 0.6, g: 0.6, b: 0.6, a: 1}
+  _artGrayTint: {r: 0.55, g: 0.55, b: 0.55, a: 1}
+  _tagHeightFactor: 0.13
+  _tagFontFactor: 0.07
+  _tagPaddingFactor: 0.08
+  _tagColor: {r: 0.067, g: 0.067, b: 0.067, a: 1}
+  _tagTextColor: {r: 1, g: 1, b: 1, a: 1}
   _spotlightDimAlpha: 0.3
   _spotlightScale: 1.12
   _spotlightGrayAmount: 0.7
@@ -6849,6 +7058,21 @@ MonoBehaviour:
   _emptyColor: {r: 0.3, g: 0.3, b: 0.3, a: 1}
   _dimmedTint: {r: 0.5, g: 0.5, b: 0.5, a: 1}
   _selectedScale: 1.08
+  _hiddenArtPath: "\uCEF4\uD3EC\uB10C\uD2B8/\uC0C1\uB300_\uD6A8\uACFC\uCE74\uB4DC/\uBE44\uACF5\uAC1C_\uB4B7\uBA74"
+  _artActiveLabel: "\uC561\uD2F0\uBE0C"
+  _artPassiveLabel: "\uD328\uC2DC\uBE0C"
+  _artGradeLetters:
+  - C
+  - R
+  - E
+  - L
+  _artDimmedTint: {r: 0.6, g: 0.6, b: 0.6, a: 1}
+  _artGrayTint: {r: 0.55, g: 0.55, b: 0.55, a: 1}
+  _tagHeightFactor: 0.13
+  _tagFontFactor: 0.07
+  _tagPaddingFactor: 0.08
+  _tagColor: {r: 0.067, g: 0.067, b: 0.067, a: 1}
+  _tagTextColor: {r: 1, g: 1, b: 1, a: 1}
   _spotlightDimAlpha: 0.3
   _spotlightScale: 1.12
   _spotlightGrayAmount: 0.7
@@ -7019,6 +7243,21 @@ MonoBehaviour:
   _emptyColor: {r: 0.3, g: 0.3, b: 0.3, a: 1}
   _dimmedTint: {r: 0.5, g: 0.5, b: 0.5, a: 1}
   _selectedScale: 1.08
+  _hiddenArtPath: "\uCEF4\uD3EC\uB10C\uD2B8/\uC0C1\uB300_\uD6A8\uACFC\uCE74\uB4DC/\uBE44\uACF5\uAC1C_\uB4B7\uBA74"
+  _artActiveLabel: "\uC561\uD2F0\uBE0C"
+  _artPassiveLabel: "\uD328\uC2DC\uBE0C"
+  _artGradeLetters:
+  - C
+  - R
+  - E
+  - L
+  _artDimmedTint: {r: 0.6, g: 0.6, b: 0.6, a: 1}
+  _artGrayTint: {r: 0.55, g: 0.55, b: 0.55, a: 1}
+  _tagHeightFactor: 0.13
+  _tagFontFactor: 0.07
+  _tagPaddingFactor: 0.08
+  _tagColor: {r: 0.067, g: 0.067, b: 0.067, a: 1}
+  _tagTextColor: {r: 1, g: 1, b: 1, a: 1}
   _spotlightDimAlpha: 0.3
   _spotlightScale: 1.12
   _spotlightGrayAmount: 0.7
@@ -7487,6 +7726,21 @@ MonoBehaviour:
   _emptyColor: {r: 0.3, g: 0.3, b: 0.3, a: 1}
   _dimmedTint: {r: 0.5, g: 0.5, b: 0.5, a: 1}
   _selectedScale: 1.08
+  _hiddenArtPath: "\uCEF4\uD3EC\uB10C\uD2B8/\uC0C1\uB300_\uD6A8\uACFC\uCE74\uB4DC/\uBE44\uACF5\uAC1C_\uB4B7\uBA74"
+  _artActiveLabel: "\uC561\uD2F0\uBE0C"
+  _artPassiveLabel: "\uD328\uC2DC\uBE0C"
+  _artGradeLetters:
+  - C
+  - R
+  - E
+  - L
+  _artDimmedTint: {r: 0.6, g: 0.6, b: 0.6, a: 1}
+  _artGrayTint: {r: 0.55, g: 0.55, b: 0.55, a: 1}
+  _tagHeightFactor: 0.13
+  _tagFontFactor: 0.07
+  _tagPaddingFactor: 0.08
+  _tagColor: {r: 0.067, g: 0.067, b: 0.067, a: 1}
+  _tagTextColor: {r: 1, g: 1, b: 1, a: 1}
   _spotlightDimAlpha: 0.3
   _spotlightScale: 1.12
   _spotlightGrayAmount: 0.7
@@ -7882,6 +8136,13 @@ MonoBehaviour:
     \uC815\uC0B0\uC744 \uB204\uB974\uC138\uC694. \uC81C\uCD9C\uC740 \uCDE8\uC18C\uD560
     \uC218 \uC788\uC2B5\uB2C8\uB2E4."
   - 
+  _stepSkinPath: "\uCEF4\uD3EC\uB10C\uD2B8/\uB2E8\uACC4\uD45C\uC2DC"
+  _stepSkinLayer: "on_\uBC30\uACBD"
+  _stepShadowCss: 4
+  _stepShadowColor: {r: 0.64, g: 0.23, b: 0.15, a: 1}
+  _roundLabel: ROUND
+  _roundDigitSet: "\uB77C\uC6B4\uB4DC\uC22B\uC790"
+  _roundDigitGapCss: 8
 --- !u!224 &953923761
 RectTransform:
   m_ObjectHideFlags: 0
@@ -8534,6 +8795,21 @@ MonoBehaviour:
   _emptyColor: {r: 0.3, g: 0.3, b: 0.3, a: 1}
   _dimmedTint: {r: 0.5, g: 0.5, b: 0.5, a: 1}
   _selectedScale: 1.08
+  _hiddenArtPath: "\uCEF4\uD3EC\uB10C\uD2B8/\uC0C1\uB300_\uD6A8\uACFC\uCE74\uB4DC/\uBE44\uACF5\uAC1C_\uB4B7\uBA74"
+  _artActiveLabel: "\uC561\uD2F0\uBE0C"
+  _artPassiveLabel: "\uD328\uC2DC\uBE0C"
+  _artGradeLetters:
+  - C
+  - R
+  - E
+  - L
+  _artDimmedTint: {r: 0.6, g: 0.6, b: 0.6, a: 1}
+  _artGrayTint: {r: 0.55, g: 0.55, b: 0.55, a: 1}
+  _tagHeightFactor: 0.13
+  _tagFontFactor: 0.07
+  _tagPaddingFactor: 0.08
+  _tagColor: {r: 0.067, g: 0.067, b: 0.067, a: 1}
+  _tagTextColor: {r: 1, g: 1, b: 1, a: 1}
   _spotlightDimAlpha: 0.3
   _spotlightScale: 1.12
   _spotlightGrayAmount: 0.7
@@ -8865,6 +9141,21 @@ MonoBehaviour:
   _emptyColor: {r: 0.3, g: 0.3, b: 0.3, a: 1}
   _dimmedTint: {r: 0.5, g: 0.5, b: 0.5, a: 1}
   _selectedScale: 1.08
+  _hiddenArtPath: "\uCEF4\uD3EC\uB10C\uD2B8/\uC0C1\uB300_\uD6A8\uACFC\uCE74\uB4DC/\uBE44\uACF5\uAC1C_\uB4B7\uBA74"
+  _artActiveLabel: "\uC561\uD2F0\uBE0C"
+  _artPassiveLabel: "\uD328\uC2DC\uBE0C"
+  _artGradeLetters:
+  - C
+  - R
+  - E
+  - L
+  _artDimmedTint: {r: 0.6, g: 0.6, b: 0.6, a: 1}
+  _artGrayTint: {r: 0.55, g: 0.55, b: 0.55, a: 1}
+  _tagHeightFactor: 0.13
+  _tagFontFactor: 0.07
+  _tagPaddingFactor: 0.08
+  _tagColor: {r: 0.067, g: 0.067, b: 0.067, a: 1}
+  _tagTextColor: {r: 1, g: 1, b: 1, a: 1}
   _spotlightDimAlpha: 0.3
   _spotlightScale: 1.12
   _spotlightGrayAmount: 0.7
@@ -10031,6 +10322,21 @@ MonoBehaviour:
   _emptyColor: {r: 0.3, g: 0.3, b: 0.3, a: 1}
   _dimmedTint: {r: 0.5, g: 0.5, b: 0.5, a: 1}
   _selectedScale: 1.08
+  _hiddenArtPath: "\uCEF4\uD3EC\uB10C\uD2B8/\uC0C1\uB300_\uD6A8\uACFC\uCE74\uB4DC/\uBE44\uACF5\uAC1C_\uB4B7\uBA74"
+  _artActiveLabel: "\uC561\uD2F0\uBE0C"
+  _artPassiveLabel: "\uD328\uC2DC\uBE0C"
+  _artGradeLetters:
+  - C
+  - R
+  - E
+  - L
+  _artDimmedTint: {r: 0.6, g: 0.6, b: 0.6, a: 1}
+  _artGrayTint: {r: 0.55, g: 0.55, b: 0.55, a: 1}
+  _tagHeightFactor: 0.13
+  _tagFontFactor: 0.07
+  _tagPaddingFactor: 0.08
+  _tagColor: {r: 0.067, g: 0.067, b: 0.067, a: 1}
+  _tagTextColor: {r: 1, g: 1, b: 1, a: 1}
   _spotlightDimAlpha: 0.3
   _spotlightScale: 1.12
   _spotlightGrayAmount: 0.7
@@ -10515,6 +10821,21 @@ MonoBehaviour:
   _emptyColor: {r: 0.3, g: 0.3, b: 0.3, a: 1}
   _dimmedTint: {r: 0.5, g: 0.5, b: 0.5, a: 1}
   _selectedScale: 1.08
+  _hiddenArtPath: "\uCEF4\uD3EC\uB10C\uD2B8/\uC0C1\uB300_\uD6A8\uACFC\uCE74\uB4DC/\uBE44\uACF5\uAC1C_\uB4B7\uBA74"
+  _artActiveLabel: "\uC561\uD2F0\uBE0C"
+  _artPassiveLabel: "\uD328\uC2DC\uBE0C"
+  _artGradeLetters:
+  - C
+  - R
+  - E
+  - L
+  _artDimmedTint: {r: 0.6, g: 0.6, b: 0.6, a: 1}
+  _artGrayTint: {r: 0.55, g: 0.55, b: 0.55, a: 1}
+  _tagHeightFactor: 0.13
+  _tagFontFactor: 0.07
+  _tagPaddingFactor: 0.08
+  _tagColor: {r: 0.067, g: 0.067, b: 0.067, a: 1}
+  _tagTextColor: {r: 1, g: 1, b: 1, a: 1}
   _spotlightDimAlpha: 0.3
   _spotlightScale: 1.12
   _spotlightGrayAmount: 0.7
@@ -10701,6 +11022,21 @@ MonoBehaviour:
   _emptyColor: {r: 0.3, g: 0.3, b: 0.3, a: 1}
   _dimmedTint: {r: 0.5, g: 0.5, b: 0.5, a: 1}
   _selectedScale: 1.08
+  _hiddenArtPath: "\uCEF4\uD3EC\uB10C\uD2B8/\uC0C1\uB300_\uD6A8\uACFC\uCE74\uB4DC/\uBE44\uACF5\uAC1C_\uB4B7\uBA74"
+  _artActiveLabel: "\uC561\uD2F0\uBE0C"
+  _artPassiveLabel: "\uD328\uC2DC\uBE0C"
+  _artGradeLetters:
+  - C
+  - R
+  - E
+  - L
+  _artDimmedTint: {r: 0.6, g: 0.6, b: 0.6, a: 1}
+  _artGrayTint: {r: 0.55, g: 0.55, b: 0.55, a: 1}
+  _tagHeightFactor: 0.13
+  _tagFontFactor: 0.07
+  _tagPaddingFactor: 0.08
+  _tagColor: {r: 0.067, g: 0.067, b: 0.067, a: 1}
+  _tagTextColor: {r: 1, g: 1, b: 1, a: 1}
   _spotlightDimAlpha: 0.3
   _spotlightScale: 1.12
   _spotlightGrayAmount: 0.7
@@ -11484,6 +11820,13 @@ MonoBehaviour:
   - {fileID: 1843716525}
   - {fileID: 1076787861}
   _backSprite: {fileID: 21300000, guid: 070b24b4157eb134992817d1d94c3bb2, type: 3}
+  _deckPile: {fileID: 1305033247}
+  _deckSkinPath: "\uCEF4\uD3EC\uB10C\uD2B8/\uD6A8\uACFC\uB371_\uB354\uBBF8"
+  _deckSkinLayer: "pile_\uBC30\uACBD"
+  _deckFirstShadowCss: 3
+  _deckFirstShadowColor: {r: 0.031, g: 0.125, b: 0.098, a: 1}
+  _deckSecondShadowCss: 6
+  _deckSecondShadowColor: {r: 0.024, g: 0.094, b: 0.071, a: 1}
   _dropOffset: {x: 0, y: 80}
   _dropRotation: 20
   _dropDuration: 0.45
@@ -11696,6 +12039,21 @@ MonoBehaviour:
   _emptyColor: {r: 0.3, g: 0.3, b: 0.3, a: 1}
   _dimmedTint: {r: 0.5, g: 0.5, b: 0.5, a: 1}
   _selectedScale: 1.08
+  _hiddenArtPath: "\uCEF4\uD3EC\uB10C\uD2B8/\uC0C1\uB300_\uD6A8\uACFC\uCE74\uB4DC/\uBE44\uACF5\uAC1C_\uB4B7\uBA74"
+  _artActiveLabel: "\uC561\uD2F0\uBE0C"
+  _artPassiveLabel: "\uD328\uC2DC\uBE0C"
+  _artGradeLetters:
+  - C
+  - R
+  - E
+  - L
+  _artDimmedTint: {r: 0.6, g: 0.6, b: 0.6, a: 1}
+  _artGrayTint: {r: 0.55, g: 0.55, b: 0.55, a: 1}
+  _tagHeightFactor: 0.13
+  _tagFontFactor: 0.07
+  _tagPaddingFactor: 0.08
+  _tagColor: {r: 0.067, g: 0.067, b: 0.067, a: 1}
+  _tagTextColor: {r: 1, g: 1, b: 1, a: 1}
   _spotlightDimAlpha: 0.3
   _spotlightScale: 1.12
   _spotlightGrayAmount: 0.7
@@ -12016,6 +12374,17 @@ MonoBehaviour:
     _discardSlotSize: {x: 150, y: 64}
     _discardRowY: -196
     _discardFontSize: 14
+    _skinPath: "\uCEF4\uD3EC\uB10C\uD2B8/\uB4DC\uB798\uD504\uD2B8_\uCC3D"
+    _grayButtonPath: "\uCEF4\uD3EC\uB10C\uD2B8/\uC548\uB0B4\uC0C1\uC790_\uD328\uAD6C\uC131"
+    _grayButtonLayer: "011_3_btn_\uBC30\uACBD"
+    _modalShadowCss: 8
+    _modalShadowColor: {r: 0, g: 0, b: 0, a: 0.45}
+    _confirmShadowCss: 6
+    _confirmShadowColor: {r: 0.55, g: 0.194, b: 0.129, a: 1}
+    _grayShadowCss: 4
+    _grayShadowColor: {r: 0.136, g: 0.164, b: 0.153, a: 1}
+    _skinPressedTint: {r: 0.85, g: 0.85, b: 0.85, a: 1}
+    _skinDisabledTint: {r: 0.4, g: 0.78, b: 1, a: 1}
   _previewInventoryLabel: "\uD6A8\uACFC \uC778\uBCA4\uD1A0\uB9AC"
   _previewTypeLabel: "\uC561\uD2F0\uBE0C / \uD328\uC2DC\uBE0C"
   _previewInventoryValueFormat: "{0}/{1} \u2192 {2}/{3}"
@@ -12029,6 +12398,20 @@ MonoBehaviour:
   - R
   - E
   - L
+  _tagSkinPath: "\uCEF4\uD3EC\uB10C\uD2B8/\uB4DC\uB798\uD504\uD2B8_\uCC3D"
+  _selectableTagLayer: "006_5_dm-tag_\uBC30\uACBD"
+  _selectedTagLayer: "020_5_dm-tag_\uBC30\uACBD"
+  _epicTagLayer: "053_6_rar-tag_\uBC30\uACBD"
+  _legendTagLayer: "035_6_rar-tag_\uBC30\uACBD"
+  _cardBackPath: "\uCEF4\uD3EC\uB10C\uD2B8/\uD6A8\uACFC\uB371_\uB354\uBBF8"
+  _cardBackLayer: "pile_\uBC30\uACBD"
+  _selectableTagTextColor: {r: 0.957, g: 0.945, b: 0.91, a: 1}
+  _selectedTagTextColor: {r: 0.067, g: 0.067, b: 0.067, a: 1}
+  _epicTagTextColor: {r: 1, g: 1, b: 1, a: 1}
+  _legendTagTextColor: {r: 0.353, g: 0.227, b: 0, a: 1}
+  _topTagHeight: 31
+  _bottomTagHeight: 41
+  _tagPaddingX: 28
   _flipBackSeconds: 0.28
   _flipFaceDelay: 0.14
   _flipFaceSeconds: 0.4
@@ -12424,6 +12807,21 @@ MonoBehaviour:
   _emptyColor: {r: 0.3, g: 0.3, b: 0.3, a: 1}
   _dimmedTint: {r: 0.5, g: 0.5, b: 0.5, a: 1}
   _selectedScale: 1.08
+  _hiddenArtPath: "\uCEF4\uD3EC\uB10C\uD2B8/\uC0C1\uB300_\uD6A8\uACFC\uCE74\uB4DC/\uBE44\uACF5\uAC1C_\uB4B7\uBA74"
+  _artActiveLabel: "\uC561\uD2F0\uBE0C"
+  _artPassiveLabel: "\uD328\uC2DC\uBE0C"
+  _artGradeLetters:
+  - C
+  - R
+  - E
+  - L
+  _artDimmedTint: {r: 0.6, g: 0.6, b: 0.6, a: 1}
+  _artGrayTint: {r: 0.55, g: 0.55, b: 0.55, a: 1}
+  _tagHeightFactor: 0.13
+  _tagFontFactor: 0.07
+  _tagPaddingFactor: 0.08
+  _tagColor: {r: 0.067, g: 0.067, b: 0.067, a: 1}
+  _tagTextColor: {r: 1, g: 1, b: 1, a: 1}
   _spotlightDimAlpha: 0.3
   _spotlightScale: 1.12
   _spotlightGrayAmount: 0.7
@@ -13611,6 +14009,22 @@ MonoBehaviour:
   _grayButtonColor: {r: 0.247, g: 0.298, b: 0.278, a: 1}
   _primaryButtonColor: {r: 1, g: 0.353, b: 0.235, a: 1}
   _disabledButtonColor: {r: 0.32, g: 0.4, b: 0.37, a: 1}
+  _skinPath: "\uCEF4\uD3EC\uB10C\uD2B8/\uC548\uB0B4\uC0C1\uC790_\uD328\uAD6C\uC131"
+  _boxLayer: "evbox_\uBC30\uACBD"
+  _pillLayer: "ev-r_\uBC30\uACBD"
+  _hintLayer: "ev-hint_\uBC30\uACBD"
+  _grayButtonLayer: "011_3_btn_\uBC30\uACBD"
+  _primaryButtonLayer: "015_3_btn_\uBC30\uACBD"
+  _boxShadowCss: 6
+  _boxShadowColor: {r: 0, g: 0, b: 0, a: 0.35}
+  _buttonShadowCss: 4
+  _grayButtonShadow: {r: 0.136, g: 0.164, b: 0.153, a: 1}
+  _primaryButtonShadow: {r: 0.55, g: 0.194, b: 0.129, a: 1}
+  _skinPressedTint: {r: 0.85, g: 0.85, b: 0.85, a: 1}
+  _skinDisabledTint: {r: 0.4, g: 0.78, b: 1, a: 1}
+  _skinGrayDisabledTint: {r: 0.6, g: 0.6, b: 0.6, a: 1}
+  _bigScoreDigitSet: "\uC810\uC218\uACF5\uC2DD_\uC22B\uC790\uAE30\uD638"
+  _assetBigScoreFontCss: 46
 --- !u!1 &1735379245
 GameObject:
   m_ObjectHideFlags: 0
@@ -14066,6 +14480,21 @@ MonoBehaviour:
   _emptyColor: {r: 0.3, g: 0.3, b: 0.3, a: 1}
   _dimmedTint: {r: 0.5, g: 0.5, b: 0.5, a: 1}
   _selectedScale: 1.08
+  _hiddenArtPath: "\uCEF4\uD3EC\uB10C\uD2B8/\uC0C1\uB300_\uD6A8\uACFC\uCE74\uB4DC/\uBE44\uACF5\uAC1C_\uB4B7\uBA74"
+  _artActiveLabel: "\uC561\uD2F0\uBE0C"
+  _artPassiveLabel: "\uD328\uC2DC\uBE0C"
+  _artGradeLetters:
+  - C
+  - R
+  - E
+  - L
+  _artDimmedTint: {r: 0.6, g: 0.6, b: 0.6, a: 1}
+  _artGrayTint: {r: 0.55, g: 0.55, b: 0.55, a: 1}
+  _tagHeightFactor: 0.13
+  _tagFontFactor: 0.07
+  _tagPaddingFactor: 0.08
+  _tagColor: {r: 0.067, g: 0.067, b: 0.067, a: 1}
+  _tagTextColor: {r: 1, g: 1, b: 1, a: 1}
   _spotlightDimAlpha: 0.3
   _spotlightScale: 1.12
   _spotlightGrayAmount: 0.7
@@ -15370,6 +15799,21 @@ MonoBehaviour:
   _emptyColor: {r: 0.3, g: 0.3, b: 0.3, a: 1}
   _dimmedTint: {r: 0.5, g: 0.5, b: 0.5, a: 1}
   _selectedScale: 1.08
+  _hiddenArtPath: "\uCEF4\uD3EC\uB10C\uD2B8/\uC0C1\uB300_\uD6A8\uACFC\uCE74\uB4DC/\uBE44\uACF5\uAC1C_\uB4B7\uBA74"
+  _artActiveLabel: "\uC561\uD2F0\uBE0C"
+  _artPassiveLabel: "\uD328\uC2DC\uBE0C"
+  _artGradeLetters:
+  - C
+  - R
+  - E
+  - L
+  _artDimmedTint: {r: 0.6, g: 0.6, b: 0.6, a: 1}
+  _artGrayTint: {r: 0.55, g: 0.55, b: 0.55, a: 1}
+  _tagHeightFactor: 0.13
+  _tagFontFactor: 0.07
+  _tagPaddingFactor: 0.08
+  _tagColor: {r: 0.067, g: 0.067, b: 0.067, a: 1}
+  _tagTextColor: {r: 1, g: 1, b: 1, a: 1}
   _spotlightDimAlpha: 0.3
   _spotlightScale: 1.12
   _spotlightGrayAmount: 0.7
@@ -15540,6 +15984,21 @@ MonoBehaviour:
   _emptyColor: {r: 0.3, g: 0.3, b: 0.3, a: 1}
   _dimmedTint: {r: 0.5, g: 0.5, b: 0.5, a: 1}
   _selectedScale: 1.08
+  _hiddenArtPath: "\uCEF4\uD3EC\uB10C\uD2B8/\uC0C1\uB300_\uD6A8\uACFC\uCE74\uB4DC/\uBE44\uACF5\uAC1C_\uB4B7\uBA74"
+  _artActiveLabel: "\uC561\uD2F0\uBE0C"
+  _artPassiveLabel: "\uD328\uC2DC\uBE0C"
+  _artGradeLetters:
+  - C
+  - R
+  - E
+  - L
+  _artDimmedTint: {r: 0.6, g: 0.6, b: 0.6, a: 1}
+  _artGrayTint: {r: 0.55, g: 0.55, b: 0.55, a: 1}
+  _tagHeightFactor: 0.13
+  _tagFontFactor: 0.07
+  _tagPaddingFactor: 0.08
+  _tagColor: {r: 0.067, g: 0.067, b: 0.067, a: 1}
+  _tagTextColor: {r: 1, g: 1, b: 1, a: 1}
   _spotlightDimAlpha: 0.3
   _spotlightScale: 1.12
   _spotlightGrayAmount: 0.7
@@ -16489,6 +16948,21 @@ MonoBehaviour:
   _emptyColor: {r: 0.3, g: 0.3, b: 0.3, a: 1}
   _dimmedTint: {r: 0.5, g: 0.5, b: 0.5, a: 1}
   _selectedScale: 1.08
+  _hiddenArtPath: "\uCEF4\uD3EC\uB10C\uD2B8/\uC0C1\uB300_\uD6A8\uACFC\uCE74\uB4DC/\uBE44\uACF5\uAC1C_\uB4B7\uBA74"
+  _artActiveLabel: "\uC561\uD2F0\uBE0C"
+  _artPassiveLabel: "\uD328\uC2DC\uBE0C"
+  _artGradeLetters:
+  - C
+  - R
+  - E
+  - L
+  _artDimmedTint: {r: 0.6, g: 0.6, b: 0.6, a: 1}
+  _artGrayTint: {r: 0.55, g: 0.55, b: 0.55, a: 1}
+  _tagHeightFactor: 0.13
+  _tagFontFactor: 0.07
+  _tagPaddingFactor: 0.08
+  _tagColor: {r: 0.067, g: 0.067, b: 0.067, a: 1}
+  _tagTextColor: {r: 1, g: 1, b: 1, a: 1}
   _spotlightDimAlpha: 0.3
   _spotlightScale: 1.12
   _spotlightGrayAmount: 0.7
@@ -16896,6 +17370,15 @@ MonoBehaviour:
   _fill: {fileID: 1894762775}
   _label: {fileID: 1386253026}
   _format: "\uB098 HP {0} / {1}"
+  _digitSet: "HP\uC22B\uC790_\uD50C\uB808\uC774\uC5B4"
+  _hpLabelText: HP
+  _digitFontSize: 36
+  _assetDigitFontCss: 46
+  _hpLabelFontSize: 17
+  _maxFontSize: 22
+  _mutedColor: {r: 0.624, g: 0.796, b: 0.722, a: 1}
+  _aboveBarGap: 5
+  _partGap: 8
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
