@@ -17,6 +17,8 @@ namespace Poker_Card
             public EffectCardFace Face;
             public Text TopTag;
             public Text BottomTag;
+            public Image TopTagBack;
+            public Image BottomTagBack;
         }
 
         [SerializeField] private GameObject _panel;
@@ -78,6 +80,27 @@ namespace Poker_Card
         [SerializeField] private string _confirmFormat = "선택 확정 · {0} 획득";
         [SerializeField] private string _confirmEmptyText = "카드를 선택하세요";
         [SerializeField] private string[] _gradeLetters = { "C", "R", "E", "L" };
+
+        [Header("카드 위·아래 태그 바탕 (RuneUI 드래프트_창)")]
+        [SerializeField] private string _tagSkinPath = "컴포넌트/드래프트_창";
+        [SerializeField] private string _selectableTagLayer = "006_5_dm-tag_배경";
+        [SerializeField] private string _selectedTagLayer = "020_5_dm-tag_배경";
+        [SerializeField] private string _epicTagLayer = "053_6_rar-tag_배경";
+        [SerializeField] private string _legendTagLayer = "035_6_rar-tag_배경";
+        [SerializeField] private string _cardBackPath = "컴포넌트/효과덱_더미";
+        [SerializeField] private string _cardBackLayer = "pile_배경";
+        [SerializeField] private Color _selectableTagTextColor = new Color(0.957f, 0.945f, 0.91f, 1f);
+        [SerializeField] private Color _selectedTagTextColor = new Color(0.067f, 0.067f, 0.067f, 1f);
+        [SerializeField] private Color _epicTagTextColor = Color.white;
+        [SerializeField] private Color _legendTagTextColor = new Color(0.353f, 0.227f, 0f, 1f);
+        [SerializeField] private float _topTagHeight = 31f;
+        [SerializeField] private float _bottomTagHeight = 41f;
+        [SerializeField] private float _tagPaddingX = 28f;
+
+        private Sprite _selectableTagSprite;
+        private Sprite _selectedTagSprite;
+        private Sprite _epicTagSprite;
+        private Sprite _legendTagSprite;
 
         private EffectBattleCoordinator _coordinator;
         private int _selectedOffer = -1;
@@ -474,6 +497,10 @@ namespace Poker_Card
         {
             var font = _font != null ? _font : _hintText.font;
             _offerVisuals = new OfferVisual[_offerSlots.Length];
+            _selectableTagSprite = RuneUiKit.LoadBoxSprite(_tagSkinPath, _selectableTagLayer);
+            _selectedTagSprite = RuneUiKit.LoadBoxSprite(_tagSkinPath, _selectedTagLayer);
+            _epicTagSprite = RuneUiKit.LoadBoxSprite(_tagSkinPath, _epicTagLayer);
+            _legendTagSprite = RuneUiKit.LoadBoxSprite(_tagSkinPath, _legendTagLayer);
 
             for (int i = 0; i < _offerSlots.Length; i++)
             {
@@ -482,12 +509,24 @@ namespace Poker_Card
 
                 var visual = new OfferVisual();
                 visual.Glow = CreateChildImage("Glow", slotRect, _offerCardSize + new Vector2(_glowPadding, _glowPadding) * 2f, Color.clear);
-                visual.Back = CreateChildImage("Back", slotRect, _offerCardSize, _cardBackColor).gameObject;
+                var back = CreateChildImage("Back", slotRect, _offerCardSize, _cardBackColor);
+                var backSprite = RuneUiKit.LoadBoxSprite(_cardBackPath, _cardBackLayer);
+                if (backSprite != null)
+                {
+                    back.sprite = backSprite;
+                    back.color = Color.white;
+                }
+
+                visual.Back = back.gameObject;
                 CreateChildText("BackMark", visual.Back.GetComponent<RectTransform>(), font, _offerCardSize, Mathf.RoundToInt(_offerCardSize.y * 0.3f),
                     Color.white, TextAnchor.MiddleCenter).text = _hiddenOfferText;
                 visual.Face = EffectCardFace.Create(slotRect, font, _offerCardSize);
 
                 float tagOffset = _offerCardSize.y / 2f + _offerTagSpace / 2f;
+                visual.TopTagBack = CreateChildImage("TopTagBack", slotRect, Vector2.zero, Color.white);
+                visual.TopTagBack.rectTransform.anchoredPosition = new Vector2(0f, tagOffset);
+                visual.BottomTagBack = CreateChildImage("BottomTagBack", slotRect, Vector2.zero, Color.white);
+                visual.BottomTagBack.rectTransform.anchoredPosition = new Vector2(0f, -tagOffset);
                 visual.TopTag = CreateChildText("TopTag", slotRect, font, new Vector2(_offerCardSize.x, _offerTagSpace), 22, Color.white, TextAnchor.MiddleCenter);
                 visual.TopTag.rectTransform.anchoredPosition = new Vector2(0f, tagOffset);
                 visual.BottomTag = CreateChildText("BottomTag", slotRect, font, new Vector2(_offerCardSize.x, _offerTagSpace), 24, Color.white, TextAnchor.MiddleCenter);
@@ -498,6 +537,22 @@ namespace Poker_Card
             // 카드가 커졌으니 한 줄 전체가 그 높이를 갖게 해, 아래 줄과 겹치지 않게 한다.
             var row = (RectTransform)_offerSlots[0].transform.parent;
             row.sizeDelta = new Vector2(row.sizeDelta.x, _offerCardSize.y + _offerTagSpace * 2f);
+        }
+
+        // 태그 글자 뒤에 에셋 알약 바탕을 깔고, 바탕 위에서 읽히는 글자색으로 바꾼다. 글자가 없거나 그림이 없으면 바탕을 숨긴다.
+        private void SetTagBack(Text tag, Image back, Sprite sprite, Color textColor, float height)
+        {
+            bool show = sprite != null && !string.IsNullOrEmpty(tag.text);
+            back.gameObject.SetActive(show);
+            if (!show)
+            {
+                return;
+            }
+
+            back.sprite = sprite;
+            back.type = sprite.border != Vector4.zero ? Image.Type.Sliced : Image.Type.Simple;
+            back.rectTransform.sizeDelta = new Vector2(tag.preferredWidth + _tagPaddingX, height);
+            tag.color = textColor;
         }
 
         private static Image CreateChildImage(string name, RectTransform parent, Vector2 size, Color color)
@@ -561,6 +616,8 @@ namespace Poker_Card
                     visual.Glow.color = Color.clear;
                     visual.TopTag.text = string.Empty;
                     visual.BottomTag.text = string.Empty;
+                    visual.TopTagBack.gameObject.SetActive(false);
+                    visual.BottomTagBack.gameObject.SetActive(false);
                     continue;
                 }
 
@@ -587,8 +644,14 @@ namespace Poker_Card
                 visual.Glow.color = selected ? _glowColor : Color.clear;
                 visual.TopTag.text = selected ? _selectedTag : _selectableTag;
                 visual.TopTag.color = selected ? _glowColor : Color.white;
-                visual.BottomTag.text = card.Grade == EffectGrade.Legend ? _legendTag : card.Grade == EffectGrade.Epic ? _epicTag : string.Empty;
+                SetTagBack(visual.TopTag, visual.TopTagBack, selected ? _selectedTagSprite : _selectableTagSprite,
+                    selected ? _selectedTagTextColor : _selectableTagTextColor, _topTagHeight);
+
+                bool legend = card.Grade == EffectGrade.Legend;
+                visual.BottomTag.text = legend ? _legendTag : card.Grade == EffectGrade.Epic ? _epicTag : string.Empty;
                 visual.BottomTag.color = gradeColor;
+                SetTagBack(visual.BottomTag, visual.BottomTagBack, legend ? _legendTagSprite : _epicTagSprite,
+                    legend ? _legendTagTextColor : _epicTagTextColor, _bottomTagHeight);
             }
         }
 

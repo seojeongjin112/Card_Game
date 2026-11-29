@@ -47,6 +47,23 @@ namespace Poker_Card
         [SerializeField] private float _discardRowY = -196f;
         [SerializeField] private int _discardFontSize = 14;
 
+        [Header("RuneUI 그림 (배경만 입히고 글자와 배치는 그대로)")]
+        [SerializeField] private string _skinPath = "컴포넌트/드래프트_창";
+        [SerializeField] private string _grayButtonPath = "컴포넌트/안내상자_패구성";
+        [SerializeField] private string _grayButtonLayer = "011_3_btn_배경";
+
+        // 프로토타입 CSS 그림자(1440 기준): 창 8px 8px rgba(0,0,0,.45), 확정 버튼 0 6px 진한 주황, 회색 버튼 0 4px.
+        [SerializeField] private float _modalShadowCss = 8f;
+        [SerializeField] private Color _modalShadowColor = new Color(0f, 0f, 0f, 0.45f);
+        [SerializeField] private float _confirmShadowCss = 6f;
+        [SerializeField] private Color _confirmShadowColor = new Color(0.55f, 0.194f, 0.129f, 1f);
+        [SerializeField] private float _grayShadowCss = 4f;
+        [SerializeField] private Color _grayShadowColor = new Color(0.136f, 0.164f, 0.153f, 1f);
+        [SerializeField] private Color _skinPressedTint = new Color(0.85f, 0.85f, 0.85f, 1f);
+
+        // 프로토타입 비활성 버튼(grayscale .7, brightness .6)을 주황 그림에 곱해 내는 색.
+        [SerializeField] private Color _skinDisabledTint = new Color(0.4f, 0.78f, 1f, 1f);
+
         public Vector2 ModalSize => _modalSize;
         public float FrameBorder => _frameBorder;
         public Color DimColor => _dimColor;
@@ -85,6 +102,17 @@ namespace Poker_Card
         public Vector2 DiscardSlotSize => _discardSlotSize;
         public float DiscardRowY => _discardRowY;
         public int DiscardFontSize => _discardFontSize;
+        public string SkinPath => _skinPath;
+        public string GrayButtonPath => _grayButtonPath;
+        public string GrayButtonLayer => _grayButtonLayer;
+        public float ModalShadowCss => _modalShadowCss;
+        public Color ModalShadowColor => _modalShadowColor;
+        public float ConfirmShadowCss => _confirmShadowCss;
+        public Color ConfirmShadowColor => _confirmShadowColor;
+        public float GrayShadowCss => _grayShadowCss;
+        public Color GrayShadowColor => _grayShadowColor;
+        public Color SkinPressedTint => _skinPressedTint;
+        public Color SkinDisabledTint => _skinDisabledTint;
     }
 
     // 프로토타입식 표 모양 미리보기를 이루는 글자들. 드래프트 창이 내용을 채운다.
@@ -99,6 +127,9 @@ namespace Poker_Card
         public Text CardName;
         public Text CardDescription;
         public Text CardInfo;
+
+        // 미리보기 패널 바탕에 RuneUI 그림을 입혔는지. 입혔으면 패널 자체 색은 지운다.
+        public bool Skinned;
     }
 
     // 장면에 이미 있는 드래프트 창 오브젝트의 위치·색을 프로토타입처럼 다시 배치하고, 모자란 틀은 코드로 만든다.
@@ -128,6 +159,14 @@ namespace Poker_Card
             border.transform.SetAsFirstSibling();
             body.transform.SetSiblingIndex(1);
 
+            // 에셋 창 그림에는 흰 테두리가 들어 있으므로, 바탕을 테두리 크기까지 키우고 따로 그린 테두리는 끈다.
+            if (SetSkin(body, RuneUiKit.LoadBoxSprite(s.SkinPath, "mbox_배경")))
+            {
+                body.rectTransform.sizeDelta = border.rectTransform.sizeDelta;
+                border.enabled = false;
+                AddShadow(body.gameObject, new Vector2(s.ModalShadowCss, -s.ModalShadowCss), s.ModalShadowColor);
+            }
+
             Place(title.rectTransform, new Vector2(left + 450f, top - s.TitleTop), new Vector2(900f, 60f));
             title.text = s.Title;
             title.fontSize = s.TitleFontSize;
@@ -140,6 +179,7 @@ namespace Poker_Card
             subtitle.text = s.Subtitle;
 
             var tagBack = CreateImage("PickTagBack", panel, new Vector2(right - s.PickTagSize.x / 2f, top - s.PickTagTop), s.PickTagSize, new Color(0.02f, 0.1f, 0.08f, 1f));
+            SetSkin(tagBack, RuneUiKit.LoadBoxSprite(s.SkinPath, "tagb_배경"));
             var tag = CreateText("PickTag", panel, font, new Vector2(right - s.PickTagSize.x / 2f, top - s.PickTagTop), s.PickTagSize, 18,
                 TextAnchor.MiddleCenter, Color.white, FontStyle.Bold);
             tag.text = s.PickTag;
@@ -166,6 +206,12 @@ namespace Poker_Card
             oldPreviewText.enabled = false;
             var parts = BuildPreview(s, font, previewPanel);
 
+            // 미리보기 그림은 모서리가 둥글어서, 그 아래 네모난 패널 색이 비치지 않게 지운다.
+            if (parts.Skinned && previewBack != null)
+            {
+                previewBack.color = Color.clear;
+            }
+
             // 아래쪽: 왼쪽에 작은 안내문, 오른쪽에 큰 확정 버튼, 그 왼쪽에 (가득 찼을 때만 쓰는) 포기 버튼.
             float bottomY = bottom + s.BottomMargin;
             Place(hint.rectTransform, new Vector2(left + 430f, bottomY), new Vector2(860f, 36f));
@@ -175,6 +221,8 @@ namespace Poker_Card
 
             StyleButton(confirm, new Vector2(right - s.ConfirmSize.x / 2f, bottomY), s.ConfirmSize, s.ConfirmColor, s.ConfirmDisabledColor, s.ConfirmFontSize, null);
             StyleButton(skip, new Vector2(right - s.ConfirmSize.x - s.SkipSize.x / 2f - 20f, bottomY), s.SkipSize, s.SkipColor, s.ConfirmDisabledColor, 22, s.SkipText);
+            SkinButton(s, confirm, RuneUiKit.LoadBoxSprite(s.SkinPath, "dmOk_btn_배경"), s.ConfirmShadowCss, s.ConfirmShadowColor, s.SkinDisabledTint);
+            SkinButton(s, skip, RuneUiKit.LoadBoxSprite(s.GrayButtonPath, s.GrayButtonLayer), s.GrayShadowCss, s.GrayShadowColor, s.SkinPressedTint);
 
             // 교체 모드에서 보이는 내 장착 카드 줄은 창 폭 안에 들어가도록 작게 줄인다.
             if (equippedRow != null)
@@ -204,8 +252,15 @@ namespace Poker_Card
             float padding = 28f;
             float innerW = w - padding * 2f;
 
-            CreateImage("PreviewBorder", previewPanel, Vector2.zero, s.PreviewSize, s.PreviewBorderColor).transform.SetAsFirstSibling();
-            CreateImage("PreviewInner", previewPanel, Vector2.zero, s.PreviewSize - new Vector2(6f, 6f), s.PreviewColor).transform.SetSiblingIndex(1);
+            var previewBorder = CreateImage("PreviewBorder", previewPanel, Vector2.zero, s.PreviewSize, s.PreviewBorderColor);
+            previewBorder.transform.SetAsFirstSibling();
+            var previewInner = CreateImage("PreviewInner", previewPanel, Vector2.zero, s.PreviewSize - new Vector2(6f, 6f), s.PreviewColor);
+            previewInner.transform.SetSiblingIndex(1);
+            if (SetSkin(previewBorder, RuneUiKit.LoadBoxSprite(s.SkinPath, "dm-prev_배경")))
+            {
+                previewInner.enabled = false;
+                parts.Skinned = true;
+            }
 
             parts.Header = CreateText("PreviewHeader", previewPanel, font, new Vector2(0f, h / 2f - 40f), new Vector2(innerW, 40f), 26, TextAnchor.MiddleLeft, Color.white, FontStyle.Bold);
             parts.Header.text = s.PreviewHeader;
@@ -216,6 +271,7 @@ namespace Poker_Card
             parts.Row2Value = CreateText("Row2Value", previewPanel, font, new Vector2(0f, h / 2f - 150f), new Vector2(innerW, 34f), 24, TextAnchor.MiddleRight, Color.white, FontStyle.Bold);
 
             var boxImage = CreateImage("CardBox", previewPanel, new Vector2(0f, -h / 2f + 92f), new Vector2(innerW, 135f), s.CardBoxColor);
+            SetSkin(boxImage, RuneUiKit.LoadBoxSprite(s.SkinPath, "pv-e_배경"));
             parts.CardBox = boxImage.gameObject;
             var box = boxImage.rectTransform;
             parts.CardName = CreateText("CardName", box, font, new Vector2(0f, 46f), new Vector2(innerW - 36f, 36f), 26, TextAnchor.MiddleLeft, s.CardBoxTextColor, FontStyle.Bold);
@@ -254,6 +310,46 @@ namespace Poker_Card
                     label.text = text;
                 }
             }
+        }
+
+        // 그림이 있으면 Image에 9-slice로 입히고 원래 색 곱하기를 없앤다. 입혔는지 돌려준다.
+        private static bool SetSkin(Image image, Sprite sprite)
+        {
+            if (sprite == null)
+            {
+                return false;
+            }
+
+            image.sprite = sprite;
+            image.type = sprite.border != Vector4.zero ? Image.Type.Sliced : Image.Type.Simple;
+            image.color = Color.white;
+            return true;
+        }
+
+        // 버튼 그림에 이미 색이 있으므로 색조는 눌림과 비활성 표시에만 쓴다.
+        private static void SkinButton(EffectDraftLayoutSettings s, Button button, Sprite sprite, float shadowCss, Color shadowColor, Color disabledTint)
+        {
+            var image = button.GetComponent<Image>();
+            if (image == null || !SetSkin(image, sprite))
+            {
+                return;
+            }
+
+            var colors = button.colors;
+            colors.normalColor = Color.white;
+            colors.highlightedColor = Color.white;
+            colors.selectedColor = Color.white;
+            colors.pressedColor = s.SkinPressedTint;
+            colors.disabledColor = disabledTint;
+            button.colors = colors;
+            AddShadow(button.gameObject, new Vector2(0f, -shadowCss), shadowColor);
+        }
+
+        private static void AddShadow(GameObject target, Vector2 css, Color color)
+        {
+            var shadow = target.AddComponent<Shadow>();
+            shadow.effectDistance = css * RuneUiKit.Scale;
+            shadow.effectColor = color;
         }
 
         private static void Place(RectTransform rect, Vector2 position, Vector2 size)
