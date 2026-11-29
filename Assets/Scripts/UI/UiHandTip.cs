@@ -25,6 +25,13 @@ namespace Poker_Card
         [SerializeField] private float _fadeSeconds = 0.15f;
         [SerializeField] private float _edgeMargin = 8f;
 
+        [Header("RuneUI 그림 (상자와 예시 카드 칸, 글자는 코드)")]
+        [SerializeField] private string _skinPath = "컴포넌트/툴팁";
+        [SerializeField] private string _tipLayer = "tip_배경";
+        [SerializeField] private string _chipLayer = "hx-c_배경";
+
+        private bool _skinned;
+
         private RectTransform _rect;
         private CanvasGroup _group;
         private Text _title;
@@ -81,6 +88,32 @@ namespace Poker_Card
                 _cardTexts[i] = text;
                 _cardOutlines[i] = cardBorder;
             }
+
+            ApplySkin(border, paper);
+        }
+
+        // 에셋 상자 그림에는 흰 바탕과 검은 테두리가 함께 들어 있으므로 안쪽 종이는 끈다.
+        // 예시 카드 칸도 테두리가 그려진 그림이라, 족보에 쓰인 카드만 금색 테두리 빛을 남긴다.
+        private void ApplySkin(Image border, Image paper)
+        {
+            var tipSprite = RuneUiKit.LoadBoxSprite(_skinPath, _tipLayer);
+            var chipSprite = RuneUiKit.LoadBoxSprite(_skinPath, _chipLayer);
+            if (tipSprite == null || chipSprite == null)
+            {
+                return;
+            }
+
+            border.sprite = tipSprite;
+            border.type = tipSprite.border != Vector4.zero ? Image.Type.Sliced : Image.Type.Simple;
+            border.color = Color.white;
+            paper.enabled = false;
+            foreach (var card in _cardPapers)
+            {
+                card.sprite = chipSprite;
+                card.type = chipSprite.border != Vector4.zero ? Image.Type.Sliced : Image.Type.Simple;
+            }
+
+            _skinned = true;
         }
 
         // anchor 줄의 위쪽 가운데에 상자를 띄운다. 화면 밖으로 나가지 않도록 부모 영역 안으로 밀어 넣는다.
@@ -96,7 +129,8 @@ namespace Poker_Card
                 _cardTexts[i].color = IsRed(code) ? _redColor : _inkColor;
                 _cardPapers[i].color = new Color(_paperColor.r, _paperColor.g, _paperColor.b, hit ? 1f : _kickerAlpha);
                 _cardTexts[i].canvasRenderer.SetAlpha(hit ? 1f : _kickerAlpha);
-                _cardOutlines[i].effectColor = hit ? _hitOutlineColor : new Color(_inkColor.r, _inkColor.g, _inkColor.b, _kickerAlpha);
+                var kickerOutline = _skinned ? Color.clear : new Color(_inkColor.r, _inkColor.g, _inkColor.b, _kickerAlpha);
+                _cardOutlines[i].effectColor = hit ? _hitOutlineColor : kickerOutline;
                 _cardOutlines[i].effectDistance = hit ? new Vector2(3f, 3f) : new Vector2(2f, 2f);
             }
 

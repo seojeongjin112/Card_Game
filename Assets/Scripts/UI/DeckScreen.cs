@@ -611,13 +611,13 @@ namespace Poker_Card
                 string reason = _rules.GetRejectReason(_deck, card);
                 if (reason != null)
                 {
-                    _toast.Show(reason);
+                    _toast.Show(reason, UiToast.Kind.Warning);
                     Refresh();
                     return;
                 }
 
                 _deck.Add(card);
-                _toast.Show(_addedToast);
+                _toast.Show(_addedToast, UiToast.Kind.Success);
             }
 
             PlayerDeckStore.Save(_deck);
@@ -628,7 +628,7 @@ namespace Poker_Card
         {
             _deck = PlayerDeckStore.CreateDefault(_effectDatabase);
             PlayerDeckStore.Save(_deck);
-            _toast.Show(_defaultToast);
+            _toast.Show(_defaultToast, UiToast.Kind.Success);
             Refresh();
         }
 
@@ -636,7 +636,7 @@ namespace Poker_Card
         {
             _deck = _rules.BuildRandomDeck(_effectDatabase.Cards);
             PlayerDeckStore.Save(_deck);
-            _toast.Show(_randomToast);
+            _toast.Show(_randomToast, UiToast.Kind.Success);
             Refresh();
         }
 

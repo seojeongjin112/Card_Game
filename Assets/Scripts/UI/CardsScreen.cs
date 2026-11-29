@@ -659,12 +659,12 @@ namespace Poker_Card
                 string reason = _deckRules.GetRejectReason(_deck, _selected);
                 if (reason != null)
                 {
-                    _toast.Show(reason);
+                    _toast.Show(reason, UiToast.Kind.Warning);
                     return;
                 }
 
                 _deck.Add(_selected);
-                _toast.Show(_addedToast);
+                _toast.Show(_addedToast, UiToast.Kind.Success);
             }
 
             PlayerDeckStore.Save(_deck);
