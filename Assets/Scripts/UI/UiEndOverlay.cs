@@ -47,10 +47,24 @@ namespace Poker_Card
         [SerializeField] private float _riseSeconds = 0.5f;
         [SerializeField] private float _riseHeight = 16f;
 
+        [Header("RuneUI 그림 (제목 글자와 버튼, 회전 광선은 코드 그대로)")]
+        [SerializeField] private string _winSkinPath = "컴포넌트/승리_화면";
+        [SerializeField] private string _loseSkinPath = "컴포넌트/패배_화면";
+        [SerializeField] private string _letterLayerKey = "_span_글자_";
+        [SerializeField] private string _buttonLayerKey = "btn_배경";
+        [SerializeField] private float _assetCenterX = 720f;
+        [SerializeField] private float _buttonShadowCss = 6f;
+        [SerializeField] private Color _winButtonShadow = new Color(0.091f, 0.231f, 0.408f, 1f);
+        [SerializeField] private Color _loseButtonShadow = new Color(0.55f, 0.194f, 0.129f, 1f);
+
         private Image _dim;
         private RectTransform _rays;
         private Image _rayImage;
         private Text[] _letters = new Text[0];
+        private Image[] _letterImages = new Image[0];
+        private float[] _letterXs;
+        private Image _buttonImage;
+        private Shadow _buttonShadow;
         private Shadow[] _shadows = new Shadow[0];
         private Text _subtitle;
         private Text _hp;
@@ -98,6 +112,8 @@ namespace Poker_Card
             _rayImage.color = rayColor;
 
             BuildLetters(win ? "VICTORY" : "DEFEAT", win ? _winTitleColor : _loseTitleColor, win ? _winShadowColor : _loseShadowColor);
+            SkinLetters(win ? _winSkinPath : _loseSkinPath);
+            SkinButton(win);
             _subtitle.text = string.Format(win ? winFormat : loseFormat, round);
             _hp.text = string.Format(hpFormat, Mathf.Max(0, myHp), Mathf.Max(0, enemyHp));
             Apply();
@@ -154,6 +170,7 @@ namespace Poker_Card
             rect.sizeDelta = _buttonSize;
             var image = go.AddComponent<Image>();
             image.color = _buttonColor;
+            _buttonImage = image;
             _button = go.AddComponent<Button>();
             _button.targetGraphic = image;
             _buttonGroup = go.AddComponent<CanvasGroup>();
@@ -187,6 +204,72 @@ namespace Poker_Card
             }
         }
 
+        // 제목 글자를 에셋 글자 그림(그림자 포함)으로 바꾼다. 떨어지는 연출은 글자 오브젝트가 그대로 맡고, 그림은 그 아래에 붙는다.
+        // 글자 간격도 에셋 배치를 따른다. 그림이 모자라면 글자 그대로 둔다.
+        private void SkinLetters(string path)
+        {
+            _letterImages = new Image[_letters.Length];
+            _letterXs = null;
+            var layers = RuneUiKit.GetLayerRects(path, _letterLayerKey);
+            if (layers.Count != _letters.Length)
+            {
+                return;
+            }
+
+            var xs = new float[_letters.Length];
+            for (int i = 0; i < _letters.Length; i++)
+            {
+                var sprite = RuneUiKit.LoadLayerFile(path, layers[i].File);
+                if (sprite == null)
+                {
+                    _letterImages = new Image[_letters.Length];
+                    return;
+                }
+
+                var image = layers[i].Image;
+                var box = layers[i].Box;
+                xs[i] = (box.center.x - _assetCenterX) * RuneUiKit.Scale;
+
+                var go = new GameObject("Glyph", typeof(RectTransform));
+                go.layer = gameObject.layer;
+                go.transform.SetParent(_letters[i].transform, false);
+                var rect = (RectTransform)go.transform;
+                rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(0.5f, 0.5f);
+                rect.sizeDelta = image.size * RuneUiKit.Scale;
+                rect.anchoredPosition = new Vector2(image.center.x - box.center.x, box.center.y - image.center.y) * RuneUiKit.Scale;
+                var glyph = go.AddComponent<Image>();
+                glyph.sprite = sprite;
+                glyph.raycastTarget = false;
+                _letterImages[i] = glyph;
+
+                _letters[i].text = string.Empty;
+                _shadows[i].enabled = false;
+            }
+
+            _letterXs = xs;
+        }
+
+        // 버튼 바탕을 승리는 파랑, 패배는 빨강 에셋 그림으로 바꾸고 아래쪽에 같은 색 진한 그림자를 단다.
+        private void SkinButton(bool win)
+        {
+            var sprite = RuneUiKit.LoadBoxSprite(win ? _winSkinPath : _loseSkinPath, _buttonLayerKey);
+            if (sprite == null)
+            {
+                return;
+            }
+
+            _buttonImage.sprite = sprite;
+            _buttonImage.type = sprite.border != Vector4.zero ? Image.Type.Sliced : Image.Type.Simple;
+            _buttonImage.color = Color.white;
+            if (_buttonShadow == null)
+            {
+                _buttonShadow = _buttonImage.gameObject.AddComponent<Shadow>();
+            }
+
+            _buttonShadow.effectDistance = new Vector2(0f, -_buttonShadowCss * RuneUiKit.Scale);
+            _buttonShadow.effectColor = win ? _winButtonShadow : _loseButtonShadow;
+        }
+
         // 시계 하나로 모든 단계를 계산한다. 단계마다 시작 시각이 달라 겹쳐서 진행된다.
         private void Apply()
         {
@@ -203,7 +286,8 @@ namespace Poker_Card
                 float remain = 1f - eased;
                 var rect = _letters[i].rectTransform;
                 float startX = -(_letters.Length - 1) * _letterWidth * 0.5f;
-                rect.anchoredPosition = new Vector2(startX + i * _letterWidth, _titleY + _letterDropHeight * remain);
+                float x = _letterXs != null ? _letterXs[i] : startX + i * _letterWidth;
+                rect.anchoredPosition = new Vector2(x, _titleY + _letterDropHeight * remain);
                 rect.localScale = Vector3.one * Mathf.LerpUnclamped(1f, _letterStartScale, remain);
                 rect.localRotation = Quaternion.Euler(0f, 0f, _letterStartRotation * remain);
                 var color = _letters[i].color;
@@ -212,6 +296,10 @@ namespace Poker_Card
                 var shadowColor = _shadows[i].effectColor;
                 shadowColor.a = color.a;
                 _shadows[i].effectColor = shadowColor;
+                if (i < _letterImages.Length && _letterImages[i] != null)
+                {
+                    _letterImages[i].color = new Color(1f, 1f, 1f, color.a);
+                }
             }
 
             ApplyRise(_subtitle, _subtitleY, _subtitleDelay, Color.white);

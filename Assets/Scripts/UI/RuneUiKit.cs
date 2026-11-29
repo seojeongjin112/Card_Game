@@ -135,6 +135,51 @@ namespace Poker_Card
             return LoadLayout(path) != null;
         }
 
+        // 겹 하나의 파일 이름과, 그림 영역·요소 영역(1440 기준 px, 왼쪽 위 기준). 그림 영역은 그림자·여백을 포함한다.
+        public readonly struct LayerRects
+        {
+            public LayerRects(string file, Rect image, Rect box)
+            {
+                File = file;
+                Image = image;
+                Box = box;
+            }
+
+            public string File { get; }
+            public Rect Image { get; }
+            public Rect Box { get; }
+        }
+
+        // 파일 이름에 key가 들어간 겹들을 순서대로 돌려준다. 글자 한 자씩 나뉜 제목처럼 여러 겹을 따로 다룰 때 쓴다.
+        public static List<LayerRects> GetLayerRects(string path, string fileContains)
+        {
+            var result = new List<LayerRects>();
+            var layout = LoadLayout(path);
+            if (layout == null)
+            {
+                return result;
+            }
+
+            var sorted = new List<LayerData>(layout.layers);
+            sorted.Sort((a, b) => a.order.CompareTo(b.order));
+            foreach (var data in sorted)
+            {
+                if (data.file.Contains(fileContains))
+                {
+                    result.Add(new LayerRects(data.file,
+                        new Rect(data.image.x, data.image.y, data.image.w, data.image.h),
+                        new Rect(data.box.x, data.box.y, data.box.w, data.box.h)));
+                }
+            }
+
+            return result;
+        }
+
+        public static Sprite LoadLayerFile(string path, string file)
+        {
+            return LoadSprite(path, file);
+        }
+
         public static bool HasCharset(string set)
         {
             return LoadCharset(set) != null;
