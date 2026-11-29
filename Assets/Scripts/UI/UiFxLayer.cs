@@ -220,6 +220,13 @@ namespace Poker_Card
             var band = _bannerRainbow ? Color.HSVToRGB(Mathf.Repeat(_bannerTime * _rainbowSpeed, 1f), 0.7f, 1f) : _bannerColor;
             band.a = _bannerBand.color.a;
             _bannerBand.color = band;
+
+            // 다 빠져나간 프레임에 바로 숨긴다. 이 프레임 끝에 Tick이 스스로 꺼지면 다음 프레임의 숨기기가 오지 않아
+            // 화면 오른쪽 끝에 띠가 남아 있었다.
+            if (!IsBannerShowing)
+            {
+                _bannerRoot.gameObject.SetActive(false);
+            }
         }
 
         private static float EaseOut(float t)
