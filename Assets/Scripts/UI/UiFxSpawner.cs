@@ -22,6 +22,10 @@ namespace Poker_Card
             public Color Color;
             public bool IsText;
             public float Delay;
+
+            // 숫자 그림 팝업일 때만 쓰는 글자 그림 묶음. 그림 여러 장을 한 번에 흐리게 하려고 CanvasGroup을 붙인다.
+            public RectTransform Digits;
+            public CanvasGroup DigitsGroup;
         }
 
         [SerializeField] private RectTransform _layer;
@@ -181,6 +185,64 @@ namespace Poker_Card
             item.StartScale = _popupStartScale;
             item.EndScale = _popupEndScale;
             item.FadeStart = 0.6f;
+        }
+
+        // 데미지·회복 숫자를 RuneUI 숫자 그림으로 띄운다. 움직임과 흐려짐은 글자 팝업과 같다.
+        // 세트가 없거나 세트에 없는 글자만 있으면 글자 팝업으로 대신한다. height가 0 이하이면 에셋 원래 크기다.
+        public void PopupDigits(Vector2 position, string digitSet, string digits, float height, string fallbackText, Color color, int fallbackFontSize)
+        {
+            if (!RuneUiKit.HasCharset(digitSet))
+            {
+                Popup(position, fallbackText, color, fallbackFontSize);
+                return;
+            }
+
+            var item = Take(true);
+            if (item == null)
+            {
+                return;
+            }
+
+            ((Text)item.Graphic).text = string.Empty;
+            if (item.Digits == null)
+            {
+                var go = new GameObject("Digits", typeof(RectTransform));
+                go.layer = item.Rect.gameObject.layer;
+                go.transform.SetParent(item.Rect, false);
+                item.Digits = (RectTransform)go.transform;
+                item.Digits.anchorMin = item.Digits.anchorMax = item.Digits.pivot = new Vector2(0.5f, 0.5f);
+                item.Digits.sizeDelta = Vector2.zero;
+                item.DigitsGroup = go.AddComponent<CanvasGroup>();
+                item.DigitsGroup.blocksRaycasts = false;
+                item.DigitsGroup.interactable = false;
+            }
+
+            SetDigitsActive(item, true);
+            float width = RuneUiKit.SetDigits(item.Digits, digitSet, digits, height, false);
+            if (width <= 0f)
+            {
+                SetDigitsActive(item, false);
+                ((Text)item.Graphic).text = fallbackText;
+                ((Text)item.Graphic).fontSize = fallbackFontSize;
+            }
+
+            item.Digits.anchoredPosition = new Vector2(-width * 0.5f, 0f);
+            Place(item, position, new Vector2(Mathf.Max(width, fallbackFontSize * 4f), fallbackFontSize * 1.6f), Color.white);
+            item.Color = new Color(1f, 1f, 1f, color.a);
+            item.Velocity = new Vector2(0f, _popupRiseSpeed);
+            item.Life = _popupLife;
+            item.StartScale = _popupStartScale;
+            item.EndScale = _popupEndScale;
+            item.FadeStart = 0.6f;
+        }
+
+        private static void SetDigitsActive(FxItem item, bool active)
+        {
+            if (item.Digits != null)
+            {
+                item.Digits.gameObject.SetActive(active);
+                item.DigitsGroup.alpha = 1f;
+            }
         }
 
         // 깎인 HP 구간을 조각내서 튀어 나가게 한다. 구간이 넓을수록 조각이 많다.
@@ -427,6 +489,10 @@ namespace Poker_Card
                 var color = item.Color;
                 color.a *= alpha;
                 item.Graphic.color = color;
+                if (item.Digits != null && item.Digits.gameObject.activeSelf)
+                {
+                    item.DigitsGroup.alpha = color.a;
+                }
             }
 
             enabled = _active.Count > 0;
@@ -448,6 +514,9 @@ namespace Poker_Card
             item.RotationVelocity = 0f;
             item.Rect.localRotation = Quaternion.identity;
             item.Rect.gameObject.SetActive(true);
+
+            // 글자 팝업 풀은 반짝임 같은 다른 연출도 함께 쓰므로, 지난번 숫자 그림이 남지 않게 꺼 둔다.
+            SetDigitsActive(item, false);
             _active.Add(item);
             enabled = true;
             return item;

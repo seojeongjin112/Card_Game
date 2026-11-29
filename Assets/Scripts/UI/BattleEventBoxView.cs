@@ -120,6 +120,11 @@ namespace Poker_Card
         [SerializeField] private Color _skinDisabledTint = new Color(0.4f, 0.78f, 1f, 1f);
         [SerializeField] private Color _skinGrayDisabledTint = new Color(0.6f, 0.6f, 0.6f, 1f);
 
+        [Header("큰 점수 숫자 그림 (RuneUI 숫자·문자세트, 에셋 46px 기준)")]
+        [SerializeField] private string _bigScoreDigitSet = "점수공식_숫자기호";
+        [SerializeField] private float _assetBigScoreFontCss = 46f;
+
+        private RectTransform _bigScoreDigits;
         private Sprite _graySkin;
         private Sprite _primarySkin;
 
@@ -430,9 +435,33 @@ namespace Poker_Card
 
             float rightLeft = _padding + half + 20f;
             Place(_bigScore.rectTransform, rightLeft, _headingTop - 6f, half, 78f);
-            _bigScore.text = current.Value.Score.ToString();
+            ShowBigScore(current.Value.Score);
             Place(_basis.rectTransform, rightLeft, _pickedTop, half, 32f);
             _basis.text = string.Format(_basisFormat, current.Value.Score);
+        }
+
+        // 큰 점수는 프로토타입 점수 공식(fml)의 금색 숫자 그림으로 그린다. 세트가 없으면 글자로 쓴다.
+        private void ShowBigScore(int score)
+        {
+            if (!RuneUiKit.HasCharset(_bigScoreDigitSet))
+            {
+                _bigScore.text = score.ToString();
+                return;
+            }
+
+            if (_bigScoreDigits == null)
+            {
+                var go = new GameObject("BigScoreDigits", typeof(RectTransform));
+                go.layer = _bigScore.gameObject.layer;
+                go.transform.SetParent(_bigScore.transform, false);
+                _bigScoreDigits = (RectTransform)go.transform;
+                _bigScoreDigits.anchorMin = _bigScoreDigits.anchorMax = _bigScoreDigits.pivot = new Vector2(0f, 0.5f);
+                _bigScoreDigits.sizeDelta = Vector2.zero;
+            }
+
+            _bigScore.text = string.Empty;
+            float height = RuneUiKit.GetCharsetHeightCss(_bigScoreDigitSet) * _bigScoreFontSize / _assetBigScoreFontCss;
+            RuneUiKit.SetDigits(_bigScoreDigits, _bigScoreDigitSet, score.ToString(), height, false);
         }
 
         private string BuildPickedList()

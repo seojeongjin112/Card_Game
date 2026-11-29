@@ -41,7 +41,44 @@ namespace Poker_Card
         [SerializeField] private float _stepShadowCss = 4f;
         [SerializeField] private Color _stepShadowColor = new Color(0.64f, 0.23f, 0.15f, 1f);
 
+        [Header("라운드 숫자 그림 (RuneUI 숫자·문자세트)")]
+        [SerializeField] private string _roundLabel = "ROUND";
+        [SerializeField] private string _roundDigitSet = "라운드숫자";
+        [SerializeField] private float _roundDigitGapCss = 8f;
+
+        private RectTransform _roundDigits;
+
         private void Awake()
+        {
+            SkinSteps();
+        }
+
+        // 라운드 숫자만 에셋 글자 그림으로 그린다. "ROUND" 글자는 그대로 두고 그 오른쪽에 숫자를 붙인다.
+        // 글자 정렬이 왼쪽일 때만 자리를 계산할 수 있으므로, 다른 정렬이거나 세트가 없으면 예전처럼 글자로 쓴다.
+        private bool ShowRoundDigits(int round)
+        {
+            if (_roundText.alignment != TextAnchor.MiddleLeft || !RuneUiKit.HasCharset(_roundDigitSet))
+            {
+                return false;
+            }
+
+            if (_roundDigits == null)
+            {
+                var go = new GameObject("RoundDigits", typeof(RectTransform));
+                go.layer = _roundText.gameObject.layer;
+                go.transform.SetParent(_roundText.transform, false);
+                _roundDigits = (RectTransform)go.transform;
+                _roundDigits.anchorMin = _roundDigits.anchorMax = _roundDigits.pivot = new Vector2(0f, 0.5f);
+                _roundDigits.sizeDelta = Vector2.zero;
+            }
+
+            _roundText.text = _roundLabel;
+            _roundDigits.anchoredPosition = new Vector2(_roundText.preferredWidth + _roundDigitGapCss * RuneUiKit.Scale, 0f);
+            RuneUiKit.SetDigits(_roundDigits, _roundDigitSet, round.ToString(), 0f, false);
+            return true;
+        }
+
+        private void SkinSteps()
         {
             var sprite = RuneUiKit.LoadBoxSprite(_stepSkinPath, _stepSkinLayer);
             if (sprite == null)
@@ -67,7 +104,10 @@ namespace Poker_Card
 
         public void Show(int round, BattlePhase phase)
         {
-            _roundText.text = string.Format(_roundFormat, round);
+            if (!ShowRoundDigits(round))
+            {
+                _roundText.text = string.Format(_roundFormat, round);
+            }
 
             int active = (int)phase;
             for (int i = 0; i < _stepRows.Length; i++)

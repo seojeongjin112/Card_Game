@@ -51,6 +51,16 @@ namespace Poker_Card
         [SerializeField] private string _barSkinPath = "컴포넌트/족보점수표/현재족보강조";
         [SerializeField] private string _barSkinLayer = "on_배경";
 
+        [Header("점수 숫자 그림 (RuneUI 숫자·문자세트)")]
+        [SerializeField] private string _scoreDigitSet = "족보점수표_숫자";
+
+        // 에셋은 족보 이름 12px, 점수 숫자 20px 비율이다. 우리 이름 글자 크기에 그 비율을 맞춰 숫자 크기를 정한다.
+        [SerializeField] private float _assetNameFontCss = 12f;
+        [SerializeField] private float _assetDigitFontCss = 20f;
+
+        private readonly List<RectTransform> _scoreDigits = new List<RectTransform>();
+        private float _alignedUnit;
+
         [Header("설명 상자")]
         [SerializeField] private string _tipTitleFormat = "{0} · {1}점";
 
@@ -135,6 +145,7 @@ namespace Poker_Card
             {
                 BuildBars();
                 _built = true;
+                RefreshScoreDigits();
             }
         }
 
@@ -161,6 +172,43 @@ namespace Poker_Card
             _scoreText.supportRichText = true;
             _nameText.text = names.ToString();
             _scoreText.text = scores.ToString();
+            RefreshScoreDigits();
+        }
+
+        // 점수 숫자를 줄마다 그림으로 그린다. 줄 바 아래에 붙여 현재 줄이 커질 때 숫자도 같이 커지게 한다.
+        // 현재 줄은 금색 바 위라서 숫자 그림에 진한 글자색을 곱해 프로토타입처럼 검게 보이게 한다.
+        private void RefreshScoreDigits()
+        {
+            if (_bars.Count != _rows.Count || !RuneUiKit.HasCharset(_scoreDigitSet))
+            {
+                return;
+            }
+
+            _scoreText.enabled = false;
+            // 그릴 숫자 크기 = 우리 이름 크기 × (에셋 숫자 / 에셋 이름). 글자 그림 높이도 같은 비율로 늘린다.
+            float digitFont = _nameText.fontSize * _assetDigitFontCss / _assetNameFontCss;
+            float glyphHeight = RuneUiKit.GetCharsetHeightCss(_scoreDigitSet) * digitFont / _assetDigitFontCss;
+            for (int i = 0; i < _rows.Count; i++)
+            {
+                if (_scoreDigits.Count <= i)
+                {
+                    var go = new GameObject("ScoreDigits", typeof(RectTransform));
+                    go.layer = gameObject.layer;
+                    go.transform.SetParent(_bars[i].transform, false);
+                    var rect = (RectTransform)go.transform;
+                    rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(1f, 0.5f);
+                    rect.anchoredPosition = new Vector2(-_barPaddingX, 0f);
+                    rect.sizeDelta = Vector2.zero;
+                    _scoreDigits.Add(rect);
+                }
+
+                RuneUiKit.SetDigits(_scoreDigits[i], _scoreDigitSet, _rowScores[i].ToString(), glyphHeight, true);
+                var tint = i == _currentRow ? _currentTextColor : Color.white;
+                foreach (var image in _scoreDigits[i].GetComponentsInChildren<Image>())
+                {
+                    image.color = tint;
+                }
+            }
         }
 
         // 글자 줄마다 같은 높이의 바를 글자 뒤에 깐다. 바는 평소엔 투명하고, 현재 족보와 마우스 올림 판정에 쓴다.
@@ -217,6 +265,35 @@ namespace Poker_Card
             _tip = UiHandTip.Create(stage, _nameText.font);
         }
 
+        // 글자 높이를 줄 수로 나눈 값은 실제 줄 간격과 달라서 아래로 갈수록 바가 밀렸다.
+        // 글자를 실제로 배치한 결과(줄마다의 위쪽 위치)로 바의 가운데와 높이를 다시 잡는다.
+        // 시작 직후에는 배치 결과가 비어 있고 화면 크기가 바뀌면 단위도 바뀌므로, 준비될 때와 단위가 바뀔 때마다 맞춘다.
+        private void AlignBarsToLines()
+        {
+            var lines = _nameText.cachedTextGenerator.lines;
+            float unit = _nameText.pixelsPerUnit;
+            if (_bars.Count == 0 || lines.Count < _bars.Count || unit <= 0f || Mathf.Approximately(unit, _alignedUnit))
+            {
+                return;
+            }
+
+            _alignedUnit = unit;
+            var panel = (RectTransform)transform;
+            var textTransform = _nameText.rectTransform;
+            for (int i = 0; i < _bars.Count; i++)
+            {
+                float top = lines[i].topY / unit;
+                // 마지막 줄은 아래 줄이 없으므로 바로 위 줄과 같은 간격을 쓴다.
+                float pitch = i > 0 ? (lines[i - 1].topY - lines[i].topY) / unit : lines[i].height / unit;
+                float bottom = i + 1 < lines.Count ? lines[i + 1].topY / unit : top - pitch;
+                float panelTop = panel.InverseTransformPoint(textTransform.TransformPoint(new Vector3(0f, top, 0f))).y;
+                float panelBottom = panel.InverseTransformPoint(textTransform.TransformPoint(new Vector3(0f, bottom, 0f))).y;
+                var rect = _bars[i].rectTransform;
+                rect.anchoredPosition = new Vector2(rect.anchoredPosition.x, (panelTop + panelBottom) * 0.5f);
+                rect.sizeDelta = new Vector2(rect.sizeDelta.x, panelTop - panelBottom);
+            }
+        }
+
         private void SkinPanel()
         {
             var image = GetComponent<Image>();
@@ -258,6 +335,7 @@ namespace Poker_Card
         // 테스트가 시간을 직접 넘길 수 있게 Tick을 연다.
         public void Tick(float dt)
         {
+            AlignBarsToLines();
             for (int i = 0; i < _bars.Count; i++)
             {
                 float target = i == _currentRow ? 1f : 0f;

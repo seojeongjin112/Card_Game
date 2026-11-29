@@ -12,6 +12,9 @@ namespace Poker_Card
         public const float Scale = 1920f / 1440f;
         private const string Root = "RuneUI/";
 
+        // 글자 그림을 내보낼 때 글자 좌우에 붙은 여백(1440 기준 px). VT323 숫자 폭(0.4em)과 그림 폭의 차이의 절반이다.
+        private const float GlyphPaddingCss = 6f;
+
         [Serializable]
         private sealed class LayoutData
         {
@@ -130,6 +133,18 @@ namespace Poker_Card
         public static bool Exists(string path)
         {
             return LoadLayout(path) != null;
+        }
+
+        public static bool HasCharset(string set)
+        {
+            return LoadCharset(set) != null;
+        }
+
+        // 세트 글자 그림의 원래 높이(여백 포함, 1440 기준 px). 우리 글자 크기에 맞춰 비율을 잡을 때 쓴다.
+        public static float GetCharsetHeightCss(string set)
+        {
+            var charset = LoadCharset(set);
+            return charset != null && charset.glyphs.Length > 0 ? charset.glyphs[0].h : 0f;
         }
 
         // path 예: "컴포넌트/HUD_플레이어/기본", "효과카드52/스페이드_Q_심판". 겹들은 파일 순서대로(아래에서 위로) 쌓인다.
@@ -268,13 +283,17 @@ namespace Poker_Card
             return null;
         }
 
-        // 숫자·문자세트로 글자 줄을 만든다. 오른쪽 끝(rightAlign)이나 왼쪽 끝 기준으로 붙이고, 만든 줄의 폭을 돌려준다.
-        // 세트에 없는 글자는 건너뛴다. 이미 만든 줄을 다시 쓸 때는 container 아래를 비우고 다시 만든다.
+        // 숫자·문자세트로 글자 줄을 만든다. 오른쪽 끝(rightAlign)이나 왼쪽 끝 기준으로 붙이고, 만든 줄의 폭(여백 제외)을 돌려준다.
+        // height가 0 이하이면 에셋 원래 크기(무대 배율)로 그린다. 세트에 없는 글자는 건너뛰고, 다시 쓸 때는 container 아래를 비운다.
+        // 글자 그림마다 좌우 여백(GlyphPaddingCss)이 있어서 그 여백만큼 겹쳐 붙여야 원래 글자 간격이 된다.
         public static float SetDigits(RectTransform container, string set, string text, float height, bool rightAlign)
         {
+            // Destroy는 프레임 끝에 지우므로, 같은 프레임에 새 글자와 겹쳐 보이지 않게 먼저 끈다.
             for (int i = container.childCount - 1; i >= 0; i--)
             {
-                UnityEngine.Object.Destroy(container.GetChild(i).gameObject);
+                var old = container.GetChild(i).gameObject;
+                old.SetActive(false);
+                UnityEngine.Object.Destroy(old);
             }
 
             var charset = LoadCharset(set);
@@ -285,7 +304,6 @@ namespace Poker_Card
 
             var glyphs = new List<GlyphData>();
             float total = 0f;
-            float ratio = 0f;
             foreach (char c in text)
             {
                 var glyph = FindGlyph(charset, c);
@@ -294,30 +312,35 @@ namespace Poker_Card
                     continue;
                 }
 
-                ratio = height / glyph.h;
                 glyphs.Add(glyph);
-                total += glyph.w * ratio;
+                total += (glyph.w - GlyphPaddingCss * 2f) * GetGlyphRatio(glyph, height);
             }
 
             float x = rightAlign ? -total : 0f;
             foreach (var glyph in glyphs)
             {
-                float width = glyph.w * (height / glyph.h);
+                float ratio = GetGlyphRatio(glyph, height);
+                float pad = GlyphPaddingCss * ratio;
                 var go = new GameObject(glyph.@char, typeof(RectTransform));
                 go.layer = container.gameObject.layer;
                 go.transform.SetParent(container, false);
                 var rect = (RectTransform)go.transform;
                 rect.anchorMin = rect.anchorMax = new Vector2(rightAlign ? 1f : 0f, 0.5f);
                 rect.pivot = new Vector2(0f, 0.5f);
-                rect.anchoredPosition = new Vector2(x, 0f);
-                rect.sizeDelta = new Vector2(width, height);
+                rect.anchoredPosition = new Vector2(x - pad, 0f);
+                rect.sizeDelta = new Vector2(glyph.w * ratio, glyph.h * ratio);
                 var image = go.AddComponent<Image>();
                 image.sprite = Resources.Load<Sprite>(Root + "숫자·문자세트/" + set + "/" + System.IO.Path.GetFileNameWithoutExtension(glyph.file));
                 image.raycastTarget = false;
-                x += width;
+                x += glyph.w * ratio - pad * 2f;
             }
 
             return total;
+        }
+
+        private static float GetGlyphRatio(GlyphData glyph, float height)
+        {
+            return height > 0f ? height / glyph.h : Scale;
         }
 
         private static GlyphData FindGlyph(CharsetData charset, char c)

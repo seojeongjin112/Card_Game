@@ -22,8 +22,21 @@ namespace Poker_Card
         [SerializeField] private Color _secondShadowColor = new Color(0.024f, 0.094f, 0.071f, 1f);
         [SerializeField] private Vector2 _badgePadding = new Vector2(16f, 8f);
 
+        [Header("남은 장수 숫자 그림 (RuneUI 숫자·문자세트)")]
+        [SerializeField] private string _countDigitSet = "효과덱_남은장수";
+        [SerializeField] private string _labelText = "효과 덱";
+        [SerializeField] private string _labelBadgeLayer = "span_배경";
+
+        // 에셋(70x96)에서 "효과 덱" 글자와 숫자의 세로 중심이 카드 위에서 차지하는 비율.
+        [SerializeField] private float _labelCenterFromTop = 0.34f;
+        [SerializeField] private float _countCenterFromTop = 0.58f;
+        [SerializeField] private float _glyphPaddingCss = 8f;
+
         private EffectBattleCoordinator _coordinator;
         private RectTransform _badge;
+        private RectTransform _countBadge;
+        private RectTransform _countDigits;
+        private bool _useDigits;
 
         private void Awake()
         {
@@ -40,24 +53,65 @@ namespace Poker_Card
             AddShadow(_firstShadowCss, _firstShadowColor);
             AddShadow(_secondShadowCss, _secondShadowColor);
 
-            // 흰 글자가 카드 뒷면 무늬 위에서도 읽히도록 글자 바로 뒤에 반투명 남색 바탕을 깐다.
-            var badgeSprite = RuneUiKit.LoadBoxSprite(_skinPath, _badgeLayer);
-            if (badgeSprite == null)
+            _useDigits = RuneUiKit.HasCharset(_countDigitSet);
+            if (_useDigits)
             {
+                BuildDigitLayout();
                 return;
             }
 
-            var go = new GameObject("Badge", typeof(RectTransform));
+            // 흰 글자가 카드 뒷면 무늬 위에서도 읽히도록 글자 바로 뒤에 반투명 남색 바탕을 깐다.
+            var badgeSprite = RuneUiKit.LoadBoxSprite(_skinPath, _badgeLayer);
+            if (badgeSprite != null)
+            {
+                _badge = AddBadge("Badge", badgeSprite, new Vector2(0.5f, 0.5f));
+                _badge.anchoredPosition = _text.rectTransform.anchoredPosition;
+            }
+        }
+
+        // 프로토타입처럼 위에는 "효과 덱" 글자, 가운데에는 큰 숫자를 각각 남색 바탕 위에 놓는다.
+        private void BuildDigitLayout()
+        {
+            var labelAnchor = new Vector2(0.5f, 1f - _labelCenterFromTop);
+            var text = _text.rectTransform;
+            text.anchorMin = text.anchorMax = labelAnchor;
+            text.pivot = new Vector2(0.5f, 0.5f);
+            text.anchoredPosition = Vector2.zero;
+            text.sizeDelta = new Vector2(((RectTransform)transform).rect.width, _text.fontSize * 1.5f);
+            _text.alignment = TextAnchor.MiddleCenter;
+
+            var labelSprite = RuneUiKit.LoadBoxSprite(_skinPath, _labelBadgeLayer);
+            if (labelSprite != null)
+            {
+                _badge = AddBadge("LabelBadge", labelSprite, labelAnchor);
+            }
+
+            var countSprite = RuneUiKit.LoadBoxSprite(_skinPath, _badgeLayer);
+            _countBadge = AddBadge("CountBadge", countSprite, new Vector2(0.5f, 1f - _countCenterFromTop));
+
+            var go = new GameObject("CountDigits", typeof(RectTransform));
+            go.layer = gameObject.layer;
+            go.transform.SetParent(_countBadge, false);
+            _countDigits = (RectTransform)go.transform;
+            _countDigits.anchorMin = _countDigits.anchorMax = _countDigits.pivot = new Vector2(0.5f, 0.5f);
+            _countDigits.sizeDelta = Vector2.zero;
+        }
+
+        private RectTransform AddBadge(string name, Sprite sprite, Vector2 anchor)
+        {
+            var go = new GameObject(name, typeof(RectTransform));
             go.layer = gameObject.layer;
             go.transform.SetParent(transform, false);
             go.transform.SetSiblingIndex(_text.transform.GetSiblingIndex());
-            _badge = (RectTransform)go.transform;
-            _badge.anchorMin = _badge.anchorMax = _badge.pivot = new Vector2(0.5f, 0.5f);
-            _badge.anchoredPosition = _text.rectTransform.anchoredPosition;
-            var badgeImage = go.AddComponent<Image>();
-            badgeImage.sprite = badgeSprite;
-            badgeImage.type = Image.Type.Sliced;
-            badgeImage.raycastTarget = false;
+            var rect = (RectTransform)go.transform;
+            rect.anchorMin = rect.anchorMax = anchor;
+            rect.pivot = new Vector2(0.5f, 0.5f);
+            var image = go.AddComponent<Image>();
+            image.sprite = sprite;
+            image.type = Image.Type.Sliced;
+            image.color = sprite != null ? Color.white : Color.clear;
+            image.raycastTarget = false;
+            return rect;
         }
 
         private void AddShadow(float css, Color color)
@@ -117,7 +171,23 @@ namespace Poker_Card
                 return;
             }
 
-            _text.text = string.Format(_format, _coordinator.Player.Inventory.Pool.Count);
+            int count = _coordinator.Player.Inventory.Pool.Count;
+            if (_useDigits)
+            {
+                _text.text = _labelText;
+                float width = RuneUiKit.SetDigits(_countDigits, _countDigitSet, count.ToString(), 0f, false);
+                _countDigits.anchoredPosition = new Vector2(-width * 0.5f, 0f);
+                float height = (RuneUiKit.GetCharsetHeightCss(_countDigitSet) - _glyphPaddingCss * 2f) * RuneUiKit.Scale;
+                _countBadge.sizeDelta = new Vector2(width, height) + _badgePadding;
+                if (_badge != null)
+                {
+                    _badge.sizeDelta = new Vector2(_text.preferredWidth, _text.preferredHeight) + _badgePadding;
+                }
+
+                return;
+            }
+
+            _text.text = string.Format(_format, count);
             if (_badge != null)
             {
                 _badge.sizeDelta = new Vector2(_text.preferredWidth, _text.preferredHeight) + _badgePadding;

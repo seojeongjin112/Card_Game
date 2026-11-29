@@ -128,6 +128,14 @@ namespace Poker_Card
         [Header("피해 연출 세기 (프로토타입 값)")]
         [SerializeField] private string _damageFormat = "-{0}";
         [SerializeField] private string _healFormat = "+{0} HP";
+
+        [Header("데미지·회복 숫자 그림 (RuneUI 숫자·문자세트, 없으면 위 글자 형식으로 대신)")]
+        [SerializeField] private string _damageDigitSet = "데미지_일반";
+        // 에셋의 "데미지_큰피해" 세트는 글자색이 투명으로 빠진 채 내보내져 외곽선만 남았다. 일반 세트를 키워서 쓴다.
+        [SerializeField] private float _heavyDamageDigitScale = 1.6f;
+        [SerializeField] private string _healDigitSet = "회복_숫자";
+        [SerializeField] private string _damageDigitFormat = "-{0}";
+        [SerializeField] private string _healDigitFormat = "+{0}HP";
         [SerializeField] private string _shieldAddedFormat = "실드 +{0}";
         [SerializeField] private string _shieldAbsorbedFormat = "실드 -{0}";
         [SerializeField] private float _heavyHitRatio = 0.12f;
@@ -1121,8 +1129,9 @@ namespace Poker_Card
             Vector2 position = _spawner.ToLocal(hud);
             float power = Mathf.Clamp(_shakePowerBase + ratio * _shakePowerPerRatio, _shakePowerRange.x, _shakePowerRange.y);
 
-            _spawner.Popup(position, string.Format(_damageFormat, amount), isPlayer ? _playerHitColor : _enemyHitColor,
-                heavy ? _heavyDamageFontSize : _damageFontSize);
+            float digitHeight = heavy ? RuneUiKit.GetCharsetHeightCss(_damageDigitSet) * RuneUiKit.Scale * _heavyDamageDigitScale : 0f;
+            _spawner.PopupDigits(position, _damageDigitSet, string.Format(_damageDigitFormat, amount), digitHeight,
+                string.Format(_damageFormat, amount), isPlayer ? _playerHitColor : _enemyHitColor, heavy ? _heavyDamageFontSize : _damageFontSize);
             _spawner.Ring(position, isPlayer ? _playerHitColor : _enemyHitColor, _ringBaseSize + ratio * _ringSizePerRatio, _ringDuration);
             _spawner.Ring(position, Color.white, _hitInnerRingBase + ratio * _hitInnerRingPerRatio, _hitInnerRingDuration);
             _spawner.Star(position, isPlayer ? _playerHitColor : _enemyHitColor, _hitStarBase + ratio * _hitStarPerRatio);
@@ -1360,7 +1369,8 @@ namespace Poker_Card
         {
             Vector2 position = _spawner.ToLocal(isPlayer ? _playerHud : _enemyHud);
             RefreshMood();
-            _spawner.Popup(position, string.Format(_healFormat, amount), _healColor, _supportFontSize);
+            _spawner.PopupDigits(position, _healDigitSet, string.Format(_healDigitFormat, amount), 0f,
+                string.Format(_healFormat, amount), _healColor, _supportFontSize);
             _spawner.Sparkle(isPlayer ? _playerHud : _enemyHud, _healSparkleColor, _healSparkleCount);
         }
 
