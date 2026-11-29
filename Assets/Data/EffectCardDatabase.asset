@@ -19,6 +19,7 @@ MonoBehaviour:
     _grade: 0
     _category: 1
     _isActive: 1
+    _cooldown: 1
     _description: "\uC774\uBC88 \uD134 \uC871\uBCF4 \uC810\uC218\uC758 25%\uB9CC\uD07C
       \uD53C\uD574 \uCD94\uAC00 (\uCD5C\uC18C +3)"
     _effects:
@@ -33,6 +34,7 @@ MonoBehaviour:
     _grade: 1
     _category: 1
     _isActive: 1
+    _cooldown: 2
     _description: "\uC774\uBC88 \uD134 \uCE58\uBA85\uD0C0 \uD655\uB960 +30% (\uCE58\uBA85\uD0C0
       \uC2DC \uC810\uC218 \xD71.5 \xB7 \uC911\uCCA9 \uAC00\uB2A5)"
     _effects:
@@ -47,6 +49,7 @@ MonoBehaviour:
     _grade: 1
     _category: 1
     _isActive: 1
+    _cooldown: 2
     _description: "\uC774\uBC88 \uD134 \uCE58\uBA85\uD0C0 \uD655\uB960 +30% (\uCE58\uBA85\uD0C0
       \uC2DC \uC810\uC218 \xD71.5 \xB7 \uC911\uCCA9 \uAC00\uB2A5)"
     _effects:
@@ -61,6 +64,7 @@ MonoBehaviour:
     _grade: 0
     _category: 16
     _isActive: 0
+    _cooldown: 0
     _description: "\uD134 \uC2DC\uC791\uB9C8\uB2E4 \uCD5C\uC885 \uD53C\uD574 +1 \uB204\uC801"
     _effects:
     - _kind: 3
@@ -74,6 +78,7 @@ MonoBehaviour:
     _grade: 0
     _category: 16
     _isActive: 0
+    _cooldown: 0
     _description: "\uD134 \uC2DC\uC791\uB9C8\uB2E4 \uCD5C\uC885 \uD53C\uD574 +1 \uB204\uC801"
     _effects:
     - _kind: 3
@@ -87,6 +92,7 @@ MonoBehaviour:
     _grade: 1
     _category: 9
     _isActive: 1
+    _cooldown: 4
     _description: "\uC801\uC911 \uC2DC \uC0C1\uB300\uC5D0\uAC8C \uC9C0\uC18D \uD53C\uD574
       3 (2\uD134)"
     _effects:
@@ -101,6 +107,7 @@ MonoBehaviour:
     _grade: 2
     _category: 1
     _isActive: 1
+    _cooldown: 1
     _description: "\uC801\uC911 \uC2DC \uC785\uD78C \uD53C\uD574\uC758 \uC808\uBC18\uC744
       \uCD94\uAC00\uB85C \uC785\uD798"
     _effects:
@@ -115,6 +122,7 @@ MonoBehaviour:
     _grade: 1
     _category: 8
     _isActive: 1
+    _cooldown: 2
     _description: "\uC0C1\uB300\uC758 \uC2E4\uB4DC \uD6A8\uACFC\uB97C 20% \uD655\uB960\uB85C
       \uBB34\uD6A8\uD654"
     _effects:
@@ -129,6 +137,7 @@ MonoBehaviour:
     _grade: 2
     _category: 8
     _isActive: 1
+    _cooldown: 3
     _description: "\uC0C1\uB300\uC758 \uC2E4\uB4DC\xB7\uAC10\uBA74\uC744 \uC989\uC2DC
       \uBB34\uC2DC\uD558\uACE0 \uACF5\uACA9"
     _effects:
@@ -143,6 +152,7 @@ MonoBehaviour:
     _grade: 3
     _category: 9
     _isActive: 1
+    _cooldown: 2
     _description: "\uC801\uC911 \uC2DC \uD53C\uD574 \uACB0\uC0B0 \uD55C \uBC88 \uB354
       (\uC2E4\uD328 \uC2DC \uBD88\uBC1C)"
     _effects:
@@ -157,6 +167,7 @@ MonoBehaviour:
     _grade: 0
     _category: 1
     _isActive: 1
+    _cooldown: 1
     _description: "\uC774\uBC88 \uD134 \uC871\uBCF4 \uC810\uC218\uC758 25%\uB9CC\uD07C
       \uD53C\uD574 \uCD94\uAC00 (\uCD5C\uC18C +3)"
     _effects:
@@ -171,6 +182,7 @@ MonoBehaviour:
     _grade: 3
     _category: 1
     _isActive: 1
+    _cooldown: 3
     _description: "\uC774\uBC88 \uD134 \uCD5C\uC885 \uB370\uBBF8\uC9C0 \xD71.6"
     _effects:
     - _kind: 2
@@ -184,6 +196,7 @@ MonoBehaviour:
     _grade: 1
     _category: 64
     _isActive: 0
+    _cooldown: 0
     _description: "\u2660 \uC2A4\uD398\uC774\uB4DC \uB4DC\uB85C\uC6B0 \uAC00\uC911\uCE58
       \uC18C\uD3ED \uC99D\uAC00"
     _effects:
@@ -198,6 +211,7 @@ MonoBehaviour:
     _grade: 3
     _category: 6
     _isActive: 1
+    _cooldown: 5
     _description: "\uC774\uBC88 \uD134 \uBC1B\uB294 \uBAA8\uB4E0 \uD53C\uD574\uB97C
       \uD55C \uBC88 \uBB34\uC2DC"
     _effects:
@@ -212,6 +226,7 @@ MonoBehaviour:
     _grade: 0
     _category: 6
     _isActive: 1
+    _cooldown: 1
     _description: "\uAE09\uC18C \uD68C\uD53C +20% (\uBC1B\uB294 \uD53C\uD574 20%
       \uAC10\uBA74)"
     _effects:
@@ -226,6 +241,7 @@ MonoBehaviour:
     _grade: 1
     _category: 6
     _isActive: 1
+    _cooldown: 3
     _description: "\uD53C\uD574\uB97C \uBC1B\uC9C0 \uC54A\uC73C\uBA74 \uB2E4\uC74C
       \uD134 \uCD5C\uC885 \uD53C\uD574 +3"
     _effects:
@@ -240,6 +256,7 @@ MonoBehaviour:
     _grade: 1
     _category: 6
     _isActive: 1
+    _cooldown: 3
     _description: "\uD53C\uD574\uB97C \uBC1B\uC9C0 \uC54A\uC73C\uBA74 \uB2E4\uC74C
       \uD134 \uCD5C\uC885 \uD53C\uD574 +3"
     _effects:
@@ -254,6 +271,7 @@ MonoBehaviour:
     _grade: 2
     _category: 6
     _isActive: 1
+    _cooldown: 1
     _description: "100% \uAE09\uC18C \uD68C\uD53C (\uBC1B\uB294 \uD53C\uD574 50%
       \uAC10\uBA74)"
     _effects:
@@ -268,6 +286,7 @@ MonoBehaviour:
     _grade: 2
     _category: 6
     _isActive: 1
+    _cooldown: 3
     _description: "\uC989\uC2DC \uC2E4\uB4DC +4, \uCCB4\uB825 +4"
     _effects:
     - _kind: 19
@@ -286,6 +305,7 @@ MonoBehaviour:
     _grade: 0
     _category: 2
     _isActive: 1
+    _cooldown: 2
     _description: "\uC989\uC2DC \uC2E4\uB4DC +6 (1\uD134 \uB4A4 \uC18C\uBA78)"
     _effects:
     - _kind: 19
@@ -299,6 +319,7 @@ MonoBehaviour:
     _grade: 0
     _category: 2
     _isActive: 1
+    _cooldown: 2
     _description: "\uC989\uC2DC \uC2E4\uB4DC +6 (1\uD134 \uB4A4 \uC18C\uBA78)"
     _effects:
     - _kind: 19
@@ -312,6 +333,7 @@ MonoBehaviour:
     _grade: 3
     _category: 2
     _isActive: 1
+    _cooldown: 2
     _description: "\uC783\uC740 \uCCB4\uB825\uC758 50%\uB9CC\uD07C \uC2E4\uB4DC (\uCD5C\uB300
       20)"
     _effects:
@@ -326,6 +348,7 @@ MonoBehaviour:
     _grade: 1
     _category: 64
     _isActive: 0
+    _cooldown: 0
     _description: "\u2665 \uD558\uD2B8 \uB4DC\uB85C\uC6B0 \uAC00\uC911\uCE58 \uC18C\uD3ED
       \uC99D\uAC00"
     _effects:
@@ -340,6 +363,7 @@ MonoBehaviour:
     _grade: 3
     _category: 128
     _isActive: 0
+    _cooldown: 0
     _description: "HP\uAC00 0\uC774 \uB418\uBA74 HP 1\uB85C 1\uD68C \uC0DD\uC874"
     _effects:
     - _kind: 22
@@ -353,6 +377,7 @@ MonoBehaviour:
     _grade: 0
     _category: 4
     _isActive: 1
+    _cooldown: 2
     _description: "\uC989\uC2DC \uCCB4\uB825 +6 \uD68C\uBCF5"
     _effects:
     - _kind: 20
@@ -366,6 +391,7 @@ MonoBehaviour:
     _grade: 2
     _category: 64
     _isActive: 0
+    _cooldown: 0
     _description: "\u2660/\u2665 \uB4DC\uB85C\uC6B0 \uAC00\uC911\uCE58 \uC99D\uAC00"
     _effects:
     - _kind: 38
@@ -384,6 +410,7 @@ MonoBehaviour:
     _grade: 3
     _category: 64
     _isActive: 1
+    _cooldown: 2
     _description: "\uD328\uC758 \uD3EC\uCEE4 \uCE74\uB4DC 1\uC7A5\uC744 \uC6D0\uD558\uB294
       \uCE74\uB4DC\uB85C \uAD50\uCCB4"
     _effects:
@@ -398,6 +425,7 @@ MonoBehaviour:
     _grade: 1
     _category: 4
     _isActive: 1
+    _cooldown: 5
     _description: "\uC0C1\uB300\uAC00 \uBD80\uC5EC\uD55C \uC9C0\uC18D \uB514\uBC84\uD504
       \uC989\uC2DC \uC81C\uAC70"
     _effects:
@@ -412,6 +440,7 @@ MonoBehaviour:
     _grade: 0
     _category: 128
     _isActive: 0
+    _cooldown: 0
     _description: "\uC561\uD2F0\uBE0C \uC0AC\uC6A9 \uC2DC 5% \uD655\uB960\uB85C \uC989\uC2DC
       \uC7AC\uC0AC\uC6A9"
     _effects:
@@ -426,6 +455,7 @@ MonoBehaviour:
     _grade: 0
     _category: 128
     _isActive: 0
+    _cooldown: 0
     _description: "\uC561\uD2F0\uBE0C \uC0AC\uC6A9 \uC2DC 5% \uD655\uB960\uB85C \uC989\uC2DC
       \uC7AC\uC0AC\uC6A9"
     _effects:
@@ -440,6 +470,7 @@ MonoBehaviour:
     _grade: 2
     _category: 128
     _isActive: 0
+    _cooldown: 0
     _description: "\uD134 \uC2DC\uC791 \uC2DC \uBB34\uC791\uC704 \uC561\uD2F0\uBE0C
       \uCFE8\uD0C0\uC784 -1"
     _effects:
@@ -454,6 +485,7 @@ MonoBehaviour:
     _grade: 1
     _category: 128
     _isActive: 0
+    _cooldown: 0
     _description: "\uD6A8\uACFC \uCE74\uB4DC \uC18C\uC9C0 \uCE78 +2"
     _effects:
     - _kind: 37
@@ -467,6 +499,7 @@ MonoBehaviour:
     _grade: 1
     _category: 128
     _isActive: 0
+    _cooldown: 0
     _description: "\uD134 \uC2DC\uC791 \uC2DC 50% \uD655\uB960\uB85C \uCD94\uAC00
       \uB9AC\uB864 +1"
     _effects:
@@ -481,6 +514,7 @@ MonoBehaviour:
     _grade: 1
     _category: 64
     _isActive: 0
+    _cooldown: 0
     _description: "\u2663 \uD074\uB85C\uBC84 \uB4DC\uB85C\uC6B0 \uAC00\uC911\uCE58
       \uC18C\uD3ED \uC99D\uAC00"
     _effects:
@@ -495,6 +529,7 @@ MonoBehaviour:
     _grade: 2
     _category: 64
     _isActive: 0
+    _cooldown: 0
     _description: "\u2663 \uD074\uB85C\uBC84 \uB4DC\uB85C\uC6B0 \uAC00\uC911\uCE58
       \uB300\uD3ED \uC99D\uAC00"
     _effects:
@@ -509,6 +544,7 @@ MonoBehaviour:
     _grade: 2
     _category: 64
     _isActive: 1
+    _cooldown: 2
     _description: "\uBC29\uAE08 \uC0AC\uC6A9\uD55C \uD6A8\uACFC \uCE74\uB4DC\uC758
       \uD6A8\uACFC\uB97C \uBCF5\uC81C"
     _effects:
@@ -523,6 +559,7 @@ MonoBehaviour:
     _grade: 2
     _category: 16
     _isActive: 0
+    _cooldown: 0
     _description: "\uCCB4\uB825\uC774 10% \uAC10\uC18C\uD560 \uB54C\uB9C8\uB2E4 \uCD5C\uC885
       \uD53C\uD574 +1"
     _effects:
@@ -537,6 +574,7 @@ MonoBehaviour:
     _grade: 3
     _category: 16
     _isActive: 0
+    _cooldown: 0
     _description: "\uACF5\uACA9 \uC801\uC911/\uC2E4\uD328 \uC2DC \uC0C1\uB300\uC5D0\uAC8C
       \uC9C0\uC18D \uD53C\uD574 2 (2\uD134)"
     _effects:
@@ -551,6 +589,7 @@ MonoBehaviour:
     _grade: 1
     _category: 16
     _isActive: 0
+    _cooldown: 0
     _description: "\uBC29\uD574 \uCE74\uB4DC 3\uC7A5 \uC774\uC0C1 \uC2DC \uBC29\uD574
       \uC561\uD2F0\uBE0C \uCFE8\uD0C0\uC784 -1"
     _effects:
@@ -565,6 +604,7 @@ MonoBehaviour:
     _grade: 3
     _category: 64
     _isActive: 0
+    _cooldown: 0
     _description: "\uB9E4 \uD134 \uB9AC\uB864 +1 \xB7 \uC6D0 \uD398\uC5B4 \uC774\uC0C1\uC774\uBA74
       \uC871\uBCF4 \uC810\uC218\uC758 20%\uB9CC\uD07C \uD53C\uD574 \uCD94\uAC00"
     _effects:
@@ -584,6 +624,7 @@ MonoBehaviour:
     _grade: 0
     _category: 32
     _isActive: 0
+    _cooldown: 0
     _description: "\uC0C1\uB300 \uBC29\uD574 \uBC1C\uB3D9 \uC2DC 10% \uD655\uB960\uB85C
       \uBB34\uD6A8\uD654"
     _effects:
@@ -598,6 +639,7 @@ MonoBehaviour:
     _grade: 0
     _category: 32
     _isActive: 0
+    _cooldown: 0
     _description: "\uC0C1\uB300 \uC720\uD2F8 \uC0AC\uC6A9 \uC2DC 30% \uD655\uB960\uB85C
       \uC9C0\uC18D \uD53C\uD574 3 (1\uD134)"
     _effects:
@@ -612,6 +654,7 @@ MonoBehaviour:
     _grade: 1
     _category: 32
     _isActive: 0
+    _cooldown: 0
     _description: "\uC0C1\uB300\uAC00 \uC2E4\uB4DC \uBCF4\uC720 \uC2DC \uCD5C\uC885
       \uD53C\uD574 +3"
     _effects:
@@ -626,6 +669,7 @@ MonoBehaviour:
     _grade: 1
     _category: 32
     _isActive: 0
+    _cooldown: 0
     _description: "\uB0B4\uAC00 \uC9C0\uC18D \uD53C\uD574 \uC911\uC774\uBA74 \uC0C1\uB300\uC5D0\uAC8C\uB3C4
       1\uD134 \uC801\uC6A9"
     _effects:
@@ -640,6 +684,7 @@ MonoBehaviour:
     _grade: 2
     _category: 32
     _isActive: 0
+    _cooldown: 0
     _description: "\uC0C1\uB300 \uBC29\uD574 \uBC1C\uB3D9 \uC2DC 50% \uD655\uB960\uB85C
       \uC0C1\uB300\uC5D0\uAC8C\uB3C4 \uC801\uC6A9"
     _effects:
@@ -654,6 +699,7 @@ MonoBehaviour:
     _grade: 3
     _category: 32
     _isActive: 0
+    _cooldown: 0
     _description: "\uC0C1\uB300\uAC00 \uC720\uD2F8/\uBC29\uC5B4 \uCE74\uB4DC\uB97C
       \uC4F8 \uB54C\uB9C8\uB2E4 \uCD5C\uC885 \uD53C\uD574 +2"
     _effects:
@@ -668,6 +714,7 @@ MonoBehaviour:
     _grade: 2
     _category: 8
     _isActive: 1
+    _cooldown: 4
     _description: "\uC0C1\uB300\uC758 \uBB34\uC791\uC704 \uD3EC\uCEE4 \uCE74\uB4DC
       1\uC7A5\uC744 \uAC15\uC81C\uB85C \uAD50\uCCB4"
     _effects:
@@ -682,6 +729,7 @@ MonoBehaviour:
     _grade: 1
     _category: 4
     _isActive: 1
+    _cooldown: 2
     _description: "\uCFE8\uD0C0\uC784 \uC911\uC778 \uC561\uD2F0\uBE0C 1\uC7A5\uC758
       \uCFE8\uD0C0\uC784 -1"
     _effects:
@@ -696,6 +744,7 @@ MonoBehaviour:
     _grade: 1
     _category: 64
     _isActive: 0
+    _cooldown: 0
     _description: "\u25C6 \uB2E4\uC774\uC544 \uB4DC\uB85C\uC6B0 \uAC00\uC911\uCE58
       \uC18C\uD3ED \uC99D\uAC00"
     _effects:
@@ -710,6 +759,7 @@ MonoBehaviour:
     _grade: 2
     _category: 64
     _isActive: 0
+    _cooldown: 0
     _description: "\u25C6 \uB2E4\uC774\uC544 \uB4DC\uB85C\uC6B0 \uAC00\uC911\uCE58
       \uB300\uD3ED \uC99D\uAC00"
     _effects:
@@ -724,6 +774,7 @@ MonoBehaviour:
     _grade: 3
     _category: 8
     _isActive: 1
+    _cooldown: 5
     _description: "\uC0C1\uB300\uC758 \uBAA8\uB4E0 \uD328\uC2DC\uBE0C\uB97C 2\uD134
       \uB3D9\uC548 \uBE44\uD65C\uC131\uD654"
     _effects:
@@ -738,6 +789,7 @@ MonoBehaviour:
     _grade: 1
     _category: 16
     _isActive: 0
+    _cooldown: 0
     _description: "\uACF5\uACA9 \uC561\uD2F0\uBE0C 2\uC7A5 \uC774\uC0C1 \uC0AC\uC6A9
       \uC2DC \uCD5C\uC885 \uD53C\uD574 +3"
     _effects:

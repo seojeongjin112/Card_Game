@@ -13,6 +13,9 @@ namespace Poker_Card
         [SerializeField] private PokerRerollButton _rerollButton;
         [SerializeField] private int _maxSelectCount = 5;
         [SerializeField] private int _rerollsPerRound = 1;
+
+        // 리롤 한 번에 바꿀 수 있는 최대 장수. 7장을 다 바꾸면 사실상 새로 뽑기라서 3장으로 묶는다.
+        [SerializeField] private int _maxRerollCards = 3;
         [SerializeField] private float _dealStagger = 0.07f;
         [SerializeField] private float _hopStagger = 0.06f;
 
@@ -20,6 +23,8 @@ namespace Poker_Card
         private PokerHandSelection _selection;
         private PokerRerollCounter _rerollCounter;
         private List<PokerCardData> _hand = new List<PokerCardData>();
+        private bool _hasDealt;
+        private readonly List<int> _rerollMarks = new List<int>();
         private bool _isSubmitted;
         private bool _isRerollMode;
         private bool _isLocked;
@@ -38,6 +43,8 @@ namespace Poker_Card
         public bool IsSubmitted => _isSubmitted;
         public bool IsRerollMode => _isRerollMode;
         public int RerollsRemaining => _rerollCounter != null ? _rerollCounter.Remaining : 0;
+        public int RerollMarkedCount => _rerollMarks.Count;
+        public int MaxRerollCards => _maxRerollCards;
         public IReadOnlyList<PokerCardData> Hand => _hand;
 
         // 패 7장 중 가장 센 5장을 골라 선택 상태로 만든다. 제출·정산 중이거나 리롤 모드일 때는 아무것도 하지 않는다.
@@ -104,9 +111,35 @@ namespace Poker_Card
             }
         }
 
+        // 이어하기로 패를 먼저 받았다면 첫 무작위 배분은 건너뛴다(어느 Start가 먼저 불릴지 정해져 있지 않다).
         private void Start()
         {
-            Deal();
+            if (!_hasDealt)
+            {
+                Deal();
+            }
+        }
+
+        // 이어하기: 저장해 둔 7장을 그대로 나눠 준다. 리롤 횟수는 라운드 시작 상태로 돌아간다.
+        public void SetHand(IReadOnlyList<PokerCardData> hand)
+        {
+            _hasDealt = true;
+            _deck.Reset();
+            _rerollCounter.Reset();
+            _isSubmitted = false;
+            _isRerollMode = false;
+            _rerollMarks.Clear();
+            _isLocked = false;
+            _selection.Clear();
+
+            _hand = new List<PokerCardData>(hand);
+            for (int i = 0; i < _slots.Length && i < _hand.Count; i++)
+            {
+                _slots[i].SetSprite(_hand[i].Sprite);
+                _slots[i].PlayDeal(i * _dealStagger);
+            }
+
+            RefreshView();
         }
 
         // 에디터에서 우클릭 메뉴로 다시 나눠 보며 그림과 문양·숫자가 맞는지 확인하기 위해 둔다. 플레이 중에만 동작한다.
@@ -119,11 +152,13 @@ namespace Poker_Card
             }
 
             bool wasSubmitted = _isSubmitted;
+            _hasDealt = true;
 
             _deck.Reset();
             _rerollCounter.Reset();
             _isSubmitted = false;
             _isRerollMode = false;
+            _rerollMarks.Clear();
             _isLocked = false;
             _selection.Clear();
 
@@ -176,7 +211,7 @@ namespace Poker_Card
 
             if (_isRerollMode)
             {
-                Reroll(index);
+                ToggleRerollMark(index);
                 return;
             }
 
@@ -200,6 +235,7 @@ namespace Poker_Card
             }
 
             _isRerollMode = !_isRerollMode;
+            _rerollMarks.Clear();
             if (_isRerollMode)
             {
                 GameAudio.Play(SoundId.CardRerollMark);
@@ -208,26 +244,52 @@ namespace Poker_Card
             RefreshView();
         }
 
-        private void Reroll(int index)
+        // 프로토타입처럼 리롤 모드에서는 바꿀 카드를 표시만 하고, "리롤 실행"을 눌러야 한 번에 바꾼다. 최대 3장까지 표시한다.
+        private void ToggleRerollMark(int index)
         {
-            _isRerollMode = false;
-
-            // 뽑기에 실패하면 횟수를 쓰지 않고 모드만 끝낸다.
-            if (!_deck.TryDraw(out PokerCardData replacement) || !_rerollCounter.TryConsume())
+            if (_rerollMarks.Remove(index))
             {
+                GameAudio.Play(SoundId.CardDeselect);
                 RefreshView();
                 return;
             }
 
-            _hand[index] = replacement;
-            _slots[index].PlayFlipTo(replacement.Sprite);
-            GameAudio.Play(SoundId.CardRerollRun);
-
-            // 선택 해제가 이벤트로 화면을 갱신한다. 선택돼 있지 않았다면 직접 갱신해야 한다.
-            if (!_selection.Remove(index))
+            if (_rerollMarks.Count >= _maxRerollCards)
             {
-                RefreshView();
+                GameAudio.Play(SoundId.UiError);
+                return;
             }
+
+            _rerollMarks.Add(index);
+            GameAudio.Play(SoundId.CardRerollMark);
+            RefreshView();
+        }
+
+        // 표시한 카드를 덱에서 새로 뽑은 카드로 한 번에 바꾸고 리롤 횟수를 1 쓴다.
+        public void RunReroll()
+        {
+            if (!_isRerollMode || _rerollMarks.Count == 0 || _isSubmitted || _deck.RemainingCount < _rerollMarks.Count
+                || !_rerollCounter.TryConsume())
+            {
+                return;
+            }
+
+            GameAudio.Play(SoundId.CardRerollRun);
+            foreach (int index in _rerollMarks)
+            {
+                if (!_deck.TryDraw(out PokerCardData replacement))
+                {
+                    break;
+                }
+
+                _hand[index] = replacement;
+                _slots[index].PlayFlipTo(replacement.Sprite);
+                _selection.Remove(index);
+            }
+
+            _isRerollMode = false;
+            _rerollMarks.Clear();
+            RefreshView();
         }
 
         // 정산이 끝난 뒤에는 제출을 취소할 수 없도록 막는다. 다음 라운드의 Deal에서 풀린다.
@@ -258,6 +320,7 @@ namespace Poker_Card
             }
 
             _isRerollMode = false;
+            _rerollMarks.Clear();
             _isSubmitted = true;
             RefreshView();
             HandSubmitted?.Invoke(CollectSelectedCards());
@@ -285,7 +348,8 @@ namespace Poker_Card
                 _slots[i].SetSelected(selected);
                 // 제출 중에는 제출에서 빠진 카드를 어둡게 해서 잠긴 상태가 눈에 보이게 한다.
                 _slots[i].SetDimmed(_isSubmitted && !selected);
-                _slots[i].SetRerollMode(_isRerollMode);
+                // 프로토타입 rr: 표시한 카드만 노랗게 물들고 기운다.
+                _slots[i].SetRerollMode(_isRerollMode && _rerollMarks.Contains(i));
             }
 
             _submitButton.SetState(_selection.Count == _maxSelectCount, _isSubmitted, _isLocked);

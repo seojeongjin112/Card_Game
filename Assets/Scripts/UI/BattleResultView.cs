@@ -1,5 +1,6 @@
 using System;
 using Core;
+using Effect_Card;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -18,6 +19,8 @@ namespace Poker_Card
         [SerializeField] private string _defeatMessage = "전투 패배";
         [SerializeField] private string _nextRoundLabel = "다음 라운드";
         [SerializeField] private string _restartLabel = "새 게임";
+        [SerializeField] private string _cappedFormat = " · 차이 {0} → 상한 {1}";
+        [SerializeField] private string _kickerFormat = " · 동점 → {0}";
 
         public event Action SettleClicked;
         public event Action NextClicked;
@@ -49,7 +52,14 @@ namespace Poker_Card
 
         public void ShowRoundResult(BattleOutcome outcome, PokerHandResult enemyHand, bool isOver, BattleWinner finalWinner)
         {
-            _message.text = BuildRoundMessage(outcome, enemyHand);
+            ShowRoundResult(outcome, enemyHand, isOver, finalWinner, null);
+        }
+
+        // 피해가 상한에 걸렸거나 키커로 갈렸으면 그 사유를 결과 문구 뒤에 붙인다.
+        public void ShowRoundResult(BattleOutcome outcome, PokerHandResult enemyHand, bool isOver, BattleWinner finalWinner,
+            EffectBattleCoordinator.DamageCalc? damage)
+        {
+            _message.text = BuildRoundMessage(outcome, enemyHand) + BuildDamageNote(outcome, damage);
             if (isOver)
             {
                 _message.text += "\n" + (finalWinner == BattleWinner.Player ? _victoryMessage : _defeatMessage);
@@ -77,6 +87,22 @@ namespace Poker_Card
                 default:
                     return string.Format(_drawFormat, enemyHand.Name, enemyHand.Score);
             }
+        }
+
+        private string BuildDamageNote(BattleOutcome outcome, EffectBattleCoordinator.DamageCalc? damage)
+        {
+            if (outcome.Winner == BattleWinner.Draw || !damage.HasValue)
+            {
+                return string.Empty;
+            }
+
+            var calc = damage.Value;
+            if (calc.IsKicker)
+            {
+                return string.Format(_kickerFormat, UiTieBreakText.Format(calc.TieBreak));
+            }
+
+            return calc.IsCapped ? string.Format(_cappedFormat, calc.Raw, calc.Cap) : string.Empty;
         }
 
         private void HandleSettleClicked()

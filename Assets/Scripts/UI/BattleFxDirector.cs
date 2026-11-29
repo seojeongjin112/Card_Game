@@ -181,6 +181,19 @@ namespace Poker_Card
         [SerializeField] private string _drawText = "DRAW";
         [SerializeField] private string _drawSub = "점수가 같아 피해 없음";
         [SerializeField] private Color _drawColor = new Color(0.55f, 0.6f, 0.6f, 1f);
+        [SerializeField] private string _recycledPopupText = "순환 발동! 재사용 가능";
+        [SerializeField] private string _immunePopupText = "무적! 피해 무시";
+        [SerializeField] private string _reducedPopupFormat = "급소 회피 -{0}%";
+        [SerializeField] private string _shieldBrokenPopupText = "실드 파괴!";
+        [SerializeField] private string _shieldPiercedPopupText = "실드 무시!";
+        [SerializeField] private string _refitPopupFormat = "재정비 · {0} 쿨타임 -1";
+        [SerializeField] private Color _cooldownPopupColor = new Color(1f, 0.878f, 0.541f, 1f);
+        [SerializeField] private string _kickerText = "KICKER!";
+        [SerializeField] private string _kickerSubFormat = "점수 동점 · {0} → 고정 피해 {1}";
+        [SerializeField] private Color _kickerColor = new Color(0.33f, 0.6f, 1f, 1f);
+        [SerializeField] private string _maxDamageText = "MAX DAMAGE";
+        [SerializeField] private string _maxDamageSubFormat = "점수 차 {0} → 피해는 최대 {1}까지 (최대 HP의 {2}%)";
+        [SerializeField] private Color _maxDamageColor = new Color(1f, 0.82f, 0.3f, 1f);
         [SerializeField] private Color _playerStreamColor = new Color(0.55f, 0.72f, 1f, 1f);
         [SerializeField] private Color _enemyStreamColor = new Color(1f, 0.6f, 0.52f, 1f);
         [SerializeField] private float _collisionRingSize = 760f;
@@ -244,9 +257,15 @@ namespace Poker_Card
         [SerializeField] private int _activationBurstCount = 34;
         [SerializeField] private float _activationBurstSpeed = 200f;
         [SerializeField] private int _activationFontSize = 56;
-        [SerializeField] private float _slotRingSize = 220f;
-        [SerializeField] private float _slotRingDuration = 0.45f;
         [SerializeField] private int _slotPopupFontSize = 36;
+
+        // 프로토타입: 상대가 쓴 카드는 가운데 연출 없이 그 카드 자리에서만 링·파편·이름 팝업이 터진다(.pop.opfx 연보라 글자).
+        [SerializeField] private Color _enemyActivatedColor = new Color(0.851f, 0.722f, 1f, 1f);
+        [SerializeField] private float _enemySlotRingSize = 200f;
+        [SerializeField] private float _enemySlotRingDuration = 0.5f;
+        [SerializeField] private int _enemySlotBurstCount = 16;
+        [SerializeField] private float _enemySlotBurstSpeed = 90f;
+        [SerializeField] private Color _activationSparkColor = new Color(1f, 0.878f, 0.541f, 1f);
         [SerializeField] private string _epicGetText = "EPIC!";
         [SerializeField] private string _legendGetText = "LEGENDARY!";
         [SerializeField] private string _getSubFormat = "{0} 획득";
@@ -268,7 +287,6 @@ namespace Poker_Card
 
         [Header("획득 화면 (프로토타입의 가운데 카드)")]
         [SerializeField] private UiFxGetCard _getCard;
-        [SerializeField] private int _getCardActiveRounds = 3;
 
         [Header("HP 위기 비네트 (프로토타입 danger / clutchPulse)")]
         [SerializeField] private float _dangerHpRatio = 0.3f;
@@ -461,6 +479,9 @@ namespace Poker_Card
 
         // 컷인이 겹쳐 덮어써지지 않도록, 앞 컷인이 끝나기까지 남은 시간을 센다.
         private float _cutInBusyFor;
+        private UiFxCardFly _cardFly;
+        private int _playerUseOrder;
+        private int _enemyUseOrder;
         private SideWatcher _playerWatcher;
         private SideWatcher _enemyWatcher;
         private EffectBattleCoordinator _coordinator;
@@ -1000,6 +1021,24 @@ namespace Poker_Card
             else
             {
                 bool playerWon = preview.Winner == BattleWinner.Player;
+
+                // 프로토타입 순서: 충돌 뒤 키커 승리·피해 상한을 배너로 알리고 나서 광선이 날아간다.
+                var damage = preview.Damage;
+                if (damage.IsKicker)
+                {
+                    Schedule(time + _collisionDelay, () => _fx.ShowBanner(_kickerText,
+                        string.Format(_kickerSubFormat, UiTieBreakText.Format(damage.TieBreak), damage.Raw), _kickerColor, false));
+                    time += _bannerGap;
+                }
+
+                if (damage.IsCapped)
+                {
+                    int percent = Mathf.RoundToInt(_coordinator.MaxHitRatio * 100f);
+                    Schedule(time + _collisionDelay, () => _fx.ShowBanner(_maxDamageText,
+                        string.Format(_maxDamageSubFormat, damage.Raw, damage.Applied, percent), _maxDamageColor, false));
+                    time += _bannerGap;
+                }
+
                 Schedule(time + _collisionDelay, () => PlayStream(playerWon));
                 time += _collisionDelay + _streamDuration;
             }
@@ -1238,10 +1277,35 @@ namespace Poker_Card
             {
                 case EffectLogKind.BattleStarted:
                     _cutInSeen.Clear();
+                    _playerUseOrder = 0;
+                    _enemyUseOrder = 0;
                     RefreshMood();
                     break;
                 case EffectLogKind.ActiveUsed:
                     PlayActiveUsed(entry.IsPlayer, entry.Card);
+                    break;
+                case EffectLogKind.Recycled:
+                    PopupAtHud(entry.IsPlayer, _recycledPopupText);
+                    break;
+                case EffectLogKind.ImmuneBlocked:
+                    PopupAtHit(entry.IsPlayer, _immunePopupText, _healColor);
+                    break;
+                case EffectLogKind.DamageReduced:
+                    PopupAtHit(entry.IsPlayer, string.Format(_reducedPopupFormat, entry.Value1), _shieldColor);
+                    break;
+                case EffectLogKind.ShieldBroken:
+                    PopupAtHit(entry.IsPlayer, _shieldBrokenPopupText, _disruptColor);
+                    break;
+                case EffectLogKind.ShieldPierced:
+                    PopupAtHit(entry.IsPlayer, _shieldPiercedPopupText, _disruptColor);
+                    break;
+                case EffectLogKind.RefitReduced:
+                    // 상대가 어떤 카드를 줄였는지는 숨긴다(프로토타입도 내 쪽만 알림).
+                    if (entry.IsPlayer)
+                    {
+                        PopupAtHud(true, string.Format(_refitPopupFormat, entry.Card.DisplayName));
+                    }
+
                     break;
                 case EffectLogKind.Drafted:
                     // 상대가 무엇을 골랐는지는 숨기므로 내가 영웅·전설을 얻었을 때만 축하한다.
@@ -1252,6 +1316,20 @@ namespace Poker_Card
 
                     break;
             }
+        }
+
+        // 막기·감면은 정산 연출에서 광선이 HUD에 닿는 순간(피해가 보이는 때)에 맞춰 그 HUD 위에 띄운다.
+        private void PopupAtHit(bool isPlayer, string text, Color color)
+        {
+            var hud = isPlayer ? _playerHud : _enemyHud;
+            Schedule(_hitDelay, () => _spawner.Popup(_spawner.ToLocal(hud), text, color, _supportFontSize));
+        }
+
+        // 쿨타임 관련 효과는 발동 연출(컷인 포함)이 끝난 뒤에 HUD 위로 띄워야 읽힌다.
+        private void PopupAtHud(bool isPlayer, string text)
+        {
+            var hud = isPlayer ? _playerHud : _enemyHud;
+            Schedule(_cutInBusyFor, () => _spawner.Popup(_spawner.ToLocal(hud), text, _cooldownPopupColor, _supportFontSize));
         }
 
         // 영웅·전설은 컷인이 먼저 지나가고, 그 뒤에 발동 연출이 터진다. 일반·희귀는 바로 발동한다.
@@ -1312,39 +1390,74 @@ namespace Poker_Card
         }
 
         // 액티브가 발동하는 순간: 이벤트 상자 가운데에서 분류 색 번쩍임·링·파편이 터지고, 카드 자리에도 반응이 간다.
+        // 프로토타입 useActive: 내 카드는 가운데 상자로 날아가 "효과 발동!"·순번을 띄우고(flyCard),
+        // 상대 카드는 제자리에서 세워지며 이름 팝업과 링이 터진다.
         private void PlayActivation(bool isPlayer, EffectCardData card)
+        {
+            Color color = GetCategoryColor(card);
+            if (!isPlayer)
+            {
+                _enemyUseOrder++;
+                PlayEnemyActivation(card, color);
+                return;
+            }
+
+            _playerUseOrder++;
+            var slot = _handView != null ? _handView.GetSlotView(card) : null;
+            if (slot == null || !slot.gameObject.activeInHierarchy)
+            {
+                PlayCenterActivation(color, true);
+                return;
+            }
+
+            EnsureCardFly();
+            _cardFly.Play(card, slot, _eventBox, _playerUseOrder, () => PlayCenterActivation(color, false));
+        }
+
+        private void PlayCenterActivation(Color color, bool withText)
         {
             GameAudio.Play(SoundId.EffectActive);
             Pulse(_activationPulse);
-            Color color = GetCategoryColor(card);
             Vector2 center = _spawner.ToLocal(_eventBox);
-
             _fx.Flash(color, _activationFlashOpacity, _activationFlashDuration);
             _fx.Punch(_activationPunch);
             _spawner.Ring(center, color, _activationRingSize, _activationRingDuration);
             _spawner.Ring(center, Color.white, _activationInnerRingSize, _activationInnerRingDuration);
-            _spawner.Burst(center, new[] { _enemyHitColor, Color.white, color }, _activationBurstCount, _activationBurstSpeed);
-            _spawner.Popup(center, _activatedText, color, _activationFontSize);
+            _spawner.Burst(center, new[] { _activationSparkColor, Color.white, color }, _activationBurstCount, _activationBurstSpeed);
 
-            RectTransform slot = null;
-            if (isPlayer && _handView != null)
+            // 카드가 날아오지 못한 경우에만 글자를 가운데에 띄운다. 날아온 카드에는 배지가 따로 붙는다.
+            if (withText)
             {
-                slot = _handView.GetSlotRect(card);
+                _spawner.Popup(center, _activatedText, color, _activationFontSize);
             }
-            else if (!isPlayer && _enemyView != null)
+        }
+
+        private void PlayEnemyActivation(EffectCardData card, Color color)
+        {
+            GameAudio.Play(SoundId.EffectActive);
+            var slot = _enemyView != null ? _enemyView.GetSlotView(card) : null;
+            if (slot == null)
             {
-                slot = _enemyView.GetSlotRect(card);
+                return;
             }
 
-            if (slot != null)
+            slot.PlayReveal();
+            Vector2 position = _spawner.ToLocal((RectTransform)slot.transform);
+            _spawner.Popup(position, string.Format(_enemyActivatedFormat, card.DisplayName), _enemyActivatedColor, _slotPopupFontSize);
+            _spawner.Ring(position, color, _enemySlotRingSize, _enemySlotRingDuration);
+            _spawner.Burst(position, new[] { color, Color.white }, _enemySlotBurstCount, _enemySlotBurstSpeed);
+        }
+
+        private void EnsureCardFly()
+        {
+            if (_cardFly != null)
             {
-                Vector2 position = _spawner.ToLocal(slot);
-                _spawner.Ring(position, color, _slotRingSize, _slotRingDuration);
-                if (!isPlayer)
-                {
-                    _spawner.Popup(position, string.Format(_enemyActivatedFormat, card.DisplayName), color, _slotPopupFontSize);
-                }
+                return;
             }
+
+            // 날아가는 카드는 다른 연출(링·파편)과 같은 층에 둔다. 글꼴은 카드 슬롯이 쓰는 것을 그대로 쓴다.
+            var text = _handView.GetComponentInChildren<Text>(true);
+            _cardFly = UiFxCardFly.Create((RectTransform)_spawner.transform, text != null ? text.font : null);
         }
 
         private Color GetCategoryColor(EffectCardData card)
@@ -1390,7 +1503,7 @@ namespace Poker_Card
             // 카드가 가운데에 뒤집히며 뜨는 것이 프로토타입 획득 화면의 중심이다. 오브젝트가 없으면 나머지만 보여 준다.
             if (_getCard != null)
             {
-                _getCard.Show(card, _coordinator != null ? _coordinator.ActiveUsableRounds : _getCardActiveRounds);
+                _getCard.Show(card);
             }
 
             _fx.ShowBanner(legend ? _legendGetText : _epicGetText, string.Format(_getSubFormat, card.DisplayName), accent, legend);

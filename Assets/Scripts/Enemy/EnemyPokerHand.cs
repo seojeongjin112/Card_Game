@@ -19,6 +19,13 @@ namespace Poker_Card
             _handCount = handCount;
         }
 
+        // 이어하기: 저장해 둔 7장을 그대로 받는다. 최고 족보는 다시 계산한다.
+        public void SetHand(IReadOnlyList<PokerCardData> hand)
+        {
+            Hand = new List<PokerCardData>(hand);
+            Best = _chooser.Choose(Hand);
+        }
+
         public void Deal()
         {
             _deck.Reset();

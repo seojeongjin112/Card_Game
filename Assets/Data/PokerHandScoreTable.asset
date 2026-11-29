@@ -15,32 +15,32 @@ MonoBehaviour:
   _entries:
   - _handRank: 0
     _displayName: "\uD558\uC774 \uCE74\uB4DC"
-    _score: 1
+    _score: 5
   - _handRank: 1
     _displayName: "\uC6D0 \uD398\uC5B4"
-    _score: 2
+    _score: 10
   - _handRank: 2
     _displayName: "\uD22C \uD398\uC5B4"
-    _score: 3
+    _score: 15
   - _handRank: 3
     _displayName: "\uD2B8\uB9AC\uD50C"
-    _score: 4
+    _score: 20
   - _handRank: 4
     _displayName: "\uC2A4\uD2B8\uB808\uC774\uD2B8"
-    _score: 5
+    _score: 25
   - _handRank: 5
     _displayName: "\uD50C\uB7EC\uC2DC"
-    _score: 6
+    _score: 30
   - _handRank: 6
     _displayName: "\uD480\uD558\uC6B0\uC2A4"
-    _score: 8
+    _score: 35
   - _handRank: 7
     _displayName: "\uD3EC\uCE74\uB4DC"
-    _score: 10
+    _score: 45
   - _handRank: 8
     _displayName: "\uC2A4\uD2B8\uB808\uC774\uD2B8 \uD50C\uB7EC\uC2DC"
-    _score: 11
+    _score: 55
   - _handRank: 9
     _displayName: "\uB85C\uC5F4 \uC2A4\uD2B8\uB808\uC774\uD2B8 \uD50C\uB7EC\uC2DC"
-    _score: 12
+    _score: 70
   _allowAceLowStraight: 1

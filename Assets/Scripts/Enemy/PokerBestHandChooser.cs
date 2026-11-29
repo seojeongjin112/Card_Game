@@ -12,7 +12,7 @@ namespace Poker_Card
             _evaluator = evaluator;
         }
 
-        // 점수가 같은 조합은 먼저 찾은 것을 유지한다. 정산은 점수 차이만 쓰므로 어느 쪽이든 결과가 같다.
+        // 점수가 같으면 숫자·키커가 높은 조합을 고른다. 동점일 때 정산이 그것으로 승부를 가르기 때문이다.
         public PokerBestHand Choose(IReadOnlyList<PokerCardData> hand)
         {
             if (hand == null || hand.Count < PokerHandEvaluator.HandSize)
@@ -31,7 +31,8 @@ namespace Poker_Card
             if (picked.Count == PokerHandEvaluator.HandSize)
             {
                 var result = _evaluator.Evaluate(picked);
-                if (best == null || result.Score > best.Value.Result.Score)
+                if (best == null || result.Score > best.Value.Result.Score
+                    || (result.Score == best.Value.Result.Score && PokerHandComparer.Compare(result, best.Value.Result) > 0))
                 {
                     best = new PokerBestHand(new List<PokerCardData>(picked), result);
                 }

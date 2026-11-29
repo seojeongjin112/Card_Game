@@ -35,8 +35,6 @@ namespace Poker_Card
         [SerializeField] private float _legendRayAlpha = 0.6f;
         [SerializeField] private string _activeLabel = "액티브";
         [SerializeField] private string _passiveLabel = "패시브";
-        [SerializeField] private string _activeFooterFormat = "액티브 · 첫 사용부터 {0}라운드";
-        [SerializeField] private string _passiveFooterText = "패시브 · 장착 즉시 상시";
         [SerializeField] private string[] _gradeLetters = { "C", "R", "E", "L" };
 
         private RectTransform _root;
@@ -72,11 +70,10 @@ namespace Poker_Card
             Tick(Time.deltaTime);
         }
 
-        public void Show(EffectCardData card, int activeRounds)
+        public void Show(EffectCardData card)
         {
             Color grade = GetGradeColor(card.Grade);
-            string footer = card.IsActive ? string.Format(_activeFooterFormat, activeRounds) : _passiveFooterText;
-            _face.Show(card, _activeLabel, _passiveLabel, footer, grade, _gradeLetters[(int)card.Grade]);
+            _face.Show(card, _activeLabel, _passiveLabel, null, grade, _gradeLetters[(int)card.Grade]);
 
             float rayAlpha = card.Grade == EffectGrade.Legend ? _legendRayAlpha : _epicRayAlpha;
             var rayColor = grade;

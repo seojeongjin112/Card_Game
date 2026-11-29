@@ -42,6 +42,43 @@ namespace Poker_Card
         [SerializeField] private Color _tagColor = new Color(0.067f, 0.067f, 0.067f, 1f);
         [SerializeField] private Color _tagTextColor = Color.white;
 
+        [Header("상태 모양 (프로토타입 cards.css: 손패 카드 126x176 기준 px)")]
+        [SerializeField] private float _protoCardWidthCss = 126f;
+        [SerializeField] private Color _readyTagColor = new Color(0.239f, 1f, 0.584f, 1f);
+        [SerializeField] private Color _readyTagTextColor = new Color(0.067f, 0.067f, 0.067f, 1f);
+        [SerializeField] private Color _usedNowTagColor = new Color(0.165f, 0.42f, 0.741f, 1f);
+        [SerializeField] private Color _usedNowTagTextColor = Color.white;
+        [SerializeField] private Color _passiveTagColor = Color.white;
+        [SerializeField] private Color _passiveTagTextColor = new Color(0.067f, 0.067f, 0.067f, 1f);
+        [SerializeField] private Color _readyRingColor = new Color(0.239f, 1f, 0.584f, 1f);
+        [SerializeField] private float _readyRingCss = 3f;
+        [SerializeField] private Color _tagPulseColor = new Color(1f, 0.8f, 0.2f, 1f);
+        [SerializeField] private float _tagPulseCss = 5f;
+        [SerializeField] private float _tagPulseSeconds = 1.4f;
+        [SerializeField, Range(0f, 1f)] private float _coolingAlpha = 0.65f;
+        [SerializeField, Range(0f, 1f)] private float _ghostAlpha = 0.25f;
+        [SerializeField] private float _revealSeconds = 0.6f;
+
+        [Header("쿨타임·봉인 덮개 (cdov: 모래시계 40px, 2px 간격, 18px 흰 글자 배지)")]
+        [SerializeField] private string _hourglassPath = "아이콘";
+        [SerializeField] private string _hourglassFile = "모래시계";
+        [SerializeField] private float _hourglassCss = 40f;
+        [SerializeField] private float _overlayGapCss = 2f;
+        [SerializeField] private float _badgeHeightCss = 30f;
+        [SerializeField] private float _badgePaddingCss = 20f;
+        [SerializeField] private float _badgeFontCss = 18f;
+        [SerializeField] private float _hourglassFlipSeconds = 2f;
+        [SerializeField] private string _cooldownFormat = "{0}턴";
+        [SerializeField] private string _sealedText = "봉인";
+        [SerializeField] private string _coolBadgeSkinPath = "컴포넌트/손패_효과카드/쿨타임";
+        [SerializeField] private string _coolBadgeSkinLayer = "014_2_b_배경";
+        [SerializeField] private string _sealSkinPath = "컴포넌트/손패_효과카드_패시브/봉인";
+        [SerializeField] private string _sealCoverLayer = "013_1_cdov_배경";
+        [SerializeField] private string _sealBadgeLayer = "014_2_b_배경";
+        [SerializeField] private Color _coolBadgeColor = new Color(0.067f, 0.067f, 0.067f, 1f);
+        [SerializeField] private Color _sealBadgeColor = new Color(0.49f, 0.298f, 0.769f, 1f);
+        [SerializeField] private Color _sealCoverColor = new Color(0.49f, 0.298f, 0.769f, 0.55f);
+
         [SerializeField] private float _spotlightDimAlpha = 0.3f;
         [SerializeField] private float _spotlightScale = 1.12f;
 
@@ -79,6 +116,21 @@ namespace Poker_Card
         private EffectCardFace _artFace;
         private RuneUiKit.Part _hiddenArt;
         private Image _tag;
+        private StatusLook _look;
+        private bool _ghost;
+        private float _revealAge = -1f;
+        private float _fanRotation;
+        private bool _tagsHidden;
+        private Image _overlay;
+        private Image _hourglass;
+        private Image _badge;
+        private Text _badgeText;
+        private Sprite _coolBadgeSprite;
+        private Sprite _sealBadgeSprite;
+        private Sprite _sealCoverSprite;
+        private Outline _readyRing;
+        private Outline _tagPulse;
+        private CanvasGroup _faceGroup;
         private Text _tagText;
         private bool _visualsHidden;
         private bool _artDimmed;
@@ -132,6 +184,32 @@ namespace Poker_Card
         }
 
         // 손패와 상대 칸이 같은 슬롯을 쓰되 프로토타입처럼 다른 세기로 움직이게 한다.
+        // 카드가 가운데로 날아가 있는 동안 제자리는 흐릿한 자국만 남긴다(프로토타입 opacity .25).
+        public void SetGhost(bool ghost)
+        {
+            EnsureGroup();
+            _ghost = ghost;
+            _group.alpha = ghost ? _ghostAlpha : _spotlight == SpotlightState.Dimmed ? _spotlightDimAlpha : 1f;
+        }
+
+        // 상대가 쓴 카드가 옆으로 누워 있다가 세워지며 드러난다(프로토타입 revealC: rotateY 90° → 0, 0.6초).
+        public void PlayReveal()
+        {
+            _revealAge = 0f;
+        }
+
+        // 부채꼴 자리의 기울기(도, 시계 방향 +). 호버하면 프로토타입처럼 똑바로 선다.
+        public void SetFanRotation(float degrees)
+        {
+            _fanRotation = degrees;
+        }
+
+        // 상대 카드처럼 작게 보이는 곳은 프로토타입도 태그를 숨긴다(.fan.op .ec-tag).
+        public void SetTagsVisible(bool visible)
+        {
+            _tagsHidden = !visible;
+        }
+
         public void ConfigureMotion(bool sway, float hoverLift, float hoverScale)
         {
             _swayEnabled = sway;
@@ -139,8 +217,238 @@ namespace Poker_Card
             _hoverScale = hoverScale;
         }
 
+        // 프로토타입 cardState와 같은 갈래. 태그 색, 초록 테두리, 쿨타임·봉인 덮개를 이 값 하나로 정한다.
+        public enum StatusLook
+        {
+            None,
+            Ready,
+            UsedNow,
+            Passive,
+            Cooling,
+            Sealed
+        }
+
+        // Show 뒤에 부른다. cooldownTurns는 Cooling일 때 배지에 쓰는 남은 턴이다.
+        public void SetStatusLook(StatusLook look, int cooldownTurns)
+        {
+            if (_tag == null || !_artHolder.gameObject.activeSelf)
+            {
+                return;
+            }
+
+            _look = look;
+            _tag.color = look == StatusLook.Ready ? _readyTagColor : look == StatusLook.UsedNow ? _usedNowTagColor
+                : look == StatusLook.Passive ? _passiveTagColor : _tagColor;
+            _tagText.color = look == StatusLook.Ready ? _readyTagTextColor : look == StatusLook.UsedNow ? _usedNowTagTextColor
+                : look == StatusLook.Passive ? _passiveTagTextColor : _tagTextColor;
+
+            SetReadyRing(look == StatusLook.Ready);
+            EnsureTagPulse();
+            _tagPulse.effectColor = Color.clear;
+            if (_artFace != null)
+            {
+                EnsureFaceGroup();
+                _faceGroup.alpha = look == StatusLook.Cooling ? _coolingAlpha : 1f;
+            }
+
+            bool covered = look == StatusLook.Cooling || look == StatusLook.Sealed;
+            if (!covered)
+            {
+                if (_overlay != null)
+                {
+                    _overlay.gameObject.SetActive(false);
+                }
+
+                return;
+            }
+
+            EnsureOverlay();
+            _overlay.gameObject.SetActive(true);
+            _overlay.transform.SetAsLastSibling();
+            bool sealedLook = look == StatusLook.Sealed;
+            _overlay.color = sealedLook ? (_sealCoverSprite != null ? Color.white : _sealCoverColor) : Color.clear;
+            _hourglass.gameObject.SetActive(!sealedLook && _hourglass.sprite != null);
+            _badge.sprite = sealedLook ? _sealBadgeSprite : _coolBadgeSprite;
+            _badge.color = _badge.sprite != null ? Color.white : sealedLook ? _sealBadgeColor : _coolBadgeColor;
+            _badgeText.text = sealedLook ? _sealedText : string.Format(_cooldownFormat, cooldownTurns);
+            LayoutOverlay();
+        }
+
+        // 슬롯은 다른 카드로 다시 쓰이므로 매번 기본 모양으로 되돌린 뒤 호출한 쪽이 다시 정한다.
+        private void ResetStatusLook()
+        {
+            _look = StatusLook.None;
+            if (_tag != null)
+            {
+                _tag.color = _tagColor;
+                _tagText.color = _tagTextColor;
+            }
+
+            if (_tagPulse != null)
+            {
+                _tagPulse.effectColor = Color.clear;
+            }
+
+            SetReadyRing(false);
+            if (_faceGroup != null)
+            {
+                _faceGroup.alpha = 1f;
+            }
+
+            if (_overlay != null)
+            {
+                _overlay.gameObject.SetActive(false);
+            }
+        }
+
+        // 프로토타입 손패 카드 1px이 우리 카드 그림 무대에서 몇 단위인지.
+        private float CssToArt => EffectCardFace.ArtSize.x / _protoCardWidthCss;
+
+        // 초록 테두리(0 0 0 3px)는 카드 바탕 겹에 Outline을 달아 그린다. 카드가 바뀌면 그림이 새로 만들어지므로 매번 대상을 확인한다.
+        private void SetReadyRing(bool on)
+        {
+            var frame = _artFace != null && _artFace.gameObject.activeSelf ? _artFace.FrameGraphic : null;
+            if (_readyRing != null && (frame == null || _readyRing.gameObject != frame.gameObject))
+            {
+                _readyRing.effectColor = Color.clear;
+                _readyRing = null;
+            }
+
+            if (!on || frame == null)
+            {
+                if (_readyRing != null)
+                {
+                    _readyRing.effectColor = Color.clear;
+                }
+
+                return;
+            }
+
+            if (_readyRing == null)
+            {
+                _readyRing = frame.gameObject.AddComponent<Outline>();
+            }
+
+            float relative = frame.transform.lossyScale.x / Mathf.Max(0.0001f, _artHolder.lossyScale.x);
+            float distance = _readyRingCss * CssToArt / Mathf.Max(0.0001f, relative);
+            _readyRing.effectDistance = new Vector2(distance, distance);
+            _readyRing.effectColor = _readyRingColor;
+        }
+
+        // "사용 가능" 태그가 1.4초마다 금색 테두리로 깜빡인다(프로토타입 ready 키프레임).
+        private void EnsureTagPulse()
+        {
+            if (_tagPulse != null)
+            {
+                return;
+            }
+
+            _tagPulse = _tag.gameObject.AddComponent<Outline>();
+            _tagPulse.effectColor = Color.clear;
+        }
+
+        private void EnsureFaceGroup()
+        {
+            if (_faceGroup == null || _faceGroup.gameObject != _artFace.gameObject)
+            {
+                _faceGroup = _artFace.GetComponent<CanvasGroup>();
+                if (_faceGroup == null)
+                {
+                    _faceGroup = _artFace.gameObject.AddComponent<CanvasGroup>();
+                }
+            }
+        }
+
+        // 덮개는 카드 그림 무대 위에 두어 카드와 함께 커지고 줄어든다. 모래시계와 배지는 세로로 가운데 정렬한다.
+        private void EnsureOverlay()
+        {
+            if (_overlay != null)
+            {
+                return;
+            }
+
+            var art = EffectCardFace.ArtSize;
+            _overlay = UiBuild.AddImage("StatusCover", _artHolder, Color.clear);
+            _overlay.raycastTarget = false;
+            _sealCoverSprite = RuneUiKit.LoadBoxSprite(_sealSkinPath, _sealCoverLayer);
+            _overlay.sprite = _sealCoverSprite;
+            _overlay.type = _sealCoverSprite != null && _sealCoverSprite.border != Vector4.zero ? Image.Type.Sliced : Image.Type.Simple;
+            var rect = _overlay.rectTransform;
+            rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(0.5f, 0.5f);
+            rect.sizeDelta = art;
+            rect.anchoredPosition = Vector2.zero;
+
+            _hourglass = UiBuild.AddImage("Hourglass", rect, Color.white);
+            _hourglass.raycastTarget = false;
+            _hourglass.sprite = RuneUiKit.LoadLayerFile(_hourglassPath, _hourglassFile);
+            _hourglass.preserveAspect = true;
+            var hourglassRect = _hourglass.rectTransform;
+            hourglassRect.anchorMin = hourglassRect.anchorMax = hourglassRect.pivot = new Vector2(0.5f, 0.5f);
+
+            _coolBadgeSprite = RuneUiKit.LoadBoxSprite(_coolBadgeSkinPath, _coolBadgeSkinLayer);
+            _sealBadgeSprite = RuneUiKit.LoadBoxSprite(_sealSkinPath, _sealBadgeLayer);
+            _badge = UiBuild.AddImage("Badge", rect, _coolBadgeColor);
+            _badge.raycastTarget = false;
+            _badge.type = Image.Type.Sliced;
+            var badgeRect = _badge.rectTransform;
+            badgeRect.anchorMin = badgeRect.anchorMax = badgeRect.pivot = new Vector2(0.5f, 0.5f);
+
+            var textGo = new GameObject("Text", typeof(RectTransform));
+            textGo.layer = gameObject.layer;
+            textGo.transform.SetParent(badgeRect, false);
+            _badgeText = textGo.AddComponent<Text>();
+            _badgeText.font = _label.font;
+            _badgeText.fontStyle = FontStyle.Bold;
+            _badgeText.fontSize = Mathf.RoundToInt(_badgeFontCss * CssToArt);
+            _badgeText.alignment = TextAnchor.MiddleCenter;
+            _badgeText.horizontalOverflow = HorizontalWrapMode.Overflow;
+            _badgeText.verticalOverflow = VerticalWrapMode.Overflow;
+            _badgeText.color = Color.white;
+            _badgeText.raycastTarget = false;
+            var textRect = _badgeText.rectTransform;
+            textRect.anchorMin = Vector2.zero;
+            textRect.anchorMax = Vector2.one;
+            textRect.offsetMin = textRect.offsetMax = Vector2.zero;
+        }
+
+        private void LayoutOverlay()
+        {
+            float k = CssToArt;
+            float hourglass = _hourglass.gameObject.activeSelf ? _hourglassCss * k : 0f;
+            float gap = hourglass > 0f ? _overlayGapCss * k : 0f;
+            float badgeHeight = _badgeHeightCss * k;
+            float top = (hourglass + gap + badgeHeight) * 0.5f;
+
+            _hourglass.rectTransform.sizeDelta = new Vector2(hourglass, hourglass);
+            _hourglass.rectTransform.anchoredPosition = new Vector2(0f, top - hourglass * 0.5f);
+            _badge.rectTransform.sizeDelta = new Vector2(_badgeText.preferredWidth + _badgePaddingCss * k, badgeHeight);
+            _badge.rectTransform.anchoredPosition = new Vector2(0f, top - hourglass - gap - badgeHeight * 0.5f);
+        }
+
+        // 모래시계는 2초마다 40%까지 멈춰 있다가 50%까지 반 바퀴 뒤집힌다(프로토타입 hg 키프레임). 태그 깜빡임도 여기서 돌린다.
+        private void TickStatusLook()
+        {
+            if (_look == StatusLook.Cooling && _hourglass != null && _hourglass.gameObject.activeInHierarchy)
+            {
+                float t = Mathf.Repeat(_swayClock, _hourglassFlipSeconds) / _hourglassFlipSeconds;
+                float flip = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.4f, 0.5f, t));
+                _hourglass.rectTransform.localRotation = Quaternion.Euler(0f, 0f, -180f * flip);
+            }
+
+            if (_look == StatusLook.Ready && _tagPulse != null)
+            {
+                float wave = 0.5f - 0.5f * Mathf.Cos(Mathf.Repeat(_swayClock, _tagPulseSeconds) / _tagPulseSeconds * Mathf.PI * 2f);
+                var color = _tagPulseColor;
+                color.a *= wave;
+                _tagPulse.effectColor = color;
+                float size = _tagPulseCss * (((RectTransform)transform).rect.width / _protoCardWidthCss) * wave;
+                _tagPulse.effectDistance = new Vector2(size, size);
+            }
+        }
+
         public void Show(EffectCardData card, string status, bool dimmed)
         {
+            ResetStatusLook();
             int grade = (int)card.Grade;
             _hasCard = true;
             _label.text = string.Format(_cardFormat, _gradeLabels[grade], card.DisplayName, status);
@@ -150,6 +458,7 @@ namespace Poker_Card
 
         public void ShowEmpty()
         {
+            ResetStatusLook();
             _hasCard = false;
             _label.text = _emptyText;
             HideArt();
@@ -168,6 +477,7 @@ namespace Poker_Card
         // 상대의 아직 쓰지 않은 액티브처럼 정체를 숨겨야 하는 카드에 쓴다.
         public void ShowHidden(string text)
         {
+            ResetStatusLook();
             _hasCard = true;
             _label.text = text;
             SetBackground(_emptyColor);
@@ -191,7 +501,7 @@ namespace Poker_Card
 
             SetHiddenArtActive(false);
             _artFace.gameObject.SetActive(true);
-            _artFace.Show(card, _artActiveLabel, _artPassiveLabel, string.Empty, EffectCardFace.GetGradeColor(card.Grade),
+            _artFace.Show(card, _artActiveLabel, _artPassiveLabel, null, EffectCardFace.GetGradeColor(card.Grade),
                 _artGradeLetters[(int)card.Grade]);
             _artDimmed = dimmed;
             ApplyArtTint();
@@ -231,7 +541,7 @@ namespace Poker_Card
             _background.color = Color.clear;
             _label.enabled = false;
             _tagText.text = status;
-            _tag.gameObject.SetActive(!string.IsNullOrEmpty(status));
+            _tag.gameObject.SetActive(!_tagsHidden && !string.IsNullOrEmpty(status));
             _artLaidOutFor = Vector2.zero;
             LayoutArt();
         }
@@ -395,7 +705,13 @@ namespace Poker_Card
             }
 
             _swayClock += dt;
+            if (_revealAge >= 0f)
+            {
+                _revealAge += dt;
+            }
+
             LayoutArt();
+            TickStatusLook();
             _hoverK = Mathf.MoveTowards(_hoverK, _hovered ? 1f : 0f, dt / _hoverSeconds);
             ApplyVisuals();
         }
@@ -455,7 +771,19 @@ namespace Poker_Card
 
             float baseScale = _selected ? _selectedScale : _spotlight == SpotlightState.Lit ? _spotlightScale : 1f;
             float scale = baseScale * Mathf.Lerp(1f, _hoverScale, hover) * Mathf.Lerp(1f, _arriveStartScale, arriveRemain);
-            transform.localScale = Vector3.one * scale;
+            // 드러나는 동안은 가로 폭을 0에서 키워 세로축으로 도는 것처럼 보이게 하고, 기울기도 0에서 자기 각도로 돌아온다.
+            float reveal = 1f;
+            if (_revealAge >= 0f)
+            {
+                reveal = Mathf.Clamp01(_revealAge / _revealSeconds);
+                if (reveal >= 1f)
+                {
+                    _revealAge = -1f;
+                }
+            }
+
+            transform.localScale = new Vector3(scale * Mathf.Sin(reveal * Mathf.PI * 0.5f), scale, 1f);
+            transform.localRotation = Quaternion.Euler(0f, 0f, -_fanRotation * (1f - hover) * reveal);
         }
 
         private void EnsureGroup()
@@ -495,7 +823,17 @@ namespace Poker_Card
                 _glow.effectColor = Color.clear;
             }
 
-            _glow = target.GetComponent<Outline>();
+            // 같은 바탕 겹에 초록 테두리(Outline)가 붙어 있을 수 있어서 그것은 건너뛴다.
+            _glow = null;
+            foreach (var outline in target.GetComponents<Outline>())
+            {
+                if (outline != _readyRing)
+                {
+                    _glow = outline;
+                    break;
+                }
+            }
+
             if (_glow == null)
             {
                 _glow = target.gameObject.AddComponent<Outline>();

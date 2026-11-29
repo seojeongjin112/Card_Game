@@ -178,6 +178,21 @@ namespace Effect_Card
             Changed?.Invoke();
         }
 
+        // 이어하기: 저장해 둔 라운드 시작 상태를 그대로 되살린다. 피해·회복 연출 알림은 보내지 않는다.
+        public void Restore(int hp, int shield, bool immune, bool undyingUsed, int stormRounds, bool pendingConfuse,
+            IEnumerable<DotEffect> dots)
+        {
+            Hp = hp;
+            Shield = shield;
+            IsImmune = immune;
+            UndyingUsed = undyingUsed;
+            StormRounds = stormRounds;
+            HasPendingConfuse = pendingConfuse;
+            _dots.Clear();
+            _dots.AddRange(dots);
+            Changed?.Invoke();
+        }
+
         public void SurviveWithOneHp()
         {
             Hp = 1;

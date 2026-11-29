@@ -41,6 +41,16 @@ namespace Effect_Card
             _pool = new List<EffectCardData>(deck);
         }
 
+        // 이어하기: 남은 덱과 장착 카드를 저장해 둔 그대로 되돌린다.
+        public void Restore(IEnumerable<EffectCardData> pool, IEnumerable<EffectCardData> equipped)
+        {
+            _pool.Clear();
+            _pool.AddRange(pool);
+            _equipped.Clear();
+            _equipped.AddRange(equipped);
+            Changed?.Invoke();
+        }
+
         // 시작부터 영웅·전설이 나오면 초반 균형이 무너지므로 일반·희귀를 먼저 뽑고 모자랄 때만 높은 등급을 쓴다.
         public void DealStarters(int count)
         {

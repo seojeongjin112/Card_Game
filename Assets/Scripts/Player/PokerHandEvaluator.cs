@@ -47,7 +47,26 @@ namespace Poker_Card
                 throw new InvalidOperationException($"점수표에 {handRank} 항목이 없다.");
             }
 
-            return new PokerHandResult(handRank, entry.DisplayName, entry.Score);
+            return new PokerHandResult(handRank, entry.DisplayName, entry.Score, GetTieValues(cards, isStraight));
+        }
+
+        // 스트레이트는 가장 높은 숫자 하나로만 비교한다. A-2-3-4-5는 A가 1로 쓰이므로 5가 가장 높다.
+        private static IReadOnlyList<int> GetTieValues(IReadOnlyList<PokerCardData> cards, bool isStraight)
+        {
+            var values = cards.Select(card => (int)card.Rank).ToList();
+            if (isStraight)
+            {
+                int high = values.Max();
+                bool aceLow = high == AceHighValue && values.Min() == (int)Rank.Two;
+                return new[] { aceLow ? AceLowStraightHighRank : high };
+            }
+
+            return values
+                .GroupBy(value => value)
+                .OrderByDescending(group => group.Count())
+                .ThenByDescending(group => group.Key)
+                .Select(group => group.Key)
+                .ToArray();
         }
 
         private static HandRank Classify(List<int> groupSizes, bool isFlush, bool isStraight, bool isRoyal)

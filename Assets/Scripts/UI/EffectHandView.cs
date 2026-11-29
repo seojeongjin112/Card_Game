@@ -10,20 +10,25 @@ namespace Poker_Card
         [SerializeField] private EffectCardSlotView[] _slots;
         [SerializeField] private Text _titleText;
         [SerializeField] private string _titleFormat = "효과 카드 (장착) {0} / {1}";
-        [SerializeField] private string _passiveText = "패시브";
-        [SerializeField] private string _passiveSealedText = "패시브 (봉인됨)";
-        [SerializeField] private string _activeReadyText = "액티브 · 사용 전";
-        [SerializeField] private string _activeRemainingFormat = "액티브 · {0}라운드 남음";
-        [SerializeField] private string _activeUsedFormat = "사용함 · {0}라운드 남음";
+        [SerializeField] private string _passiveTagText = "패시브 · 자동";
+        [SerializeField] private string _readyTagText = "사용 가능";
+        [SerializeField] private string _activeUsedNowText = "이번 턴 사용";
 
         [Header("호버·흔들림 (프로토타입 값을 1920x1080으로 환산)")]
         [SerializeField] private float _hoverLift = 77f;
         [SerializeField] private float _hoverScale = 1.28f;
 
+        [Header("부채꼴 배치 (프로토타입 renderFan, 1440 기준 px)")]
+        [SerializeField] private UiFanLayout _fan = new UiFanLayout();
+
         private EffectBattleCoordinator _coordinator;
+        private Font _font;
 
         private void Awake()
         {
+            var label = GetComponentInChildren<Text>(true);
+            _font = label != null ? label.font : null;
+            UiFanLayout.DisableLayoutGroup(this);
             for (int i = 0; i < _slots.Length; i++)
             {
                 _slots[i].Initialize(i);
@@ -141,15 +146,28 @@ namespace Poker_Card
             }
         }
 
+        // 프로토타입처럼 카드를 누르면 바로 쓰지 않고 "카드 상세" 창을 띄운다. 쓸 수 있는 액티브는 창의 사용 버튼으로 쓴다.
         private void OnSlotClicked(int index)
         {
             var equipped = _coordinator?.Player.Inventory.Equipped;
-            if (equipped == null || index >= equipped.Count || !equipped[index].IsActive)
+            if (equipped == null || index >= equipped.Count)
             {
                 return;
             }
 
-            _coordinator.TryUseActive(true, equipped[index]);
+            var card = equipped[index];
+            var tracker = _coordinator.Player.Tracker;
+            int cooldown = tracker.GetCooldown(card);
+            bool canUse = tracker.CanUse(card) && IsRoundOpen();
+            var state = !card.IsActive ? UiCardDetailWindow.UseState.None
+                : cooldown > 0 ? UiCardDetailWindow.UseState.Cooling
+                : canUse ? UiCardDetailWindow.UseState.Ready
+                : tracker.WasUsedThisRound(card) ? UiCardDetailWindow.UseState.UsedNow
+                : UiCardDetailWindow.UseState.Idle;
+
+            var canvas = GetComponentInParent<Canvas>().rootCanvas;
+            UiCardDetailWindow.Show((RectTransform)canvas.transform, _font, card, state, cooldown,
+                () => _coordinator.TryUseActive(true, card));
         }
 
         private void Refresh()
@@ -168,21 +186,18 @@ namespace Poker_Card
                 _titleText.text = string.Format(_titleFormat, equipped.Count, slotCount);
             }
 
+            // 프로토타입처럼 장착한 카드만 부채꼴로 겹쳐 놓는다. 빈 칸은 보이지 않고 장착 수는 제목이 알려 준다.
+            var container = (RectTransform)transform;
             for (int i = 0; i < _slots.Length; i++)
             {
-                // 짐꾼이 없을 때는 기본 슬롯 수만큼만 보여 준다.
-                _slots[i].gameObject.SetActive(i < slotCount);
-                if (i >= slotCount)
+                bool hasCard = i < equipped.Count;
+                _slots[i].gameObject.SetActive(hasCard);
+                if (!hasCard)
                 {
                     continue;
                 }
 
-                if (i >= equipped.Count)
-                {
-                    _slots[i].ShowEmpty();
-                    _slots[i].SetInteractable(false);
-                    continue;
-                }
+                _slots[i].SetFanRotation(_fan.Place((RectTransform)_slots[i].transform, container, i, equipped.Count));
 
                 ShowCard(_slots[i], equipped[i], side);
             }
@@ -192,28 +207,28 @@ namespace Poker_Card
         {
             if (!card.IsActive)
             {
+                // 폭풍으로 봉인되면 태그 대신 보라 덮개와 "봉인" 배지가 뜬다.
                 bool sealedByStorm = side.State.ArePassivesSealed;
-                slot.Show(card, sealedByStorm ? _passiveSealedText : _passiveText, sealedByStorm);
-                slot.SetInteractable(false);
+                slot.Show(card, sealedByStorm ? string.Empty : _passiveTagText, false);
+                slot.SetStatusLook(sealedByStorm ? EffectCardSlotView.StatusLook.Sealed : EffectCardSlotView.StatusLook.Passive, 0);
+                slot.SetInteractable(true);
                 return;
             }
 
-            bool started = side.Tracker.HasStarted(card);
+            // 프로토타입 cardState 순서: 쿨타임 → 이번 턴 사용 → 사용 가능. 쿨타임 중이면 태그 없이 모래시계와 남은 턴만 보인다.
+            int cooldown = side.Tracker.GetCooldown(card);
             bool canUse = side.Tracker.CanUse(card) && IsRoundOpen();
-            int remaining = side.Tracker.GetRemainingRounds(card);
+            bool usedNow = side.Tracker.WasUsedThisRound(card);
+            var look = cooldown > 0 ? EffectCardSlotView.StatusLook.Cooling
+                : !canUse ? EffectCardSlotView.StatusLook.None
+                : usedNow ? EffectCardSlotView.StatusLook.UsedNow
+                : EffectCardSlotView.StatusLook.Ready;
+            string status = look == EffectCardSlotView.StatusLook.Ready ? _readyTagText
+                : look == EffectCardSlotView.StatusLook.UsedNow ? _activeUsedNowText : string.Empty;
 
-            string status;
-            if (canUse)
-            {
-                status = started ? string.Format(_activeRemainingFormat, remaining) : _activeReadyText;
-            }
-            else
-            {
-                status = string.Format(_activeUsedFormat, remaining);
-            }
-
-            slot.Show(card, status, !canUse);
-            slot.SetInteractable(canUse);
+            slot.Show(card, status, cooldown > 0);
+            slot.SetStatusLook(look, cooldown);
+            slot.SetInteractable(true);
         }
 
         // 정산 뒤에는 조정자가 사용을 막으므로, 화면도 같은 기준으로 어둡게 보여 준다.

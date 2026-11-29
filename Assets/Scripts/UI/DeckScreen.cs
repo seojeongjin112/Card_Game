@@ -48,8 +48,6 @@ namespace Poker_Card
         [SerializeField] private string[] _gradeNames = { "일반", "희귀", "영웅", "전설" };
         [SerializeField] private string _activeName = "액티브";
         [SerializeField] private string _passiveName = "패시브";
-        [SerializeField] private string _activeFooterFormat = "액티브 · 첫 사용부터 {0}라운드";
-        [SerializeField] private string _passiveFooter = "패시브 · 상시";
         [SerializeField] private string _statActive = "액티브";
         [SerializeField] private string _statPassive = "패시브";
         [SerializeField] private string _addedToast = "덱에 넣었습니다";
@@ -555,9 +553,7 @@ namespace Poker_Card
                 return;
             }
 
-            int rounds = _ruleSet.ActiveUsableRounds;
-            string footer = _selected.IsActive ? string.Format(_activeFooterFormat, rounds) : _passiveFooter;
-            _face.Show(_selected, _activeName, _passiveName, footer, EffectCardFace.GetGradeColor(_selected.Grade), "CREL"[(int)_selected.Grade].ToString());
+            _face.Show(_selected, _activeName, _passiveName, null, EffectCardFace.GetGradeColor(_selected.Grade), "CREL"[(int)_selected.Grade].ToString());
             _nameText.text = _selected.DisplayName;
             _descriptionText.text = _selected.Description;
 

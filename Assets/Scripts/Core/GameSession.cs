@@ -8,6 +8,9 @@ namespace Core
 
         public static bool HasDifficulty { get; private set; }
 
+        // 홈에서 "이어하기"를 골랐으면 전투 씬이 저장본으로 시작한다. 전투 씬이 읽은 뒤 끈다.
+        public static bool ResumeBattle { get; set; }
+
         public static EnemyDifficulty Difficulty
         {
             get => _difficulty;

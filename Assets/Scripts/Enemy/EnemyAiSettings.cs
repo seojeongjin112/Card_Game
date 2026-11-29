@@ -33,9 +33,9 @@ namespace Poker_Card
             }
         }
 
-        // 프로토타입은 점수 규모가 달라서 그대로 쓰지 않고, 현재 점수표(1~12점)에 맞춰 잡았다.
-        [SerializeField] private int _weakScore = 2;
-        [SerializeField] private int _strongScore = 6;
+        // 현재 점수표(하이 카드 5 ~ 로열 70) 기준: 원 페어 이하면 약한 패, 플러시 이상이면 강한 패.
+        [SerializeField] private int _weakScore = 10;
+        [SerializeField] private int _strongScore = 30;
         [SerializeField, Range(0f, 1f)] private float _lowHpRatio = 0.4f;
         [SerializeField] private int _playerKillZoneHp = 25;
         [SerializeField] private int _playerFinishZoneHp = 15;

@@ -70,14 +70,12 @@ namespace Poker_Card
         [SerializeField] private string _passiveName = "패시브";
         [SerializeField] private string _countFormat = "{0}/{1}";
         [SerializeField] private string _emptyText = "조건에 맞는 카드가 없습니다";
-        [SerializeField] private string _useLabel = "사용 기간";
-        [SerializeField] private string _useFormat = "{0}라운드";
+        [SerializeField] private string _cooldownLabel = "쿨타임";
+        [SerializeField] private string _cooldownFormat = "{0}턴";
         [SerializeField] private string _passiveUseLabel = "발동";
         [SerializeField] private string _passiveUseValue = "상시";
         [SerializeField] private string _suitLabel = "문양";
         [SerializeField] private string _rankLabel = "숫자";
-        [SerializeField] private string _activeFooterFormat = "액티브 · 첫 사용부터 {0}라운드";
-        [SerializeField] private string _passiveFooter = "패시브 · 상시";
         [SerializeField] private string _removeLabel = "덱에서 빼기";
         [SerializeField] private string _addLabel = "덱에 넣기";
         [SerializeField] private string _deckCountFormat = "{0}/{1}";
@@ -660,9 +658,7 @@ namespace Poker_Card
                 return;
             }
 
-            int rounds = _ruleSet != null ? _ruleSet.ActiveUsableRounds : 3;
-            string footer = data.IsActive ? string.Format(_activeFooterFormat, rounds) : _passiveFooter;
-            _detailFace.Show(data, _activeName, _passiveName, footer, EffectCardFace.GetGradeColor(data.Grade), GetGradeLetter(data.Grade));
+            _detailFace.Show(data, _activeName, _passiveName, null, EffectCardFace.GetGradeColor(data.Grade), GetGradeLetter(data.Grade));
 
             string kind = data.IsActive ? _activeName : _passiveName;
             _kindText.text = _gradeNames[(int)data.Grade] + " · " + kind + " · " + EffectCardFace.GetCategoryLabel(data.Category);
@@ -674,8 +670,8 @@ namespace Poker_Card
             float badgeLeft = 35f + _nameText.preferredWidth + 14f;
             UiBuild.Place(_codeBadge.rectTransform, badgeLeft, 534f, _codeText.preferredWidth + 24f, 32f);
 
-            _useLabelText.text = data.IsActive ? _useLabel : _passiveUseLabel;
-            _useValueText.text = data.IsActive ? string.Format(_useFormat, rounds) : _passiveUseValue;
+            _useLabelText.text = data.IsActive ? _cooldownLabel : _passiveUseLabel;
+            _useValueText.text = data.IsActive ? string.Format(_cooldownFormat, data.Cooldown) : _passiveUseValue;
             _suitValueText.text = "♠♥♦♣"[(int)data.Suit].ToString();
             _suitValueText.color = data.Suit == Suit.Heart || data.Suit == Suit.Diamond ? new Color(1f, 0.45f, 0.4f, 1f) : _textColor;
             _rankValueText.text = GetRankText(data.Rank);

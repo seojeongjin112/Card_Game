@@ -15,8 +15,15 @@ namespace Effect_Card
             public bool DotApplied { get; }
             public bool AgainFizzled { get; }
 
-            public WinResult(int firstHit, int chainDamage, int againDamage, bool dotApplied, bool againFizzled)
+            // 첫 타격이 무적·감면·실드에 어떻게 막혔는지. 화면이 "무적! 피해 무시" 같은 이유를 띄우는 데 쓴다.
+            public EffectDefenseHandler.DamageResult FirstDefense { get; }
+            public bool Pierced { get; }
+
+            public WinResult(int firstHit, int chainDamage, int againDamage, bool dotApplied, bool againFizzled,
+                EffectDefenseHandler.DamageResult firstDefense, bool pierced)
             {
+                FirstDefense = firstDefense;
+                Pierced = pierced;
                 FirstHit = firstHit;
                 ChainDamage = chainDamage;
                 AgainDamage = againDamage;
@@ -55,7 +62,8 @@ namespace Effect_Card
                 }
             }
 
-            int first = _defense.ResolveDamage(loser, damage, loserUsedActives, pierce, breakChance).HpLost;
+            var firstDefense = _defense.ResolveDamage(loser, damage, loserUsedActives, pierce, breakChance);
+            int first = firstDefense.HpLost;
 
             int chain = 0;
             int again = 0;
@@ -94,7 +102,7 @@ namespace Effect_Card
                 }
             }
 
-            return new WinResult(first, chain, again, dotApplied, fizzled);
+            return new WinResult(first, chain, again, dotApplied, fizzled, firstDefense, pierce);
         }
 
         // 반격: 이번 라운드에 피해를 입지 않았을 때만 다음 라운드 보너스가 생기고, 아니면 0으로 초기화된다.

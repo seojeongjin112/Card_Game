@@ -45,6 +45,14 @@ namespace Effect_Card
             return IsOpen;
         }
 
+        // 이어하기: 저장해 둔 제안 카드를 그대로 다시 연다. 무작위로 다시 뽑으면 나갔다 들어와 제안을 바꿀 수 있게 된다.
+        public bool RestoreOffer(IEnumerable<EffectCardData> offer)
+        {
+            _offer.Clear();
+            _offer.AddRange(offer);
+            return IsOpen;
+        }
+
         public bool TryPick(EffectCardData card, int replaceIndex = -1)
         {
             if (!_offer.Contains(card))

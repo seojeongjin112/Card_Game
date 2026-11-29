@@ -14,6 +14,9 @@ namespace Effect_Card
         [SerializeField] private EffectGrade _grade;
         [SerializeField] private EffectCategory _category;
         [SerializeField] private bool _isActive;
+
+        // 액티브를 쓴 뒤 다시 쓸 수 있을 때까지 기다리는 턴 수. 패시브는 0이다.
+        [SerializeField, Min(0)] private int _cooldown;
         [SerializeField, TextArea] private string _description;
         [SerializeField] private List<EffectEntry> _effects = new List<EffectEntry>();
 
@@ -23,6 +26,7 @@ namespace Effect_Card
         public EffectGrade Grade => _grade;
         public EffectCategory Category => _category;
         public bool IsActive => _isActive;
+        public int Cooldown => _cooldown;
         public string Description => _description;
         public IReadOnlyList<EffectEntry> Effects => _effects;
 
@@ -46,7 +50,7 @@ namespace Effect_Card
         }
 
         public EffectCardData(Suit suit, Rank rank, string displayName, EffectGrade grade,
-            EffectCategory category, bool isActive, string description, List<EffectEntry> effects)
+            EffectCategory category, bool isActive, string description, List<EffectEntry> effects, int cooldown = 0)
         {
             _suit = suit;
             _rank = rank;
@@ -56,6 +60,7 @@ namespace Effect_Card
             _isActive = isActive;
             _description = description;
             _effects = effects;
+            _cooldown = cooldown;
         }
     }
 }

@@ -10,6 +10,9 @@ namespace Poker_Card
     public static class RuneUiKit
     {
         public const float Scale = 1920f / 1440f;
+
+        // 에셋·프로토타입 좌표의 기준 무대 크기(px).
+        public static readonly Vector2 StageCss = new Vector2(1440f, 810f);
         private const string Root = "RuneUI/";
 
         // 글자 그림을 내보낼 때 글자 좌우에 붙은 여백(1440 기준 px). VT323 숫자 폭(0.4em)과 그림 폭의 차이의 절반이다.

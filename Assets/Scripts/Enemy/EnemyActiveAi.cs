@@ -106,7 +106,16 @@ namespace Poker_Card
 
             if (card.HasEffect(EffectKind.Refit))
             {
-                return player.Tracker.StartedCards.Count > 0;
+                // 재정비는 내 카드의 쿨타임을 줄이므로, 2턴 이상 남은 카드가 있을 때만 쓴다.
+                foreach (var cooling in self.Tracker.GetCoolingCards())
+                {
+                    if (cooling != card && self.Tracker.GetCooldown(cooling) > 1)
+                    {
+                        return true;
+                    }
+                }
+
+                return false;
             }
 
             if (card.HasEffect(EffectKind.Confuse))

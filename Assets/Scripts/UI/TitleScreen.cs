@@ -26,6 +26,11 @@ namespace Poker_Card
         [SerializeField] private EffectCardDatabase _effectDatabase;
         [SerializeField] private PokerCardDatabase _pokerDatabase;
         [SerializeField] private string _gameSceneName = "Card";
+        [SerializeField] private string _practiceSceneName = "Practice";
+        [SerializeField] private string _resumeTitle = "진행 중인 연습 듀얼이 있습니다";
+        [SerializeField] private string _resumeMessageFormat = "{0} 난이도 · {1}라운드부터 이어서 할 수 있습니다. 새로 하면 진행 중인 대전은 사라집니다.";
+        [SerializeField] private string _resumeLabel = "이어하기";
+        [SerializeField] private string _newGameLabel = "새 게임";
 
         [Header("문구")]
         [SerializeField] private string _logoWord = "RUNE DUEL";
@@ -192,6 +197,7 @@ namespace Poker_Card
             }
 
             GameSession.Difficulty = (EnemyDifficulty)_difficultyIndex;
+            GameSession.ResumeBattle = false;
             _fadeScreen.GoTo(_gameSceneName);
         }
 
@@ -210,10 +216,38 @@ namespace Poker_Card
 #endif
         }
 
-        private void CycleDifficulty()
+        // 연습 듀얼 줄(과 그 난이도 알약)은 프로토타입처럼 AI 난이도를 고르는 연습 화면으로 넘어간다.
+        // 나가 둔 대전이 저장돼 있으면 먼저 이어서 할지 새로 할지 묻는다.
+        private void OpenPractice()
         {
-            _difficultyIndex = (_difficultyIndex + 1) % _difficultyNames.Length;
-            RefreshDifficulty();
+            if (_fadeScreen.IsLeaving)
+            {
+                return;
+            }
+
+            if (!BattleSaveStore.TryLoad(out var save))
+            {
+                _fadeScreen.GoTo(_practiceSceneName);
+                return;
+            }
+
+            int level = Mathf.Clamp((int)save.Difficulty, 0, _difficultyNames.Length - 1);
+            string message = string.Format(_resumeMessageFormat, _difficultyNames[level], save.Round);
+            UiConfirmWindow.Show(_root, _font, _resumeTitle, message, _resumeLabel, false, () => ResumeBattle(save),
+                _newGameLabel, StartNewPractice);
+        }
+
+        private void ResumeBattle(BattleSaveData save)
+        {
+            GameSession.Difficulty = save.Difficulty;
+            GameSession.ResumeBattle = true;
+            _fadeScreen.GoTo(_gameSceneName);
+        }
+
+        private void StartNewPractice()
+        {
+            BattleSaveStore.Delete();
+            _fadeScreen.GoTo(_practiceSceneName);
         }
 
         private void RefreshDifficulty()
@@ -643,7 +677,7 @@ namespace Poker_Card
             const float width = 718f;
             const float height = 112f;
 
-            var solo = BuildRow(parent, "SoloRow", left, 548f, width, height, _difficultyColors[1], _soloSmall, _soloTitle, StartGame);
+            var solo = BuildRow(parent, "SoloRow", left, 548f, width, height, _difficultyColors[1], _soloSmall, _soloTitle, OpenPractice);
             var pillGo = new GameObject("DifficultyPill", typeof(RectTransform));
             pillGo.transform.SetParent(solo.rectTransform, false);
             var pillRect = (RectTransform)pillGo.transform;
@@ -653,7 +687,7 @@ namespace Poker_Card
             _difficultyPill = pillGo.AddComponent<Image>();
             var pillButton = pillGo.AddComponent<Button>();
             pillButton.targetGraphic = _difficultyPill;
-            pillButton.onClick.AddListener(CycleDifficulty);
+            pillButton.onClick.AddListener(OpenPractice);
             _difficultyText = AddText("PillText", pillRect, 24, Color.white, FontStyle.Bold, TextAnchor.MiddleCenter);
             Stretch(_difficultyText.rectTransform);
             AddRowIcon(solo.rectTransform, "▶");

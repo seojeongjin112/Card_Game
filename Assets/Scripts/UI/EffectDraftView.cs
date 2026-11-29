@@ -32,8 +32,6 @@ namespace Poker_Card
         [SerializeField] private string _activeLabel = "액티브";
         [SerializeField] private string _passiveLabel = "패시브";
         [SerializeField] private string _pickOfferHint = "받을 카드 1장을 고르세요.";
-        [SerializeField] private string _pickDiscardHint = "슬롯이 가득 찼습니다. 버릴 카드를 고르세요.";
-        [SerializeField] private string _cannotDiscardHint = "이 카드를 버리면 슬롯이 줄어 다른 카드가 들어갈 수 없습니다.";
         [SerializeField] private string _readyHint = "확정하면 카드를 획득합니다.";
         [SerializeField] private Text _previewText;
         [SerializeField] private string _previewHeader = "장착 후 예상 상태";
@@ -41,7 +39,7 @@ namespace Poker_Card
         [SerializeField] private string _previewInventoryFormat = "효과 인벤토리   {0} / {1} → {2} / {3}";
         [SerializeField] private string _previewNeedsReplaceText = "가득 참 · 교체 필요";
         [SerializeField] private string _previewTypeFormat = "액티브 / 패시브   {0} / {1}";
-        [SerializeField] private string _activeInfoFormat = "액티브 · 첫 사용부터 {0}라운드 사용 가능";
+        [SerializeField] private string _activeCooldownInfoFormat = "액티브 · 쿨타임 {0}턴 · 획득 즉시 사용 가능";
         [SerializeField] private string _passiveInfoText = "패시브 · 장착 즉시 상시 적용 (상대에게 공개)";
 
         [Header("카드 공개 연출")]
@@ -75,8 +73,6 @@ namespace Poker_Card
         [SerializeField] private string _previewTypeLabel = "액티브 / 패시브";
         [SerializeField] private string _previewInventoryValueFormat = "{0}/{1} → {2}/{3}";
         [SerializeField] private string _previewPairFormat = "{0} / {1}";
-        [SerializeField] private string _cardActiveFooterFormat = "액티브 · {0}라운드";
-        [SerializeField] private string _cardPassiveFooterText = "패시브 · 상시";
         [SerializeField] private string _confirmFormat = "선택 확정 · {0} 획득";
         [SerializeField] private string _confirmEmptyText = "카드를 선택하세요";
         [SerializeField] private string[] _gradeLetters = { "C", "R", "E", "L" };
@@ -109,6 +105,9 @@ namespace Poker_Card
         private OfferVisual[] _offerVisuals;
         private DraftPreviewParts _previewParts;
         private Text _confirmLabel;
+
+        // 가득 찬 상태에서 확정하면 드래프트 창을 숨기고 "카드 교체" 창을 띄운다. 그동안은 드래프트 창을 다시 그리지 않는다.
+        private bool _replacing;
         private bool _revealing;
         private bool _charging;
         private bool _skipRequested;
@@ -430,18 +429,50 @@ namespace Poker_Card
             }
 
             GameAudio.Play(SoundId.UiConfirm);
-            int discard = draft.NeedsReplace ? _selectedDiscard : -1;
             var picked = draft.Offer[_selectedOffer];
 
             // 창이 닫히면 제안 슬롯이 사라지므로, 카드가 날아갈 출발 위치를 미리 기억해 둔다.
             Vector3 from = _offerSlots[_selectedOffer].transform.position;
-            if (draft.TryPick(picked, discard))
+
+            // 프로토타입 openReplace: 칸이 가득 찼으면 드래프트 창 대신 버릴 카드를 고르는 교체 창으로 넘어간다.
+            if (draft.NeedsReplace)
+            {
+                OpenReplace(draft, picked, from);
+                return;
+            }
+
+            if (draft.TryPick(picked))
             {
                 CardEquipped?.Invoke(from, picked);
             }
 
             // 장착 변경 알림은 제안이 비워지기 전에 오므로, 끝난 뒤 한 번 더 그려야 화면이 닫힌다.
             Refresh();
+        }
+
+        private void OpenReplace(EffectDraft draft, EffectCardData picked, Vector3 from)
+        {
+            _replacing = true;
+            _panel.SetActive(false);
+            var canvas = _panel.GetComponentInParent<Canvas>(true).rootCanvas;
+            var font = _font != null ? _font : _hintText.font;
+            UiReplaceWindow.Show((RectTransform)canvas.transform, font, _coordinator.Player, picked,
+                index =>
+                {
+                    _replacing = false;
+                    if (draft.TryPick(picked, index))
+                    {
+                        CardEquipped?.Invoke(from, picked);
+                    }
+
+                    Refresh();
+                },
+                () =>
+                {
+                    _replacing = false;
+                    draft.Skip();
+                    Refresh();
+                });
         }
 
         private void OnSkipClicked()
@@ -457,6 +488,11 @@ namespace Poker_Card
 
         private void Refresh()
         {
+            if (_replacing)
+            {
+                return;
+            }
+
             if (_coordinator == null || !_coordinator.Player.Draft.IsOpen)
             {
                 _wasOpen = false;
@@ -479,9 +515,9 @@ namespace Poker_Card
             var draft = side.Draft;
 
             ShowOffers(draft);
-            ShowEquipped(side, draft.NeedsReplace);
-
-            // 프로토타입의 드래프트에는 포기가 없고, 슬롯이 가득 차 교체할 때만 "새 카드 포기"를 쓴다.
+            // 버릴 카드 고르기는 교체 창이 맡는다. 다만 칸이 가득 찼을 때는 카드를 고르기 전에 바로 넘길 수 있게
+            // 드래프트 창에도 "새 카드 포기"를 둔다(교체 창까지 갔다가 취소해야 하는 번거로움을 없앤다).
+            ShowEquipped(side, false);
             _skipButton.gameObject.SetActive(draft.NeedsReplace);
             UpdateHintAndConfirm(draft);
         }
@@ -634,7 +670,6 @@ namespace Poker_Card
                 _offerSlots[i].SetSelected(selected);
 
                 var gradeColor = EffectCardFace.GetGradeColor(card.Grade);
-                string footer = card.IsActive ? string.Format(_cardActiveFooterFormat, _coordinator.ActiveUsableRounds) : _cardPassiveFooterText;
                 // 뒤집는 중에는 뒷면을 ApplyFlip이 정리하므로 여기서 건드리지 않는다.
                 if (_flipClock == null || _flipClock[i] < 0f)
                 {
@@ -642,7 +677,7 @@ namespace Poker_Card
                 }
 
                 visual.Face.gameObject.SetActive(true);
-                visual.Face.Show(card, _activeLabel, _passiveLabel, footer, gradeColor, _gradeLetters[(int)card.Grade]);
+                visual.Face.Show(card, _activeLabel, _passiveLabel, null, gradeColor, _gradeLetters[(int)card.Grade]);
 
                 // 고른 카드는 금색 후광과 "✓ 선택됨"으로 보여 주고, 영웅·전설은 카드 아래에 등급 라벨을 단다.
                 visual.Glow.color = selected ? _glowColor : Color.clear;
@@ -698,31 +733,8 @@ namespace Poker_Card
             }
 
             bool offerPicked = _selectedOffer >= 0;
-            bool needsReplace = draft.NeedsReplace;
             bool canConfirm = offerPicked;
-            string hint = _pickOfferHint;
-
-            if (offerPicked && needsReplace)
-            {
-                if (_selectedDiscard < 0)
-                {
-                    hint = _pickDiscardHint;
-                    canConfirm = false;
-                }
-                else if (!draft.Inventory.CanReplace(_selectedDiscard, draft.Offer[_selectedOffer]))
-                {
-                    hint = _cannotDiscardHint;
-                    canConfirm = false;
-                }
-                else
-                {
-                    hint = _readyHint;
-                }
-            }
-            else if (offerPicked)
-            {
-                hint = _readyHint;
-            }
+            string hint = offerPicked ? _readyHint : _pickOfferHint;
 
             _hintText.text = hint;
             _confirmButton.interactable = canConfirm;
@@ -774,7 +786,7 @@ namespace Poker_Card
                 : string.Format(_previewInventoryFormat, inventory.Equipped.Count, inventory.SlotCount, after.Count, after.SlotCount);
 
             string info = card.IsActive
-                ? string.Format(_activeInfoFormat, _coordinator.ActiveUsableRounds)
+                ? string.Format(_activeCooldownInfoFormat, card.Cooldown)
                 : _passiveInfoText;
 
             if (_previewParts != null)

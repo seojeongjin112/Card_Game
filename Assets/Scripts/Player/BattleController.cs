@@ -40,6 +40,7 @@ namespace Poker_Card
         private EnemyActiveAi _enemyAi;
         private PokerHandResult? _playerResult;
         private bool _isSettled;
+        private BattleSaveData _resumeData;
 
         // 효과 카드 화면이 드래프트와 액티브 사용을 이어 가는 통로다. 효과를 끄면 null이다.
         public EffectBattleCoordinator Coordinator => _coordinator;
@@ -66,6 +67,14 @@ namespace Poker_Card
                 _difficulty = GameSession.Difficulty;
             }
 
+            // 이어하기는 저장본의 난이도로 시작해야 상대 AI가 같은 성향으로 이어진다.
+            if (GameSession.ResumeBattle && _useEffects && BattleSaveStore.TryLoad(out var save))
+            {
+                _resumeData = save;
+                _difficulty = save.Difficulty;
+            }
+
+            GameSession.ResumeBattle = false;
             SetUpEffects();
         }
 
@@ -192,6 +201,11 @@ namespace Poker_Card
         // 플레이어의 첫 패는 PokerHandView가 직접 나누므로 여기서는 상대 패만 나눈다.
         private void Start()
         {
+            if (_resumeData != null && TryResume(_resumeData))
+            {
+                return;
+            }
+
             _enemy.Deal();
             _enemyHandView.ShowBacks();
             _resultView.ShowRoundStart();
@@ -200,6 +214,61 @@ namespace Poker_Card
             StartEffectRound();
             RefreshProgress();
             RoundStarted?.Invoke(_round);
+            ScheduleCheckpoint();
+        }
+
+        // 저장본으로 라운드 처음 상태를 되살린다. 저장본이 지금 데이터와 맞지 않으면 false를 돌려 새 게임으로 시작한다.
+        private bool TryResume(BattleSaveData data)
+        {
+            if (_coordinator == null
+                || !BattleSaveMapper.TryFindHand(data.Player.PokerHand, _database, out var playerHand)
+                || !BattleSaveMapper.TryFindHand(data.Enemy.PokerHand, _database, out var enemyHand)
+                || !BattleSaveMapper.Apply(data, _coordinator, _effectDatabase))
+            {
+                BattleSaveStore.Delete();
+                _state.Reset();
+                _coordinator?.StartNewBattle();
+                return false;
+            }
+
+            _round = data.Round;
+            _enemy.SetHand(enemyHand);
+            _enemyHandView.ShowBacks();
+            _handView.SetHand(playerHand);
+            _resultView.ShowRoundStart();
+            _coordinator.RestoreRound(_round);
+            RefreshHp();
+            RefreshProgress();
+            RoundStarted?.Invoke(_round);
+            return true;
+        }
+
+        // 패 배분은 손패 화면의 Start에서 일어날 수 있어서, 이번 프레임이 끝난 뒤에 라운드 시작 상태를 저장한다.
+        private void ScheduleCheckpoint()
+        {
+            if (_coordinator != null)
+            {
+                Invoke(nameof(SaveCheckpoint), 0f);
+            }
+        }
+
+        private void SaveCheckpoint()
+        {
+            if (_state.IsOver)
+            {
+                return;
+            }
+
+            BattleSaveStore.Save(BattleSaveMapper.Capture(_difficulty, _round, _coordinator, _handView.Hand, _enemy.Hand));
+        }
+
+        // 끝난 전투는 이어할 것이 없다.
+        private void ClearSave()
+        {
+            if (_coordinator != null)
+            {
+                BattleSaveStore.Delete();
+            }
         }
 
         // 정산 때 가운데 점수판이 상대가 낸 5장을 보여 주는 데 쓴다.
@@ -228,6 +297,7 @@ namespace Poker_Card
 
             var enemyHand = _enemy.Best.Result;
             BattleOutcome outcome;
+            EffectBattleCoordinator.DamageCalc? damage = null;
 
             if (_coordinator != null)
             {
@@ -235,9 +305,10 @@ namespace Poker_Card
                 _enemyAi.UseActives(_coordinator, enemyHand);
                 var settled = _coordinator.Settle(_playerResult.Value, enemyHand);
                 outcome = settled.Outcome;
+                damage = settled.Damage;
 
                 // 결과 문구가 상대의 최종 점수(효과 반영)를 보여 주도록 점수만 바꿔 넘긴다.
-                enemyHand = new PokerHandResult(enemyHand.HandRank, enemyHand.Name, settled.EnemyScore);
+                enemyHand = enemyHand.WithScore(settled.EnemyScore);
             }
             else
             {
@@ -248,12 +319,13 @@ namespace Poker_Card
             _isSettled = true;
             _handView.SetLocked(true);
             _enemyHandView.Reveal(_enemy.Hand, _enemy.Best.Cards);
-            _resultView.ShowRoundResult(outcome, enemyHand, _state.IsOver, _state.GetWinner());
+            _resultView.ShowRoundResult(outcome, enemyHand, _state.IsOver, _state.GetWinner(), damage);
             _coordinator?.EndRound();
             RefreshProgress();
 
             if (_state.IsOver)
             {
+                ClearSave();
                 BattleEnded?.Invoke(_state.GetWinner(), _round);
             }
         }
@@ -287,6 +359,7 @@ namespace Poker_Card
             StartEffectRound();
             RefreshProgress();
             RoundStarted?.Invoke(_round);
+            ScheduleCheckpoint();
         }
 
         // 단계는 따로 저장하지 않고 지금 상태에서 매번 계산해서, 호출 순서가 꼬여도 화면이 어긋나지 않게 한다.
@@ -334,6 +407,7 @@ namespace Poker_Card
                 _isSettled = true;
                 _handView.SetLocked(true);
                 _resultView.ShowRoundResult(new BattleOutcome(winner, 0), _enemy.Best.Result, true, winner);
+                ClearSave();
                 BattleEnded?.Invoke(winner, _round);
             }
         }
@@ -360,6 +434,7 @@ namespace Poker_Card
             _isSettled = true;
             _handView.SetLocked(true);
             _resultView.ShowRoundResult(new BattleOutcome(BattleWinner.Enemy, 0), _enemy.Best.Result, true, BattleWinner.Enemy);
+            ClearSave();
             BattleEnded?.Invoke(BattleWinner.Enemy, _round);
         }
 

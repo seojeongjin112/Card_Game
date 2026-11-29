@@ -1,5 +1,6 @@
 using Effect_Card;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace Poker_Card
 {
@@ -7,35 +8,51 @@ namespace Poker_Card
     public class EnemyEffectView : MonoBehaviour
     {
         [SerializeField] private EffectCardSlotView[] _slots;
-        [SerializeField] private string _passiveText = "패시브";
-        [SerializeField] private string _passiveSealedText = "패시브 (봉인됨)";
         [SerializeField] private string _hiddenActiveText = "액티브 (비공개)";
-        [SerializeField] private string _revealedActiveFormat = "액티브 · {0}라운드 남음";
-        [SerializeField] private string _emptyText = "빈 슬롯";
 
         [Header("호버 (프로토타입 값을 1920x1080으로 환산)")]
         [SerializeField] private float _hoverLift = 13f;
         [SerializeField] private float _hoverScale = 1.15f;
 
+        // 프로토타입 .fan.op: 70x96 카드, 6장 이상 28 · 그 외 34 간격, 7도씩 기울고 4px씩 내려간다(origin 50% 140%).
+        [Header("부채꼴 배치 (프로토타입 renderFan 상대 쪽, 1440 기준 px)")]
+        [SerializeField] private UiFanLayout _fan = new UiFanLayout(new Vector2(70f, 96f), new Vector2(1295f, 230.4f),
+            new[] { 5 }, new[] { 28f, 34f }, 7f, 7f, 4f, 1.4f);
+
         private EffectBattleCoordinator _coordinator;
+        private Font _font;
 
         private void Awake()
         {
+            var label = GetComponentInChildren<Text>(true);
+            _font = label != null ? label.font : null;
+            UiFanLayout.DisableLayoutGroup(this);
             for (int i = 0; i < _slots.Length; i++)
             {
                 _slots[i].Initialize(i);
                 _slots[i].ConfigureMotion(false, _hoverLift, _hoverScale);
+                _slots[i].SetTagsVisible(false);
             }
         }
 
         private void OnEnable()
         {
+            foreach (var slot in _slots)
+            {
+                slot.Clicked += OnSlotClicked;
+            }
+
             Subscribe();
             Refresh();
         }
 
         private void OnDisable()
         {
+            foreach (var slot in _slots)
+            {
+                slot.Clicked -= OnSlotClicked;
+            }
+
             Unsubscribe();
         }
 
@@ -58,6 +75,32 @@ namespace Poker_Card
         }
 
         // 상대가 액티브를 썼을 때 그 카드 자리에서 연출이 터지도록 슬롯 위치를 알려 준다. 없으면 null이다.
+        // 상대 카드는 정보만 보여 준다(사용 줄 없음). 뒷면 카드는 누를 수 없게 막아 두었다.
+        private void OnSlotClicked(int index)
+        {
+            var side = _coordinator?.Enemy;
+            if (side == null || index >= side.Inventory.Equipped.Count)
+            {
+                return;
+            }
+
+            var card = side.Inventory.Equipped[index];
+            if (card.IsActive && !side.RevealedActives.Contains(card))
+            {
+                return;
+            }
+
+            var canvas = GetComponentInParent<Canvas>().rootCanvas;
+            UiCardDetailWindow.Show((RectTransform)canvas.transform, _font, card, UiCardDetailWindow.UseState.None, 0, null);
+        }
+
+        // 상대가 쓴 카드를 세워 드러내는 연출처럼 슬롯 자체를 움직여야 할 때 쓴다. 없으면 null이다.
+        public EffectCardSlotView GetSlotView(EffectCardData card)
+        {
+            var rect = GetSlotRect(card);
+            return rect != null ? rect.GetComponent<EffectCardSlotView>() : null;
+        }
+
         public RectTransform GetSlotRect(EffectCardData card)
         {
             if (_coordinator == null)
@@ -117,24 +160,19 @@ namespace Poker_Card
 
             var side = _coordinator.Enemy;
             var equipped = side.Inventory.Equipped;
-            int slotCount = side.Inventory.SlotCount;
-
+            var container = (RectTransform)transform;
             for (int i = 0; i < _slots.Length; i++)
             {
-                _slots[i].gameObject.SetActive(i < slotCount);
-                if (i >= slotCount)
+                bool hasCard = i < equipped.Count;
+                _slots[i].gameObject.SetActive(hasCard);
+                if (!hasCard)
                 {
                     continue;
                 }
 
-                // 화면은 보기만 하는 용도라 상대 카드는 어떤 슬롯도 누를 수 없다.
-                _slots[i].SetInteractable(false);
-
-                if (i >= equipped.Count)
-                {
-                    _slots[i].ShowHidden(_emptyText);
-                    continue;
-                }
+                // 공개된 상대 카드는 눌러서 상세를 볼 수 있다. 비공개 액티브(뒷면)는 누를 수 없다.
+                _slots[i].SetInteractable(!equipped[i].IsActive || side.RevealedActives.Contains(equipped[i]));
+                _slots[i].SetFanRotation(_fan.Place((RectTransform)_slots[i].transform, container, i, equipped.Count));
 
                 ShowCard(_slots[i], equipped[i], side);
             }
@@ -144,8 +182,10 @@ namespace Poker_Card
         {
             if (!card.IsActive)
             {
+                // 프로토타입은 상대 카드에 태그를 달지 않는다. 봉인만 덮개로 보인다.
                 bool sealedByStorm = side.State.ArePassivesSealed;
-                slot.Show(card, sealedByStorm ? _passiveSealedText : _passiveText, sealedByStorm);
+                slot.Show(card, string.Empty, false);
+                slot.SetStatusLook(sealedByStorm ? EffectCardSlotView.StatusLook.Sealed : EffectCardSlotView.StatusLook.None, 0);
                 return;
             }
 
@@ -155,7 +195,10 @@ namespace Poker_Card
                 return;
             }
 
-            slot.Show(card, string.Format(_revealedActiveFormat, side.Tracker.GetRemainingRounds(card)), false);
+            // 드러난 상대 액티브도 쿨타임이 남았으면 배지로 보여 줘서 언제 다시 쓸 수 있는지 읽을 수 있게 한다.
+            int cooldown = side.Tracker.GetCooldown(card);
+            slot.Show(card, string.Empty, cooldown > 0);
+            slot.SetStatusLook(cooldown > 0 ? EffectCardSlotView.StatusLook.Cooling : EffectCardSlotView.StatusLook.None, cooldown);
         }
     }
 }

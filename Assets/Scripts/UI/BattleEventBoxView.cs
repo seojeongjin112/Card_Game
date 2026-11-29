@@ -38,7 +38,9 @@ namespace Poker_Card
         [SerializeField] private string _composePrompt = "공격할 5장을 고르세요";
         [SerializeField] private string _draftHeading = "이번 라운드에 더할 효과 카드를 고르세요.";
         [SerializeField] private string _composeDescription = "포커 카드 7장 중 5장을 골라 족보를 만드세요. 액티브 효과 카드도 지금 사용할 수 있습니다.";
-        [SerializeField] private string _rerollDescription = "리롤 모드 · 바꿀 카드를 눌러 교체하세요";
+        [SerializeField] private string _rerollMarkFormat = "리롤 모드 · 바꿀 카드를 표시하세요 ({0}/{1}장 표시)";
+        [SerializeField] private string _rerollRunFormat = "리롤 실행 ({0}장)";
+        [SerializeField] private Color _rerollRunColor = new Color(0.902f, 0.639f, 0.235f, 1f);
         [SerializeField] private string _draftDescription = "3장 중 1장만 획득합니다. 효과 카드가 가득 차면 버릴 카드를 함께 고릅니다.";
         [SerializeField] private string _selectedPillFormat = "선택 {0} / {1}";
         [SerializeField] private string _readyPill = "5 / 5 제출 가능";
@@ -53,6 +55,11 @@ namespace Poker_Card
         [SerializeField] private string _settleLabel = "제출 확정 → 04";
         [SerializeField] private string _pickedFormat = "제출 예정: {0}";
         [SerializeField] private string _basisFormat = "족보 {0}";
+        [SerializeField] private string _capNoteFormat = "한 번에 줄 수 있는 피해는 <b>최대 {0}</b> (상대 최대 HP의 {1}%)";
+        [SerializeField] private string _capOverSuffix = " · 점수가 더 높아도 넘는 만큼은 버려집니다";
+        [SerializeField] private float _capNoteHeight = 52f;
+        [SerializeField] private int _capNoteFontSize = 18;
+        [SerializeField] private Color _capHotColor = new Color(1f, 0.6f, 0.52f, 1f);
         [SerializeField] private string _useCardsHint = "아래 액티브 효과 카드를 눌러 사용할 수 있습니다";
         [SerializeField] private string _flushHintFormat = "{0} 문양이 4장 — {0} 1장만 더 오면 <b>플러시({1}점)</b>. 다른 문양 카드를 리롤해 보세요.";
         [SerializeField] private string _straightHintFormat = "숫자 {0} 1장만 더 오면 <b>스트레이트({1}점)</b>. 연속에 안 쓰이는 카드를 리롤해 보세요.";
@@ -150,6 +157,8 @@ namespace Poker_Card
         private Text _basis;
         private Image _divider;
         private Text _chip;
+        private Text _capNote;
+        private BattleController _controller;
         private bool _built;
 
         private void Awake()
@@ -158,6 +167,9 @@ namespace Poker_Card
             _chooser = new PokerBestHandChooser(_evaluator);
             _drawHint = new PokerDrawHint(_chooser);
             _font = _heading.font;
+
+            // 피해 상한은 상대 최대 HP와 규칙 수치로 정해진다. 둘 다 전투 진행을 맡은 쪽이 들고 있어서 한 번 찾아 둔다.
+            _controller = FindAnyObjectByType<BattleController>();
         }
 
         private void OnEnable()
@@ -233,6 +245,8 @@ namespace Poker_Card
             _basis = AddText("Basis", parent, 20, _bodyColor, FontStyle.Normal, TextAnchor.MiddleLeft);
             _divider = AddImage("Divider", parent, _lineColor);
             _chip = AddText("Chip", parent, 20, _mutedColor, FontStyle.Normal, TextAnchor.MiddleLeft);
+            _capNote = AddText("CapNote", parent, _capNoteFontSize, _mutedColor, FontStyle.Normal, TextAnchor.UpperLeft);
+            _capNote.horizontalOverflow = HorizontalWrapMode.Wrap;
 
             _autoButton = BuildAutoButton(parent);
             ApplySkin();
@@ -259,7 +273,34 @@ namespace Poker_Card
 
         private void OnAutoClicked()
         {
+            if (_handView.IsRerollMode)
+            {
+                _handView.RunReroll();
+                return;
+            }
+
             _handView.SelectBest(_chooser);
+        }
+
+        // RuneUI에 노란 버튼 그림이 없어, 리롤 실행 버튼은 그림 없이 색으로만 칠한다.
+        private void PaintPlain(Button button, Color color)
+        {
+            var image = button.GetComponent<Image>();
+            if (image == null)
+            {
+                return;
+            }
+
+            image.sprite = null;
+            image.type = Image.Type.Simple;
+            image.color = Color.white;
+            var colors = button.colors;
+            colors.normalColor = color;
+            colors.highlightedColor = Color.Lerp(color, Color.white, 0.15f);
+            colors.pressedColor = Color.Lerp(color, Color.black, 0.2f);
+            colors.selectedColor = color;
+            colors.disabledColor = Color.Lerp(color, _disabledButtonColor, 0.6f);
+            button.colors = colors;
         }
 
         // 지금 상태에서 모든 요소의 문구·위치·보임을 다시 정한다. 단계와 손패가 바뀔 때마다 부른다.
@@ -374,7 +415,9 @@ namespace Poker_Card
             }
 
             Place(_description.rectTransform, _padding, _descriptionTop, _width - _padding * 2f, 32f);
-            _description.text = draft ? _draftDescription : _handView.IsRerollMode ? _rerollDescription : _composeDescription;
+            _description.text = draft ? _draftDescription
+                : _handView.IsRerollMode ? string.Format(_rerollMarkFormat, _handView.RerollMarkedCount, _handView.MaxRerollCards)
+                : _composeDescription;
         }
 
         private void RefreshHint(bool compose)
@@ -424,6 +467,7 @@ namespace Poker_Card
             _picked.gameObject.SetActive(ready);
             _bigScore.gameObject.SetActive(ready);
             _basis.gameObject.SetActive(ready);
+            _capNote.gameObject.SetActive(false);
             if (!ready || !current.HasValue)
             {
                 return;
@@ -438,6 +482,25 @@ namespace Poker_Card
             ShowBigScore(current.Value.Score);
             Place(_basis.rectTransform, rightLeft, _pickedTop, half, 32f);
             _basis.text = string.Format(_basisFormat, current.Value.Score);
+            RefreshCapNote(rightLeft, half, current.Value.Score);
+        }
+
+        // 지금 패 점수가 상한을 넘으면 넘는 만큼은 피해가 되지 않는다는 것을 미리 알린다(효과 반영 전 족보 점수 기준).
+        private void RefreshCapNote(float left, float width, int score)
+        {
+            var coordinator = _controller != null ? _controller.Coordinator : null;
+            if (coordinator == null)
+            {
+                return;
+            }
+
+            int cap = coordinator.GetDamageCap(true);
+            bool over = score > cap;
+            _capNote.gameObject.SetActive(true);
+            Place(_capNote.rectTransform, left, _pickedTop + 34f, width, _capNoteHeight);
+            _capNote.color = over ? _capHotColor : _mutedColor;
+            _capNote.text = string.Format(_capNoteFormat, cap, Mathf.RoundToInt(coordinator.MaxHitRatio * 100f))
+                + (over ? _capOverSuffix : string.Empty);
         }
 
         // 큰 점수는 프로토타입 점수 공식(fml)의 금색 숫자 그림으로 그린다. 세트가 없으면 글자로 쓴다.
@@ -501,7 +564,7 @@ namespace Poker_Card
             }
 
             _rerollButton.gameObject.SetActive(compose);
-            _autoButton.gameObject.SetActive(compose && !rerollMode);
+            _autoButton.gameObject.SetActive(compose);
             _submitButton.gameObject.SetActive(compose || ready);
             _settleButton.gameObject.SetActive(ready);
             _nextButton.gameObject.SetActive(settled);
@@ -510,9 +573,17 @@ namespace Poker_Card
             if (compose)
             {
                 SetButton(_rerollButton, rerollMode ? _rerollCancelLabel : string.Format(_rerollModeFormat, _handView.RerollsRemaining), _grayButtonColor, ref cursor, false);
-                if (!rerollMode)
+                // 리롤 모드에서는 "최적 5장" 자리가 "리롤 실행"(노랑)으로 바뀐다. 표시한 카드가 없으면 누를 수 없다.
+                if (rerollMode)
+                {
+                    SetButton(_autoButton, string.Format(_rerollRunFormat, _handView.RerollMarkedCount), _rerollRunColor, ref cursor, false);
+                    PaintPlain(_autoButton, _rerollRunColor);
+                    _autoButton.interactable = _handView.RerollMarkedCount > 0;
+                }
+                else
                 {
                     SetButton(_autoButton, _autoLabel, _grayButtonColor, ref cursor, false);
+                    _autoButton.interactable = true;
                 }
 
                 string submitLabel = fiveSelected && !rerollMode ? _confirmHandLabel : _needFiveLabel;

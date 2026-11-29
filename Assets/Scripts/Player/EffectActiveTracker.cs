@@ -3,51 +3,76 @@ using System.Collections.Generic;
 
 namespace Effect_Card
 {
+    // 액티브마다 남은 쿨타임을 센다. 쓰면 카드의 쿨타임만큼 잠기고, 턴이 시작될 때마다 1씩 풀린다.
     public class EffectActiveTracker
     {
-        private class ActiveState
-        {
-            public int Remaining;
-            public bool UsedThisRound;
-        }
-
         private readonly EffectInventory _inventory;
-        private readonly EffectRuleSet _ruleSet;
-        private readonly Dictionary<EffectCardData, ActiveState> _states = new Dictionary<EffectCardData, ActiveState>();
+        private readonly Dictionary<EffectCardData, int> _cooldowns = new Dictionary<EffectCardData, int>();
+        private readonly HashSet<EffectCardData> _usedThisRound = new HashSet<EffectCardData>();
+        private readonly List<EffectCardData> _coolingBuffer = new List<EffectCardData>();
 
         // 마법 거울이 복제할 대상. 거울 자신은 기록하지 않아 거울을 연달아 써도 원본 효과가 유지된다.
         public EffectCardData LastUsed { get; private set; }
 
-        public IReadOnlyCollection<EffectCardData> StartedCards => _states.Keys;
-
         public event Action<EffectCardData> Used;
-        public event Action<EffectCardData> Expired;
 
-        public EffectActiveTracker(EffectInventory inventory, EffectRuleSet ruleSet)
+        public EffectActiveTracker(EffectInventory inventory)
         {
             _inventory = inventory;
-            _ruleSet = ruleSet;
         }
 
-        // 첫 사용 전에는 카운트다운이 시작되지 않으므로 사용 안 한 액티브는 슬롯에 계속 남는다.
-        public bool HasStarted(EffectCardData card)
+        // 저장용. 쿨타임이 남은 카드와 남은 턴.
+        public IReadOnlyDictionary<EffectCardData, int> Cooldowns => _cooldowns;
+
+        // 이어하기: 라운드 시작 때의 쿨타임과 마법 거울 대상을 되돌린다. 이번 라운드 사용 기록은 비어 있는 상태다.
+        public void Restore(IEnumerable<KeyValuePair<EffectCardData, int>> cooldowns, EffectCardData lastUsed)
         {
-            return _states.ContainsKey(card);
+            _cooldowns.Clear();
+            foreach (var pair in cooldowns)
+            {
+                if (pair.Value > 0)
+                {
+                    _cooldowns[pair.Key] = pair.Value;
+                }
+            }
+
+            _usedThisRound.Clear();
+            LastUsed = lastUsed;
         }
 
-        public int GetRemainingRounds(EffectCardData card)
+        public int GetCooldown(EffectCardData card)
         {
-            return _states.TryGetValue(card, out var state) ? state.Remaining : _ruleSet.ActiveUsableRounds;
+            return _cooldowns.TryGetValue(card, out int turns) ? turns : 0;
+        }
+
+        public bool IsCooling(EffectCardData card)
+        {
+            return GetCooldown(card) > 0;
+        }
+
+        public bool WasUsedThisRound(EffectCardData card)
+        {
+            return _usedThisRound.Contains(card);
+        }
+
+        // 지금 장착 중이면서 쿨타임이 남은 카드들. 버린 카드의 쿨타임은 의미가 없으므로 빼고 돌려준다.
+        public IReadOnlyList<EffectCardData> GetCoolingCards()
+        {
+            _coolingBuffer.Clear();
+            foreach (var pair in _cooldowns)
+            {
+                if (pair.Value > 0 && _inventory.IsEquipped(pair.Key))
+                {
+                    _coolingBuffer.Add(pair.Key);
+                }
+            }
+
+            return _coolingBuffer;
         }
 
         public bool CanUse(EffectCardData card)
         {
-            if (!card.IsActive || !_inventory.IsEquipped(card))
-            {
-                return false;
-            }
-
-            return !_states.TryGetValue(card, out var state) || !state.UsedThisRound;
+            return card.IsActive && _inventory.IsEquipped(card) && !IsCooling(card);
         }
 
         public bool TryUse(EffectCardData card)
@@ -57,13 +82,9 @@ namespace Effect_Card
                 return false;
             }
 
-            if (!_states.TryGetValue(card, out var state))
-            {
-                state = new ActiveState { Remaining = _ruleSet.ActiveUsableRounds };
-                _states.Add(card, state);
-            }
-
-            state.UsedThisRound = true;
+            // 쿨타임이 0으로 잘못 들어간 카드도 같은 턴에 무한히 쓰지 못하게 최소 1턴은 잠근다.
+            _cooldowns[card] = Math.Max(1, card.Cooldown);
+            _usedThisRound.Add(card);
             if (!card.HasEffect(Core.EffectKind.Mirror))
             {
                 LastUsed = card;
@@ -73,56 +94,41 @@ namespace Effect_Card
             return true;
         }
 
-        // 순환 패시브가 발동하면 같은 라운드에 한 번 더 쓸 수 있게 사용 표시만 되돌린다. 남은 라운드는 그대로다.
+        // 순환 패시브가 발동하면 쿨타임을 없애 바로 다시 쓸 수 있게 한다.
         public void ResetUse(EffectCardData card)
         {
-            if (_states.TryGetValue(card, out var state))
-            {
-                state.UsedThisRound = false;
-            }
+            _cooldowns.Remove(card);
         }
 
+        // 첫 턴에는 걸린 쿨타임이 없으므로 매 턴 시작마다 줄여도 프로토타입("2턴부터 -1")과 결과가 같다.
         public void StartRound()
         {
-            foreach (var state in _states.Values)
+            _usedThisRound.Clear();
+            foreach (var card in new List<EffectCardData>(_cooldowns.Keys))
             {
-                state.UsedThisRound = false;
+                AdjustCooldown(card, -1);
             }
         }
 
-        // 사용한 라운드도 한 라운드로 세므로 라운드가 끝날 때 줄이고, 0이 되면 지운다.
-        public void EndRound()
+        // 신속·재정비·계략처럼 쿨타임을 직접 줄이는 효과가 쓴다. 쿨타임이 없는 카드는 대상이 아니다.
+        public bool AdjustCooldown(EffectCardData card, int delta)
         {
-            foreach (var card in new List<EffectCardData>(_states.Keys))
-            {
-                _states[card].Remaining--;
-                ExpireIfDone(card);
-            }
-        }
-
-        // 재정비·신속처럼 남은 라운드를 직접 늘이거나 줄이는 효과가 쓴다. 아직 쓰지 않은 카드는 대상이 아니다.
-        public bool AdjustRemainingRounds(EffectCardData card, int delta)
-        {
-            if (!_states.TryGetValue(card, out var state))
+            if (!_cooldowns.TryGetValue(card, out int turns))
             {
                 return false;
             }
 
-            state.Remaining += delta;
-            ExpireIfDone(card);
-            return true;
-        }
-
-        private void ExpireIfDone(EffectCardData card)
-        {
-            if (_states[card].Remaining > 0)
+            turns += delta;
+            if (turns <= 0)
             {
-                return;
+                _cooldowns.Remove(card);
+            }
+            else
+            {
+                _cooldowns[card] = turns;
             }
 
-            _states.Remove(card);
-            _inventory.TryRemove(card);
-            Expired?.Invoke(card);
+            return true;
         }
     }
 }

@@ -10,6 +10,14 @@ namespace Core
         CriticalHit,
         Settled,
         ActiveExpired,
-        UndyingTriggered
+        UndyingTriggered,
+        DamageCapped,
+        HasteReduced,
+        RefitReduced,
+        Recycled,
+        ImmuneBlocked,
+        DamageReduced,
+        ShieldBroken,
+        ShieldPierced
     }
 }

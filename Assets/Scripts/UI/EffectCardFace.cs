@@ -13,7 +13,10 @@ namespace Poker_Card
         private const string ArtFolder = "효과카드52/";
         private static readonly string[] SuitFolderNames = { "스페이드", "하트", "다이아", "클로버" };
 
-        // 에셋 하단 문구는 프로토타입 초기판의 "쿨타임 N턴"이라 지금 규칙과 다르다. 그 글자 겹만 숨기고 우리 문구로 덮는다.
+        // 에셋 하단 문구("쿨타임 N턴" / "패시브 · 상시")는 카드 데이터와 같다. 기본 문구를 쓸 때는 에셋 글자 그림을 그대로 보이고,
+        // 다른 문구를 받았을 때만 그 글자 겹을 숨기고 우리 글자로 덮는다.
+        [SerializeField] private string _cooldownFooterFormat = "쿨타임 {0}턴";
+        [SerializeField] private string _passiveFooterText = "패시브 · 상시";
         [SerializeField] private float _artFooterFontSize = 14.448f;
         [SerializeField] private Color _artFooterColor = new Color(0.067f, 0.067f, 0.067f, 1f);
 
@@ -23,6 +26,8 @@ namespace Poker_Card
         private RuneUiKit.Part _artPart;
         private string _artPath;
         private Text _artFooterText;
+        private Image _artFooterImage;
+        private Vector2 _artFooterBackgroundSize;
         private RectTransform _artFooterBackground;
         private float _artFooterPadding;
 
@@ -245,10 +250,22 @@ namespace Poker_Card
             return string.Join("/", parts);
         }
 
-        // "액티브 & 공격"처럼 종류와 분류를 한 줄로 보여 주고, 하단에는 사용 기간 같은 문구를 받는다.
+        // 카드 하단 기본 문구. 액티브는 쿨타임, 패시브는 상시 발동을 알린다.
+        public string GetDefaultFooter(EffectCardData card)
+        {
+            return card.IsActive ? string.Format(_cooldownFooterFormat, card.Cooldown) : _passiveFooterText;
+        }
+
+        // "액티브 & 공격"처럼 종류와 분류를 한 줄로 보여 주고, 하단 문구는 null이면 기본 문구(쿨타임·상시)를 쓴다.
         public void Show(EffectCardData card, string activeLabel, string passiveLabel, string footer,
             Color gradeColor, string gradeLetter)
         {
+            bool useAssetFooter = footer == null;
+            if (useAssetFooter)
+            {
+                footer = GetDefaultFooter(card);
+            }
+
             string categoryLabel = GetCategoryLabel(card.Category);
             SetHolo(card.Grade);
             _border.color = gradeColor;
@@ -275,7 +292,7 @@ namespace Poker_Card
             _codeRoot.gameObject.SetActive(!hasArt);
             if (hasArt)
             {
-                SetArtFooter(footer);
+                SetArtFooter(footer, useAssetFooter);
             }
         }
 
@@ -318,6 +335,7 @@ namespace Poker_Card
         private void BuildArtFooter()
         {
             _artFooterText = null;
+            _artFooterImage = null;
             _artFooterBackground = null;
             RuneUiKit.Layer footerLayer = null;
             RuneUiKit.Layer backgroundLayer = null;
@@ -338,7 +356,7 @@ namespace Poker_Card
                 return;
             }
 
-            footerLayer.Image.gameObject.SetActive(false);
+            _artFooterImage = footerLayer.Image;
             var go = new GameObject("Footer", typeof(RectTransform));
             go.layer = _artPart.Root.gameObject.layer;
             go.transform.SetParent(_artPart.Root, false);
@@ -360,13 +378,27 @@ namespace Poker_Card
             {
                 _artFooterBackground = backgroundLayer.Image.rectTransform;
                 _artFooterPadding = _artFooterBackground.sizeDelta.x - footerLayer.Box.width;
+                _artFooterBackgroundSize = _artFooterBackground.sizeDelta;
             }
         }
 
-        private void SetArtFooter(string footer)
+        private void SetArtFooter(string footer, bool useAssetFooter)
         {
             if (_artFooterText == null)
             {
+                return;
+            }
+
+            _artFooterImage.gameObject.SetActive(useAssetFooter);
+            _artFooterText.gameObject.SetActive(!useAssetFooter);
+            if (useAssetFooter)
+            {
+                if (_artFooterBackground != null)
+                {
+                    _artFooterBackground.gameObject.SetActive(true);
+                    _artFooterBackground.sizeDelta = _artFooterBackgroundSize;
+                }
+
                 return;
             }
 

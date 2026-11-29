@@ -11,6 +11,7 @@ namespace Poker_Card.EditorTools
     {
         private const string Root = "Assets/Resources/RuneUI/";
         private const float PixelsPerUnit = 150f;
+        private const string RecolorFolder = "/AI난이도_카드/";
 
         private void OnPreprocessTexture()
         {
@@ -28,6 +29,9 @@ namespace Poker_Card.EditorTools
             importer.textureCompression = TextureImporterCompression.Uncompressed;
             importer.filterMode = FilterMode.Bilinear;
             importer.wrapMode = TextureWrapMode.Clamp;
+
+            // AI 난이도 카드는 "보통" 주황색으로만 내보내져 있어, 쉬움·어려움 색으로 바꿔 칠하려면 화면이 픽셀을 읽어야 한다.
+            importer.isReadable = assetPath.Contains(RecolorFolder);
 
             int border = ReadNineSlice(assetPath);
             if (border > 0)

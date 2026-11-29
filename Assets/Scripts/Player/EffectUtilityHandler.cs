@@ -4,11 +4,14 @@ using UnityEngine;
 
 namespace Effect_Card
 {
-    // 액티브의 남은 라운드를 건드리거나 다시 쓰게 해 주는 유틸·특수 효과를 처리한다.
+    // 액티브의 쿨타임을 줄이거나 바로 다시 쓰게 해 주는 유틸·특수 효과를 처리한다.
     public class EffectUtilityHandler
     {
-        // 재정비: 상대가 이미 쓰기 시작한 액티브 중 하나의 남은 라운드를 줄인다. 대상이 없으면 null.
-        public EffectCardData ApplyRefit(EffectCardData card, EffectActiveTracker opponentTracker)
+        // 계략은 방해 카드를 이만큼 이상 장착했을 때만 발동한다.
+        private const int SchemeMinDisruptCards = 3;
+
+        // 재정비: 방금 쓴 카드를 뺀 내 액티브 중 쿨타임이 가장 긴 1장을 줄인다. 대상이 없으면 null.
+        public EffectCardData ApplyRefit(EffectCardData card, EffectCardData usedCard, EffectActiveTracker ownTracker)
         {
             foreach (var effect in card.Effects)
             {
@@ -17,10 +20,18 @@ namespace Effect_Card
                     continue;
                 }
 
-                var target = PickRandomStarted(opponentTracker);
+                EffectCardData target = null;
+                foreach (var cooling in ownTracker.GetCoolingCards())
+                {
+                    if (cooling != usedCard && (target == null || ownTracker.GetCooldown(cooling) > ownTracker.GetCooldown(target)))
+                    {
+                        target = cooling;
+                    }
+                }
+
                 if (target != null)
                 {
-                    opponentTracker.AdjustRemainingRounds(target, -(int)effect.Value);
+                    ownTracker.AdjustCooldown(target, -(int)effect.Value);
                 }
 
                 return target;
@@ -29,32 +40,62 @@ namespace Effect_Card
             return null;
         }
 
-        // 신속: 라운드가 시작될 때 내가 쓰고 있는 액티브 하나의 남은 라운드를 늘린다.
+        // 신속: 턴이 시작될 때 쿨타임 중인 내 액티브 1장을 무작위로 골라 줄인다. 여러 장 장착해도 한 번만 발동한다.
         public EffectCardData ApplyHaste(IReadOnlyList<EffectCardData> passives, EffectActiveTracker ownTracker)
         {
-            EffectCardData lastTarget = null;
-            foreach (var passive in passives)
+            var effect = FindEffect(passives, EffectKind.Haste);
+            if (effect == null)
             {
-                foreach (var effect in passive.Effects)
-                {
-                    if (effect.Kind != EffectKind.Haste)
-                    {
-                        continue;
-                    }
+                return null;
+            }
 
-                    var target = PickRandomStarted(ownTracker);
-                    if (target != null)
-                    {
-                        ownTracker.AdjustRemainingRounds(target, (int)effect.Value);
-                        lastTarget = target;
-                    }
+            var candidates = ownTracker.GetCoolingCards();
+            if (candidates.Count == 0)
+            {
+                return null;
+            }
+
+            var target = candidates[Random.Range(0, candidates.Count)];
+            ownTracker.AdjustCooldown(target, -(int)effect.Value);
+            return target;
+        }
+
+        // 계략: 방해 카드를 3장 이상 장착했으면 턴이 시작될 때 쿨타임 중인 방해 액티브를 모두 줄인다. 발동했으면 true.
+        public bool ApplyScheme(IReadOnlyList<EffectCardData> passives, IReadOnlyList<EffectCardData> equipped, EffectActiveTracker ownTracker)
+        {
+            var effect = FindEffect(passives, EffectKind.Scheme);
+            if (effect == null)
+            {
+                return false;
+            }
+
+            int disruptCount = 0;
+            foreach (var card in equipped)
+            {
+                if (card.Category.HasFlag(EffectCategory.Disrupt))
+                {
+                    disruptCount++;
                 }
             }
 
-            return lastTarget;
+            if (disruptCount < SchemeMinDisruptCards)
+            {
+                return false;
+            }
+
+            bool applied = false;
+            foreach (var card in new List<EffectCardData>(ownTracker.GetCoolingCards()))
+            {
+                if (card.Category.HasFlag(EffectCategory.Disrupt))
+                {
+                    applied |= ownTracker.AdjustCooldown(card, -(int)effect.Value);
+                }
+            }
+
+            return applied;
         }
 
-        // 순환: 액티브를 쓴 직후 호출한다. 발동하면 같은 라운드에 그 액티브를 한 번 더 쓸 수 있다.
+        // 순환: 액티브를 쓴 직후 호출한다. 발동하면 쿨타임이 사라져 그 액티브를 바로 다시 쓸 수 있다.
         public bool TryRecycle(EffectCardData usedCard, IReadOnlyList<EffectCardData> passives, EffectActiveTracker ownTracker)
         {
             foreach (var passive in passives)
@@ -78,10 +119,20 @@ namespace Effect_Card
             return ownTracker.LastUsed;
         }
 
-        private static EffectCardData PickRandomStarted(EffectActiveTracker tracker)
+        private static EffectEntry FindEffect(IReadOnlyList<EffectCardData> passives, EffectKind kind)
         {
-            var candidates = new List<EffectCardData>(tracker.StartedCards);
-            return candidates.Count == 0 ? null : candidates[Random.Range(0, candidates.Count)];
+            foreach (var passive in passives)
+            {
+                foreach (var effect in passive.Effects)
+                {
+                    if (effect.Kind == kind)
+                    {
+                        return effect;
+                    }
+                }
+            }
+
+            return null;
         }
 
         private static bool Roll(float chancePercent)

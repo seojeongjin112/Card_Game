@@ -22,26 +22,36 @@ namespace Poker_Card
         private const float ButtonFontCss = 17f;
         private const float ButtonPadCss = 20f;
         private const float GapCss = 10f;
+        private const string CancelLabel = "취소";
 
         private static readonly Color DimColor = new Color(0f, 0f, 0f, 0.6f);
         private static readonly Color TextColor = new Color(0.957f, 0.945f, 0.91f, 1f);
         private static readonly Color MutedColor = new Color(0.624f, 0.796f, 0.722f, 1f);
 
         private Action _onOk;
+        private Action _onCancel;
 
         public static UiConfirmWindow Show(RectTransform parent, Font font, string title, string message, string okLabel, bool danger, Action onOk)
+        {
+            return Show(parent, font, title, message, okLabel, danger, onOk, CancelLabel, null);
+        }
+
+        // 두 번째(회색) 버튼에도 할 일을 붙일 때 쓴다(예: 이어하기 / 새 게임). 창 밖·Esc는 여전히 아무것도 하지 않고 닫는다.
+        public static UiConfirmWindow Show(RectTransform parent, Font font, string title, string message, string okLabel, bool danger, Action onOk,
+            string cancelLabel, Action onCancel)
         {
             var go = new GameObject("ConfirmWindow", typeof(RectTransform));
             go.layer = parent.gameObject.layer;
             go.transform.SetParent(parent, false);
             var window = go.AddComponent<UiConfirmWindow>();
             window._onOk = onOk;
-            window.Build(font, title, message, okLabel, danger);
+            window._onCancel = onCancel;
+            window.Build(font, title, message, okLabel, cancelLabel, danger);
             GameAudio.Play(SoundId.UiOpen);
             return window;
         }
 
-        private void Build(Font font, string title, string message, string okLabel, bool danger)
+        private void Build(Font font, string title, string message, string okLabel, string cancelLabel, bool danger)
         {
             float s = RuneUiKit.Scale;
             var root = (RectTransform)transform;
@@ -78,7 +88,7 @@ namespace Poker_Card
 
             float buttonHeight = ButtonHeightCss * s;
             var ok = AddButton(boxRect, font, okLabel, danger ? "006_3_cfOk_btn_배경" : null, danger, OnOk);
-            var cancel = AddButton(boxRect, font, "취소", "004_3_cfNo_btn_배경", false, Close);
+            var cancel = AddButton(boxRect, font, cancelLabel, "004_3_cfNo_btn_배경", false, OnCancel);
             float okWidth = ok.GetComponentInChildren<Text>().preferredWidth + ButtonPadCss * 2f * s;
             float cancelWidth = cancel.GetComponentInChildren<Text>().preferredWidth + ButtonPadCss * 2f * s;
             Place((RectTransform)ok.transform, width - pad - okWidth, y, okWidth, buttonHeight);
@@ -99,6 +109,13 @@ namespace Poker_Card
         {
             GameAudio.Play(SoundId.UiConfirm);
             var action = _onOk;
+            Close();
+            action?.Invoke();
+        }
+
+        private void OnCancel()
+        {
+            var action = _onCancel;
             Close();
             action?.Invoke();
         }

@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bfd3ba709ca59de49b5d4b421aa06417, type: 3}
   m_Name: EnemyAiSettings
   m_EditorClassIdentifier: Assembly-CSharp::Poker_Card.EnemyAiSettings
-  _weakScore: 2
-  _strongScore: 6
+  _weakScore: 10
+  _strongScore: 30
   _lowHpRatio: 0.4
   _playerKillZoneHp: 25
   _playerFinishZoneHp: 15
