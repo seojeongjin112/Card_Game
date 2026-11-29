@@ -88,6 +88,30 @@ namespace Poker_Card
         [SerializeField] private float _bigButtonShadowCss = 6f;
         [SerializeField] private Color _redButtonShadow = new Color(0.55f, 0.194f, 0.129f, 1f);
         [SerializeField] private Color _blueButtonShadow = new Color(0.091f, 0.231f, 0.408f, 1f);
+        [Header("대표 카드 ACE (프로토타입 .ace, 1440 기준 px를 무대 배율로)")]
+        [SerializeField] private string _aceSkinPath = "컴포넌트/AI난이도_카드";
+        [SerializeField] private string _aceSkinLayer = "pr-ai_배경";
+        [SerializeField] private string _aceIconPath = "컴포넌트/홈_대표카드";
+        [SerializeField] private string _aceIconCardName = "심판";
+        [SerializeField] private Vector2 _aceSizeCss = new Vector2(308f, 438f);
+        [SerializeField] private float _acePaddingCss = 20f;
+        [SerializeField] private float _aceShadowCss = 10f;
+        [SerializeField] private Color _aceShadowColor = new Color(0.902f, 0.639f, 0.235f, 1f);
+        [SerializeField] private float _aceCodeFontCss = 40f;
+        [SerializeField] private float _aceTagFontCss = 12f;
+        [SerializeField] private float _aceIconCss = 130f;
+        [SerializeField] private float _aceNameFontCss = 34f;
+        [SerializeField] private float _aceDescFontCss = 13f;
+        [SerializeField] private Color _aceInk = new Color(0.067f, 0.067f, 0.067f, 1f);
+        [SerializeField] private Color _aceMuted = new Color(0.4f, 0.4f, 0.4f, 1f);
+        [SerializeField] private Color _aceDescColor = new Color(0.267f, 0.267f, 0.267f, 1f);
+        [SerializeField] private string[] _aceGradeNames = { "일반", "희귀", "영웅", "전설" };
+        [SerializeField] private string _aceActiveName = "액티브";
+        [SerializeField] private string _acePassiveName = "패시브";
+        [Header("홈 카드 마우스 반응 (프로토타입 bindTilt3D 20°, .mc:hover 위로 6px · -2deg)")]
+        [SerializeField] private float _homeCardTiltDegrees = 20f;
+        [SerializeField] private float _miniHoverLiftCss = 6f;
+        [SerializeField] private float _miniHoverRollDegrees = 2f;
         [SerializeField] private float _rowShadowCss = 5f;
         [SerializeField] private Color _rowShadowColor = new Color(0.024f, 0.125f, 0.102f, 1f);
         [SerializeField] private Color[] _difficultyColors =
@@ -101,7 +125,6 @@ namespace Poker_Card
         [SerializeField] private float _fadeSeconds = 0.5f;
         [SerializeField] private float _heroBobHeight = 10f;
         [SerializeField] private float _heroBobPeriod = 4.5f;
-        [SerializeField] private float _heroTilt = 5f;
         [SerializeField] private float _introSeconds = 0.6f;
         [SerializeField] private float _introRise = 24f;
 
@@ -111,6 +134,9 @@ namespace Poker_Card
         private CanvasGroup _content;
         private RectTransform _stage;
         private RectTransform _hero;
+        private UiAceCard _aceCard;
+        private readonly List<UiCardSpin> _fanSpins = new List<UiCardSpin>();
+        private Image _aceShine;
         private Vector2 _heroRest;
         private Suit _topSuit = Suit.Spade;
         private Text _difficultyText;
@@ -236,6 +262,15 @@ namespace Poker_Card
             BuildFan(contentRect);
             BuildPanel(contentRect);
             BuildRows(contentRect);
+
+            // 대표 카드를 누를 때의 링·파편은 다른 홈 요소보다 위에 그려지도록 맨 마지막에 연출 레이어를 만든다.
+            var spawner = UiFxSpawner.Create(contentRect, _font);
+            _aceCard = _hero.gameObject.AddComponent<UiAceCard>();
+            _aceCard.Initialize(_aceShine, spawner);
+            foreach (var spin in _fanSpins)
+            {
+                spin.Initialize(spawner, spin.transform.Find("Face"));
+            }
         }
 
         private void BuildTopBar(RectTransform parent)
@@ -247,30 +282,20 @@ namespace Poker_Card
         // 왼쪽의 큰 대표 카드와 그 옆의 문구, 현재 덱 미리보기 카드 5장.
         private void BuildHero(RectTransform parent)
         {
+            // 프로토타입 .ace-show(왼쪽 40, 위 44, 340x470) 안쪽 16px에 카드가 놓인다. 우리 무대에서는 같은 가운데 자리에 둔다.
+            Vector2 size = _aceSizeCss * RuneUiKit.Scale;
             var heroGo = new GameObject("Hero", typeof(RectTransform));
             heroGo.transform.SetParent(parent, false);
             _hero = (RectTransform)heroGo.transform;
             Place(_hero, 64f, 168f, 444f, 600f);
             _hero.pivot = new Vector2(0.5f, 0.5f);
             _hero.anchoredPosition += new Vector2(222f, -300f);
+            _hero.sizeDelta = size;
             _heroRest = _hero.anchoredPosition;
-            _hero.localRotation = Quaternion.Euler(0f, 0f, _heroTilt);
 
             var hit = heroGo.AddComponent<Image>();
             hit.color = Color.clear;
-            heroGo.AddComponent<UiCardTilt>();
-
-            var shadow = AddImage("HeroShadow", _hero, _heroShadow);
-            Center(shadow.rectTransform, new Vector2(444f, 600f), new Vector2(20f, -16f));
-            shadow.raycastTarget = false;
-
-            var face = EffectCardFace.Create(_hero, _font, new Vector2(444f, 600f));
-            var data = _effectDatabase != null ? _effectDatabase.Find(Suit.Spade, Rank.Queen) : null;
-            if (data != null)
-            {
-                string footer = data.IsActive ? "액티브 · 첫 사용부터 3라운드" : "패시브 · 상시";
-                face.Show(data, "액티브", "패시브", footer, EffectCardFace.GetGradeColor(data.Grade), data.Grade == EffectGrade.Legend ? "L" : "C");
-            }
+            BuildAce(_hero, size);
 
             var label = AddText("HeroLabel", parent, 20, _goldColor, FontStyle.Bold, TextAnchor.MiddleLeft);
             label.text = _heroLabel;
@@ -292,6 +317,96 @@ namespace Poker_Card
             Place(deck.rectTransform, 560f, 432f, 560f, 32f);
 
             BuildMiniCards(parent);
+        }
+
+        // 대표 카드: 흰 바탕·검은 5px 테두리 카드에 금색 그림자, 위에는 카드 코드와 "등급 · 종류", 가운데 큰 분류 아이콘, 아래에 이름과 설명.
+        // MVP 기록이 아직 없으므로 프로토타입 기본값처럼 Q♠를 건다.
+        private void BuildAce(RectTransform hero, Vector2 size)
+        {
+            var sprite = RuneUiKit.LoadBoxSprite(_aceSkinPath, _aceSkinLayer);
+            float shadow = _aceShadowCss * RuneUiKit.Scale;
+            var back = AddImage("AceShadow", hero, _aceShadowColor);
+            Center(back.rectTransform, size, new Vector2(shadow, -shadow));
+            back.raycastTarget = false;
+
+            var card = AddImage("AceCard", hero, Color.white);
+            Center(card.rectTransform, size, Vector2.zero);
+            card.raycastTarget = false;
+            if (sprite != null)
+            {
+                foreach (var image in new[] { back, card })
+                {
+                    image.sprite = sprite;
+                    image.type = sprite.border != Vector4.zero ? Image.Type.Sliced : Image.Type.Simple;
+                }
+
+                back.color = _aceShadowColor;
+                card.color = Color.white;
+            }
+
+            // 빛 한 점이 카드 모양 밖으로 번지지 않게 카드 그림을 가림막으로 쓴다.
+            card.gameObject.AddComponent<Mask>().showMaskGraphic = true;
+            _aceShine = AddImage("AceShine", card.rectTransform, Color.clear);
+            _aceShine.raycastTarget = false;
+
+            var data = _effectDatabase != null ? _effectDatabase.Find(Suit.Spade, Rank.Queen) : null;
+            if (data == null)
+            {
+                return;
+            }
+
+            float scale = RuneUiKit.Scale;
+            float pad = _acePaddingCss * scale;
+            var cardRect = card.rectTransform;
+
+            int codeSize = Mathf.RoundToInt(_aceCodeFontCss * scale);
+            var code = AddText("AceCode", cardRect, codeSize, _aceMuted, FontStyle.Bold, TextAnchor.MiddleLeft);
+            code.text = EffectCardFace.GetCodeText(data);
+            PlaceTopLeft(code.rectTransform, pad, pad, size.x * 0.5f, codeSize * 1.3f);
+
+            var tag = AddText("AceTag", cardRect, Mathf.RoundToInt(_aceTagFontCss * scale), _aceMuted, FontStyle.Bold, TextAnchor.MiddleRight);
+            tag.text = _aceGradeNames[(int)data.Grade] + " · " + (data.IsActive ? _aceActiveName : _acePassiveName);
+            PlaceTopLeft(tag.rectTransform, size.x * 0.5f, pad, size.x * 0.5f - pad, codeSize * 1.3f);
+
+            int nameSize = Mathf.RoundToInt(_aceNameFontCss * scale);
+            int descSize = Mathf.RoundToInt(_aceDescFontCss * scale);
+            var desc = AddText("AceDesc", cardRect, descSize, _aceDescColor, FontStyle.Normal, TextAnchor.LowerLeft);
+            desc.horizontalOverflow = HorizontalWrapMode.Wrap;
+            desc.text = data.Description;
+            float descHeight = descSize * 2.6f;
+            PlaceTopLeft(desc.rectTransform, pad, size.y - pad - descHeight, size.x - pad * 2f, descHeight);
+
+            var name = AddText("AceName", cardRect, nameSize, _aceInk, FontStyle.Bold, TextAnchor.LowerLeft);
+            name.text = data.DisplayName;
+            float nameTop = size.y - pad - descHeight - nameSize * 1.3f;
+            PlaceTopLeft(name.rectTransform, pad, nameTop, size.x - pad * 2f, nameSize * 1.3f);
+
+            // 큰 분류 아이콘: 대표 카드용 큰 그림이 있는 카드는 그것을, 아니면 효과 카드 그림의 아이콘을 키워 쓴다.
+            var iconSprite = data.DisplayName == _aceIconCardName ? RuneUiKit.LoadBoxSprite(_aceIconPath, "ico_그래픽") : null;
+            if (iconSprite == null)
+            {
+                iconSprite = RuneUiKit.LoadBoxSprite(EffectCardFace.GetArtPath(data), "ico_그래픽");
+            }
+
+            if (iconSprite != null)
+            {
+                float iconSize = _aceIconCss * scale;
+                float artTop = pad + codeSize * 1.3f;
+                // 아이콘 그림에 이미 문양 색(검정·빨강)이 들어 있어서 색을 곱하지 않는다.
+                var icon = AddImage("AceIcon", cardRect, Color.white);
+                icon.sprite = iconSprite;
+                icon.preserveAspect = true;
+                icon.raycastTarget = false;
+                PlaceTopLeft(icon.rectTransform, (size.x - iconSize) * 0.5f, artTop + (nameTop - artTop - iconSize) * 0.5f, iconSize, iconSize);
+            }
+        }
+
+        private static void PlaceTopLeft(RectTransform rect, float left, float top, float width, float height)
+        {
+            rect.anchorMin = rect.anchorMax = new Vector2(0f, 1f);
+            rect.pivot = new Vector2(0f, 1f);
+            rect.anchoredPosition = new Vector2(left, -top);
+            rect.sizeDelta = new Vector2(width, height);
         }
 
         // 스페이드 효과 카드 중 낮은 숫자부터 5장을 작은 카드로 늘어놓는다.
@@ -320,6 +435,13 @@ namespace Poker_Card
                 float left = 560f + i * (MiniCardWidth + MiniCardGap);
                 var border = AddImage("MiniBorder", parent, new Color(0.08f, 0.1f, 0.1f, 1f));
                 Place(border.rectTransform, left, 484f, MiniCardWidth, 144f);
+
+                // 기울기는 카드 가운데를 축으로 해야 자연스러워서, 자리는 그대로 두고 기준점만 가운데로 옮긴다.
+                var borderRect = border.rectTransform;
+                borderRect.pivot = new Vector2(0.5f, 0.5f);
+                borderRect.anchoredPosition += new Vector2(MiniCardWidth * 0.5f, -144f * 0.5f);
+                border.gameObject.AddComponent<UiCardTilt>().Configure(_homeCardTiltDegrees,
+                    _miniHoverLiftCss * RuneUiKit.Scale, _miniHoverRollDegrees);
                 var paper = AddImage("MiniPaper", border.rectTransform, new Color(0.97f, 0.96f, 0.92f, 1f));
                 Stretch(paper.rectTransform);
                 paper.rectTransform.offsetMin = new Vector2(4f, 4f);
@@ -372,11 +494,24 @@ namespace Poker_Card
                 rect.sizeDelta = new Vector2(132f, 184f);
                 rect.anchoredPosition = new Vector2(620f + i * 76f, -(965f - lifts[i]));
                 rect.localRotation = Quaternion.Euler(0f, 0f, angles[i]);
-                var image = go.AddComponent<Image>();
+
+                // 바깥(투명 판정 판)은 마우스를 받아 기울고, 안쪽 카드 그림은 눌렀을 때 한 바퀴 돈다.
+                var hit = go.AddComponent<Image>();
+                hit.color = Color.clear;
+                var faceGo = new GameObject("Face", typeof(RectTransform));
+                faceGo.transform.SetParent(rect, false);
+                var faceRect = (RectTransform)faceGo.transform;
+                Stretch(faceRect);
+                var image = faceGo.AddComponent<Image>();
                 image.sprite = sprite;
                 image.preserveAspect = true;
                 image.raycastTarget = false;
                 AddShadow(image, new Color(0f, 0f, 0f, 0.5f), new Vector2(6f, -6f));
+
+                go.AddComponent<UiCardTilt>().Configure(_homeCardTiltDegrees, 0f, 0f);
+                var spin = go.AddComponent<UiCardSpin>();
+                spin.Initialize(null, faceRect);
+                _fanSpins.Add(spin);
             }
         }
 

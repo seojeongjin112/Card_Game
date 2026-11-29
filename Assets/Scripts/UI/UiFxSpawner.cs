@@ -106,6 +106,22 @@ namespace Poker_Card
 
         public int ActiveCount => _active.Count;
 
+        // 씬에 연출 레이어가 없는 화면(홈 등)이 코드로 하나 만들 때 쓴다. 부모를 꽉 채우는 투명 레이어 위에 연출을 띄운다.
+        public static UiFxSpawner Create(RectTransform parent, Font font)
+        {
+            var go = new GameObject("FxSpawner", typeof(RectTransform));
+            go.layer = parent.gameObject.layer;
+            go.transform.SetParent(parent, false);
+            var rect = (RectTransform)go.transform;
+            rect.anchorMin = Vector2.zero;
+            rect.anchorMax = Vector2.one;
+            rect.offsetMin = rect.offsetMax = Vector2.zero;
+            var spawner = go.AddComponent<UiFxSpawner>();
+            spawner._layer = rect;
+            spawner._font = font;
+            return spawner;
+        }
+
         private void Awake()
         {
             _ringSprite = CreateRingSprite();
