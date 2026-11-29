@@ -19,6 +19,12 @@ namespace Poker_Card
         private static readonly Color GoldColor = new Color(1f, 0.82f, 0.25f, 1f);
         private static readonly Color GrayButton = new Color(0.247f, 0.298f, 0.278f, 1f);
 
+        // RuneUI 그림 (배경만 입히고 글자와 배치는 그대로). 정적 도우미라 직렬화 대신 상수로 둔다.
+        private const string HeaderPath = "컴포넌트/상단_헤더";
+        private const string TabBarPath = "컴포넌트/하단_탭바";
+        private const float ButtonShadowCss = 4f;
+        private static readonly Color ButtonShadowColor = new Color(0.133f, 0.165f, 0.153f, 1f);
+
         public static string[] TabIds { get; } = { "home", "cards", "deck" };
         public static string[] TabLabels { get; } = { "홈", "카드", "덱" };
         private static readonly string[] TabScenes = { "Title", "Cards", "Deck" };
@@ -35,6 +41,7 @@ namespace Poker_Card
         {
             var bar = UiBuild.AddImage("TopBar", stage, BarColor);
             UiBuild.Place(bar.rectTransform, -Overflow, 0f, UiBuild.StageWidth + Overflow * 2f, TopBarHeight);
+            SetSkin(bar, RuneUiKit.LoadBoxSprite(HeaderPath, "hd_배경"));
             var line = UiBuild.AddImage("TopLine", stage, LineColor);
             UiBuild.Place(line.rectTransform, -Overflow, TopBarHeight, UiBuild.StageWidth + Overflow * 2f, 3f);
 
@@ -68,6 +75,14 @@ namespace Poker_Card
             {
                 var button = UiBuild.AddButton("TopButton", stage, font, GrayButton, buttonLabel, 22, onButton);
                 UiBuild.Place(button.rectTransform, UiBuild.StageWidth - 56f - 120f, 20f, 120f, 46f);
+                if (SetSkin(button, RuneUiKit.LoadBoxSprite(HeaderPath, "hdSet_hd-set_배경")))
+                {
+                    // 그림에 이미 회색이 들어 있으므로 버튼 색조를 흰색 기준으로 바꿔 두 번 어두워지지 않게 한다.
+                    UiBuild.SetButtonColors(button.GetComponent<Button>(), Color.white);
+                    var shadow = button.gameObject.AddComponent<Shadow>();
+                    shadow.effectDistance = new Vector2(0f, -ButtonShadowCss * RuneUiKit.Scale);
+                    shadow.effectColor = ButtonShadowColor;
+                }
             }
         }
 
@@ -79,6 +94,14 @@ namespace Poker_Card
             UiBuild.Place(bar.rectTransform, -Overflow, top, UiBuild.StageWidth + Overflow * 2f, TabBarHeight + Overflow);
             var line = UiBuild.AddImage("TabLine", stage, LineColor);
             UiBuild.Place(line.rectTransform, -Overflow, top, UiBuild.StageWidth + Overflow * 2f, 3f);
+
+            // 탭 줄 그림에는 위쪽 테두리가 들어 있어서 따로 그린 선은 끈다.
+            if (SetSkin(bar, RuneUiKit.LoadBoxSprite(TabBarPath, "tabbar_배경")))
+            {
+                line.enabled = false;
+            }
+
+            var indicator = RuneUiKit.LoadBoxSprite(TabBarPath, "tab-ind_배경");
 
             float groupWidth = TabIds.Length * TabWidth;
             float left = (UiBuild.StageWidth - groupWidth) / 2f;
@@ -114,8 +137,28 @@ namespace Poker_Card
                     marker.rectTransform.pivot = new Vector2(0.5f, 1f);
                     marker.rectTransform.sizeDelta = new Vector2(-48f, 5f);
                     marker.rectTransform.anchoredPosition = Vector2.zero;
+
+                    // 에셋 표시줄은 탭 폭 전체를 덮는다.
+                    if (SetSkin(marker, indicator))
+                    {
+                        marker.rectTransform.sizeDelta = new Vector2(0f, 5f * RuneUiKit.Scale);
+                    }
                 }
             }
+        }
+
+        // 그림이 있으면 Image에 입히고 원래 색 곱하기를 없앤다. 입혔는지 돌려준다.
+        private static bool SetSkin(Image image, Sprite sprite)
+        {
+            if (sprite == null)
+            {
+                return false;
+            }
+
+            image.sprite = sprite;
+            image.type = sprite.border != Vector4.zero ? Image.Type.Sliced : Image.Type.Simple;
+            image.color = Color.white;
+            return true;
         }
     }
 }

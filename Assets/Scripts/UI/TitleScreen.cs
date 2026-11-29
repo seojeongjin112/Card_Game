@@ -78,6 +78,18 @@ namespace Poker_Card
         [SerializeField] private Color _blueButton = new Color(0.165f, 0.42f, 0.741f, 1f);
         [SerializeField] private Color _grayButton = new Color(0.247f, 0.298f, 0.278f, 1f);
         [SerializeField] private Color _heroShadow = new Color(0.9f, 0.62f, 0.18f, 1f);
+
+        [Header("RuneUI 그림 (배경만 입히고 글자와 배치는 그대로, 1440 기준 px)")]
+        [SerializeField] private string _duelSkinPath = "컴포넌트/홈_대전패널";
+        [SerializeField] private string _rowSkinPath = "컴포넌트/홈_행버튼_연습듀얼/기본";
+        [SerializeField] private string _howPillSkinPath = "컴포넌트/홈_행버튼_게임방법/기본";
+        [SerializeField] private float _panelShadowCss = 8f;
+        [SerializeField] private Color _panelShadowColor = new Color(0f, 0f, 0f, 0.35f);
+        [SerializeField] private float _bigButtonShadowCss = 6f;
+        [SerializeField] private Color _redButtonShadow = new Color(0.55f, 0.194f, 0.129f, 1f);
+        [SerializeField] private Color _blueButtonShadow = new Color(0.091f, 0.231f, 0.408f, 1f);
+        [SerializeField] private float _rowShadowCss = 5f;
+        [SerializeField] private Color _rowShadowColor = new Color(0.024f, 0.125f, 0.102f, 1f);
         [SerializeField] private Color[] _difficultyColors =
         {
             new Color(0.24f, 0.78f, 0.55f, 1f),
@@ -395,20 +407,30 @@ namespace Poker_Card
             Stretch(inner.rectTransform);
             inner.rectTransform.offsetMin = new Vector2(4f, 4f);
             inner.rectTransform.offsetMax = new Vector2(-4f, -4f);
+            if (SetSkin(border, RuneUiKit.LoadBoxSprite(_duelSkinPath, "duel_배경")))
+            {
+                inner.enabled = false;
+                AddShadow(border, _panelShadowColor, new Vector2(_panelShadowCss, -_panelShadowCss) * RuneUiKit.Scale);
+            }
 
+            var duelLetters = new List<GameObject>();
             float x = left + 44f;
             foreach (char letter in _duelWord)
             {
                 var shadowText = AddText("DuelShadow", parent, 150, _duelShadow, FontStyle.Bold, TextAnchor.MiddleCenter);
                 shadowText.text = letter.ToString();
                 Place(shadowText.rectTransform, x + 8f, top + 24f, 110f, 170f);
+                duelLetters.Add(shadowText.gameObject);
 
                 var text = AddText("Duel", parent, 150, _duelColor, FontStyle.Bold, TextAnchor.MiddleCenter);
                 text.text = letter.ToString();
                 Place(text.rectTransform, x, top + 16f, 110f, 170f);
                 AddOutline(text, new Color(1f, 0.85f, 0.4f, 0.35f), new Vector2(2f, 2f));
+                duelLetters.Add(text.gameObject);
                 x += 108f;
             }
+
+            PlaceDuelTitle(parent, left, top, duelLetters);
 
             var title = AddText("PanelTitle", parent, 32, _textColor, FontStyle.Bold, TextAnchor.MiddleLeft);
             title.text = _panelTitle;
@@ -420,8 +442,64 @@ namespace Poker_Card
 
             var start = AddBigButton("StartButton", parent, _redButton, _startLabel, _startSub, StartGame, left + 40f, top + 258f, BigButtonWidth, 100f);
             start.gameObject.AddComponent<UiButtonFx>();
+            SkinBigButton(start, RuneUiKit.LoadBoxSprite(_duelSkinPath, "005_2_btn_배경"), _redButtonShadow);
 
-            AddBigButton("QuitButton", parent, _blueButton, _quitLabel, _quitSub, QuitGame, left + width - 40f - BigButtonWidth, top + 258f, BigButtonWidth, 100f);
+            var quit = AddBigButton("QuitButton", parent, _blueButton, _quitLabel, _quitSub, QuitGame, left + width - 40f - BigButtonWidth, top + 258f, BigButtonWidth, 100f);
+            SkinBigButton(quit, RuneUiKit.LoadBoxSprite(_duelSkinPath, "008_2_btn_배경"), _blueButtonShadow);
+        }
+
+        // 에셋의 "DUEL" 글자 그림(그림자 포함)을 패널 안 같은 자리에 놓고, 코드로 쓴 글자들은 끈다.
+        // 패널 크기가 에셋(540x286)을 무대 배율로 늘린 크기와 같아서 에셋 좌표를 그대로 옮길 수 있다.
+        private void PlaceDuelTitle(RectTransform parent, float left, float top, List<GameObject> letters)
+        {
+            var layers = RuneUiKit.GetLayerRects(_duelSkinPath, "duel-t_글자_DUEL");
+            var sprite = layers.Count > 0 ? RuneUiKit.LoadLayerFile(_duelSkinPath, layers[0].File) : null;
+            if (sprite == null)
+            {
+                return;
+            }
+
+            var image = AddImage("DuelTitle", parent, Color.white);
+            image.sprite = sprite;
+            image.raycastTarget = false;
+            var rect = layers[0].Image;
+            Place(image.rectTransform, left + rect.x * RuneUiKit.Scale, top + rect.y * RuneUiKit.Scale,
+                rect.width * RuneUiKit.Scale, rect.height * RuneUiKit.Scale);
+            foreach (var letter in letters)
+            {
+                letter.SetActive(false);
+            }
+        }
+
+        // 그림 버튼은 아래 두께 판 대신 같은 색의 진한 그림자로 입체감을 낸다.
+        private void SkinBigButton(Image face, Sprite sprite, Color shadowColor)
+        {
+            if (!SetSkin(face, sprite))
+            {
+                return;
+            }
+
+            var edge = face.transform.parent.Find(face.name + "Edge");
+            if (edge != null)
+            {
+                edge.gameObject.SetActive(false);
+            }
+
+            AddShadow(face, shadowColor, new Vector2(0f, -_bigButtonShadowCss * RuneUiKit.Scale));
+        }
+
+        // 그림이 있으면 Image에 9-slice로 입히고 원래 색 곱하기를 없앤다. 입혔는지 돌려준다.
+        private static bool SetSkin(Image image, Sprite sprite)
+        {
+            if (sprite == null)
+            {
+                return false;
+            }
+
+            image.sprite = sprite;
+            image.type = sprite.border != Vector4.zero ? Image.Type.Sliced : Image.Type.Simple;
+            image.color = Color.white;
+            return true;
         }
 
         private void BuildRows(RectTransform parent)
@@ -446,7 +524,8 @@ namespace Poker_Card
             AddRowIcon(solo.rectTransform, "▶");
 
             var how = BuildRow(parent, "HowRow", left, 684f, width, height, new Color(0.9f, 0.62f, 0.18f, 1f), _howSmall, _howTitle, OpenHowTo);
-            AddPill(how.rectTransform, _howPill, new Color(0.9f, 0.62f, 0.18f, 1f), 160f, -92f);
+            AddPill(how.rectTransform, _howPill, new Color(0.9f, 0.62f, 0.18f, 1f), 160f, -92f,
+                RuneUiKit.LoadBoxSprite(_howPillSkinPath, "row-tag_배경"));
             AddRowIcon(how.rectTransform, "?");
 
             BuildRow(parent, "RecordRow", left, 820f, width, height, new Color(0.35f, 0.42f, 0.4f, 1f), _recordSmall, _recordTitle, null);
@@ -487,6 +566,16 @@ namespace Poker_Card
             bar.rectTransform.sizeDelta = new Vector2(10f, 0f);
             bar.rectTransform.anchoredPosition = Vector2.zero;
 
+            // 에셋 줄 그림에는 테두리가 들어 있고 왼쪽 색 띠가 없다. 줄을 테두리 크기까지 키우고 따로 그린 테두리와 띠는 끈다.
+            if (SetSkin(row, RuneUiKit.LoadBoxSprite(_rowSkinPath, "row-btn_배경")))
+            {
+                border.enabled = false;
+                row.rectTransform.offsetMin = Vector2.zero;
+                row.rectTransform.offsetMax = Vector2.zero;
+                bar.gameObject.SetActive(false);
+                AddShadow(row, _rowShadowColor, new Vector2(0f, -_rowShadowCss * RuneUiKit.Scale));
+            }
+
             var smallText = AddText("Small", row.rectTransform, 15, _mutedColor, FontStyle.Bold, TextAnchor.MiddleLeft);
             smallText.text = small;
             PlaceInside(smallText.rectTransform, 40f, 18f, 400f, 24f);
@@ -496,7 +585,7 @@ namespace Poker_Card
             return row;
         }
 
-        private void AddPill(RectTransform row, string label, Color color, float width, float rightOffset)
+        private void AddPill(RectTransform row, string label, Color color, float width, float rightOffset, Sprite skin)
         {
             var go = new GameObject("Pill", typeof(RectTransform));
             go.transform.SetParent(row, false);
@@ -507,6 +596,7 @@ namespace Poker_Card
             var image = go.AddComponent<Image>();
             image.color = color;
             image.raycastTarget = false;
+            SetSkin(image, skin);
             var text = AddText("Text", rect, 22, new Color(0.12f, 0.08f, 0.02f, 1f), FontStyle.Bold, TextAnchor.MiddleCenter);
             text.text = label;
             Stretch(text.rectTransform);

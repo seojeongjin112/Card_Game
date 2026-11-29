@@ -53,6 +53,16 @@ namespace Poker_Card
         [SerializeField] private string _logoSub = "룬 결투";
         [SerializeField] private string _pageLabel = "카드";
         [SerializeField] private string _searchPlaceholder = "카드 이름·효과 검색";
+
+        [Header("검색창 그림 (RuneUI 검색창, 1440 기준 px)")]
+        [SerializeField] private string _searchSkinPath = "컴포넌트/검색창";
+        [SerializeField] private float _searchShadowCss = 3f;
+        [SerializeField] private Color _searchShadowColor = new Color(0f, 0f, 0f, 0.4f);
+        [SerializeField] private float _searchIconCss = 16f;
+        [SerializeField] private float _searchIconLeftCss = 15f;
+        [SerializeField] private float _searchIconGapCss = 8f;
+        [SerializeField] private Color _searchTextColor = new Color(0.067f, 0.067f, 0.067f, 1f);
+        [SerializeField] private Color _searchPlaceholderColor = new Color(0.333f, 0.333f, 0.333f, 1f);
         [SerializeField] private string[] _sortNames = { "문양순", "등급순", "이름순" };
         [SerializeField] private string[] _filterNames = { "전체", "액티브", "패시브", "영웅+", "내 덱" };
         [SerializeField] private string[] _gradeNames = { "일반", "희귀", "영웅", "전설" };
@@ -276,6 +286,47 @@ namespace Poker_Card
 
         // ---------- 오른쪽 도구줄 ----------
 
+        // 에셋 검색창(흰 바탕, 검은 테두리, 그림자, 돋보기)을 입힌다. 바탕이 밝아지므로 글자색도 어둡게 바꾸고 돋보기 자리만큼 글자를 민다.
+        private void SkinSearch(Image field, Image line, Image inner, Text text, Text placeholder)
+        {
+            var box = RuneUiKit.LoadBoxSprite(_searchSkinPath, "cv-search_배경");
+            if (box == null)
+            {
+                return;
+            }
+
+            field.sprite = box;
+            field.type = box.border != Vector4.zero ? Image.Type.Sliced : Image.Type.Simple;
+            field.color = Color.white;
+            line.enabled = false;
+            inner.enabled = false;
+            var shadow = field.gameObject.AddComponent<Shadow>();
+            float distance = _searchShadowCss * RuneUiKit.Scale;
+            shadow.effectDistance = new Vector2(distance, -distance);
+            shadow.effectColor = _searchShadowColor;
+
+            float iconSize = _searchIconCss * RuneUiKit.Scale;
+            float iconLeft = _searchIconLeftCss * RuneUiKit.Scale;
+            var iconSprite = RuneUiKit.LoadBoxSprite(_searchSkinPath, "svg_그래픽");
+            if (iconSprite != null)
+            {
+                var icon = UiBuild.AddImage("SearchIcon", field.rectTransform, Color.white);
+                icon.sprite = iconSprite;
+                icon.raycastTarget = false;
+                var rect = icon.rectTransform;
+                rect.anchorMin = rect.anchorMax = new Vector2(0f, 0.5f);
+                rect.pivot = new Vector2(0f, 0.5f);
+                rect.anchoredPosition = new Vector2(iconLeft, 0f);
+                rect.sizeDelta = new Vector2(iconSize, iconSize);
+            }
+
+            float textLeft = iconLeft + iconSize + _searchIconGapCss * RuneUiKit.Scale;
+            text.color = _searchTextColor;
+            placeholder.color = _searchPlaceholderColor;
+            text.rectTransform.offsetMin = new Vector2(textLeft, text.rectTransform.offsetMin.y);
+            placeholder.rectTransform.offsetMin = new Vector2(textLeft, placeholder.rectTransform.offsetMin.y);
+        }
+
         private void BuildToolbar()
         {
             // 검색 칸
@@ -300,6 +351,8 @@ namespace Poker_Card
             placeholder.rectTransform.offsetMin = new Vector2(18f, 4f);
             placeholder.rectTransform.offsetMax = new Vector2(-18f, -4f);
             placeholder.text = _searchPlaceholder;
+
+            SkinSearch(field, line, inner, text, placeholder);
 
             _search = field.gameObject.AddComponent<InputField>();
             _search.targetGraphic = field;
