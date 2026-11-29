@@ -1,0 +1,110 @@
+{
+ "component": "효과카드_장착수",
+ "state": "기본",
+ "pixelScale": 2,
+ "size": {
+  "w": 131.41,
+  "h": 20
+ },
+ "preview": "_원본_합친모습.png",
+ "previewOffset": {
+  "x": -28,
+  "y": -28
+ },
+ "layers": [
+  {
+   "order": 1,
+   "file": "001_0_fan-lbl_글자_효과 카드 (장착).png",
+   "kind": "text",
+   "element": {
+    "tag": "div",
+    "id": "",
+    "class": "fan-lbl",
+    "depth": 0,
+    "elementId": 1,
+    "parentId": 0
+   },
+   "text": "효과 카드 (장착)",
+   "image": {
+    "x": -8,
+    "y": -6,
+    "w": 101.41,
+    "h": 33
+   },
+   "box": {
+    "x": 0,
+    "y": 0,
+    "w": 131.41,
+    "h": 20
+   },
+   "nineSlicePx2x": 0,
+   "style": {
+    "background": "rgba(0, 0, 0, 0)",
+    "backgroundImage": "none",
+    "border": "0px none rgb(159, 203, 184)",
+    "radius": "0px",
+    "shadow": "none",
+    "opacity": "1",
+    "transform": "none",
+    "font": "Noto Sans KR",
+    "fontSize": "12px",
+    "fontWeight": "700",
+    "color": "rgb(159, 203, 184)",
+    "letterSpacing": "normal",
+    "mixBlendMode": "normal",
+    "filter": "none",
+    "lineHeight": "normal",
+    "textAlign": "start",
+    "textShadow": "none"
+   },
+   "pseudoInBackground": []
+  },
+  {
+   "order": 2,
+   "file": "002_1_invN_num_글자_5   7.png",
+   "kind": "text",
+   "element": {
+    "tag": "b",
+    "id": "invN",
+    "class": "num",
+    "depth": 1,
+    "elementId": 2,
+    "parentId": 1
+   },
+   "text": "5 / 7",
+   "image": {
+    "x": 83.41,
+    "y": -8,
+    "w": 56.0,
+    "h": 36
+   },
+   "box": {
+    "x": 91.41,
+    "y": 0,
+    "w": 40,
+    "h": 20
+   },
+   "nineSlicePx2x": 0,
+   "style": {
+    "background": "rgba(0, 0, 0, 0)",
+    "backgroundImage": "none",
+    "border": "0px none rgb(255, 255, 255)",
+    "radius": "0px",
+    "shadow": "none",
+    "opacity": "1",
+    "transform": "none",
+    "font": "VT323",
+    "fontSize": "20px",
+    "fontWeight": "900",
+    "color": "rgb(255, 255, 255)",
+    "letterSpacing": "normal",
+    "mixBlendMode": "normal",
+    "filter": "none",
+    "lineHeight": "normal",
+    "textAlign": "start",
+    "textShadow": "none"
+   },
+   "pseudoInBackground": []
+  }
+ ]
+}

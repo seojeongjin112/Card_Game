@@ -1,0 +1,351 @@
+{
+ "component": "확인_창",
+ "state": "기본",
+ "pixelScale": 2,
+ "size": {
+  "w": 468,
+  "h": 190.39
+ },
+ "preview": "_원본_합친모습.png",
+ "previewOffset": {
+  "x": -28,
+  "y": -28.0
+ },
+ "layers": [
+  {
+   "order": 1,
+   "file": "001_0_mbox_배경.png",
+   "kind": "panel",
+   "element": {
+    "tag": "div",
+    "id": "",
+    "class": "mbox",
+    "depth": 0,
+    "elementId": 1,
+    "parentId": 0
+   },
+   "text": "",
+   "image": {
+    "x": -26,
+    "y": -26.0,
+    "w": 520,
+    "h": 242.39
+   },
+   "box": {
+    "x": 0,
+    "y": 0,
+    "w": 468,
+    "h": 190.39
+   },
+   "nineSlicePx2x": 80,
+   "style": {
+    "background": "rgb(15, 59, 47)",
+    "backgroundImage": "none",
+    "border": "4px solid rgb(255, 255, 255)",
+    "radius": "14px",
+    "shadow": "rgba(0, 0, 0, 0.45) 8px 8px 0px 0px",
+    "opacity": "1",
+    "transform": "none",
+    "font": "Noto Sans KR",
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "color": "rgb(244, 241, 232)",
+    "letterSpacing": "normal",
+    "mixBlendMode": "normal",
+    "filter": "none",
+    "lineHeight": "normal",
+    "textAlign": "start",
+    "textShadow": "none"
+   },
+   "pseudoInBackground": []
+  },
+  {
+   "order": 2,
+   "file": "002_2_h3_글자_정말 항복할까요.png",
+   "kind": "text",
+   "element": {
+    "tag": "h3",
+    "id": "",
+    "class": "",
+    "depth": 2,
+    "elementId": 3,
+    "parentId": 2
+   },
+   "text": "정말 항복할까요?",
+   "image": {
+    "x": 22,
+    "y": 20.0,
+    "w": 190.2,
+    "h": 51.0
+   },
+   "box": {
+    "x": 30,
+    "y": 28,
+    "w": 408,
+    "h": 35
+   },
+   "nineSlicePx2x": 0,
+   "style": {
+    "background": "rgba(0, 0, 0, 0)",
+    "backgroundImage": "none",
+    "border": "0px none rgb(244, 241, 232)",
+    "radius": "0px",
+    "shadow": "none",
+    "opacity": "1",
+    "transform": "none",
+    "font": "Noto Sans KR",
+    "fontSize": "24px",
+    "fontWeight": "900",
+    "color": "rgb(244, 241, 232)",
+    "letterSpacing": "normal",
+    "mixBlendMode": "normal",
+    "filter": "none",
+    "lineHeight": "normal",
+    "textAlign": "start",
+    "textShadow": "none"
+   },
+   "pseudoInBackground": []
+  },
+  {
+   "order": 3,
+   "file": "003_2_p_글자_이번 대전은 패배로 기록됩니다..png",
+   "kind": "text",
+   "element": {
+    "tag": "p",
+    "id": "",
+    "class": "",
+    "depth": 2,
+    "elementId": 4,
+    "parentId": 2
+   },
+   "text": "이번 대전은 패배로 기록됩니다.",
+   "image": {
+    "x": 22,
+    "y": 66.0,
+    "w": 199.11,
+    "h": 36.0
+   },
+   "box": {
+    "x": 30,
+    "y": 73,
+    "w": 408,
+    "h": 22.39
+   },
+   "nineSlicePx2x": 0,
+   "style": {
+    "background": "rgba(0, 0, 0, 0)",
+    "backgroundImage": "none",
+    "border": "0px none rgb(159, 203, 184)",
+    "radius": "0px",
+    "shadow": "none",
+    "opacity": "1",
+    "transform": "none",
+    "font": "Noto Sans KR",
+    "fontSize": "14px",
+    "fontWeight": "400",
+    "color": "rgb(159, 203, 184)",
+    "letterSpacing": "normal",
+    "mixBlendMode": "normal",
+    "filter": "none",
+    "lineHeight": "22.4px",
+    "textAlign": "start",
+    "textShadow": "none"
+   },
+   "pseudoInBackground": []
+  },
+  {
+   "order": 4,
+   "file": "004_3_cfNo_btn_배경.png",
+   "kind": "panel",
+   "element": {
+    "tag": "button",
+    "id": "cfNo",
+    "class": "btn",
+    "depth": 3,
+    "elementId": 6,
+    "parentId": 5
+   },
+   "text": "",
+   "image": {
+    "x": 228.16,
+    "y": 89.39,
+    "w": 123.28,
+    "h": 99.0
+   },
+   "box": {
+    "x": 254.16,
+    "y": 115.39,
+    "w": 71.28,
+    "h": 47
+   },
+   "nineSlicePx2x": 68,
+   "style": {
+    "background": "rgb(63, 76, 71)",
+    "backgroundImage": "none",
+    "border": "0px none rgb(255, 255, 255)",
+    "radius": "8px",
+    "shadow": "color(srgb 0.135882 0.163922 0.153137) 0px 6px 0px 0px",
+    "opacity": "1",
+    "transform": "none",
+    "font": "Noto Sans KR",
+    "fontSize": "13.3333px",
+    "fontWeight": "400",
+    "color": "rgb(255, 255, 255)",
+    "letterSpacing": "normal",
+    "mixBlendMode": "normal",
+    "filter": "none",
+    "lineHeight": "normal",
+    "textAlign": "center",
+    "textShadow": "rgba(0, 0, 0, 0.35) 0px 2px 0px"
+   },
+   "pseudoInBackground": [
+    "::before",
+    "::after"
+   ]
+  },
+  {
+   "order": 5,
+   "file": "005_4_b_글자_취소.png",
+   "kind": "text",
+   "element": {
+    "tag": "b",
+    "id": "",
+    "class": "",
+    "depth": 4,
+    "elementId": 7,
+    "parentId": 6
+   },
+   "text": "취소",
+   "image": {
+    "x": 266.16,
+    "y": 118.39,
+    "w": 47.28,
+    "h": 41.0
+   },
+   "box": {
+    "x": 274.16,
+    "y": 126.39,
+    "w": 31.28,
+    "h": 25
+   },
+   "nineSlicePx2x": 0,
+   "style": {
+    "background": "rgba(0, 0, 0, 0)",
+    "backgroundImage": "none",
+    "border": "0px none rgb(255, 255, 255)",
+    "radius": "0px",
+    "shadow": "none",
+    "opacity": "1",
+    "transform": "none",
+    "font": "Noto Sans KR",
+    "fontSize": "17px",
+    "fontWeight": "900",
+    "color": "rgb(255, 255, 255)",
+    "letterSpacing": "normal",
+    "mixBlendMode": "normal",
+    "filter": "none",
+    "lineHeight": "normal",
+    "textAlign": "center",
+    "textShadow": "rgba(0, 0, 0, 0.35) 0px 2px 0px"
+   },
+   "pseudoInBackground": []
+  },
+  {
+   "order": 6,
+   "file": "006_3_cfOk_btn_배경.png",
+   "kind": "panel",
+   "element": {
+    "tag": "button",
+    "id": "cfOk",
+    "class": "btn pri",
+    "depth": 3,
+    "elementId": 8,
+    "parentId": 5
+   },
+   "text": "",
+   "image": {
+    "x": 309.44,
+    "y": 89.39,
+    "w": 154.56,
+    "h": 99.0
+   },
+   "box": {
+    "x": 335.44,
+    "y": 115.39,
+    "w": 102.56,
+    "h": 47
+   },
+   "nineSlicePx2x": 68,
+   "style": {
+    "background": "rgb(255, 90, 60)",
+    "backgroundImage": "none",
+    "border": "0px none rgb(255, 255, 255)",
+    "radius": "8px",
+    "shadow": "color(srgb 0.55 0.194118 0.129412) 0px 6px 0px 0px",
+    "opacity": "1",
+    "transform": "none",
+    "font": "Noto Sans KR",
+    "fontSize": "13.3333px",
+    "fontWeight": "400",
+    "color": "rgb(255, 255, 255)",
+    "letterSpacing": "normal",
+    "mixBlendMode": "normal",
+    "filter": "none",
+    "lineHeight": "normal",
+    "textAlign": "center",
+    "textShadow": "rgba(0, 0, 0, 0.35) 0px 2px 0px"
+   },
+   "pseudoInBackground": [
+    "::before",
+    "::after"
+   ]
+  },
+  {
+   "order": 7,
+   "file": "007_4_b_글자_항복하기.png",
+   "kind": "text",
+   "element": {
+    "tag": "b",
+    "id": "",
+    "class": "",
+    "depth": 4,
+    "elementId": 9,
+    "parentId": 8
+   },
+   "text": "항복하기",
+   "image": {
+    "x": 347.44,
+    "y": 118.39,
+    "w": 78.56,
+    "h": 41.0
+   },
+   "box": {
+    "x": 355.44,
+    "y": 126.39,
+    "w": 62.56,
+    "h": 25
+   },
+   "nineSlicePx2x": 0,
+   "style": {
+    "background": "rgba(0, 0, 0, 0)",
+    "backgroundImage": "none",
+    "border": "0px none rgb(255, 255, 255)",
+    "radius": "0px",
+    "shadow": "none",
+    "opacity": "1",
+    "transform": "none",
+    "font": "Noto Sans KR",
+    "fontSize": "17px",
+    "fontWeight": "900",
+    "color": "rgb(255, 255, 255)",
+    "letterSpacing": "normal",
+    "mixBlendMode": "normal",
+    "filter": "none",
+    "lineHeight": "normal",
+    "textAlign": "center",
+    "textShadow": "rgba(0, 0, 0, 0.35) 0px 2px 0px"
+   },
+   "pseudoInBackground": []
+  }
+ ]
+}

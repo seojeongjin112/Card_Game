@@ -1,0 +1,63 @@
+{
+ "component": "상대_전투패_한장",
+ "state": "기본",
+ "pixelScale": 2,
+ "size": {
+  "w": 60,
+  "h": 84
+ },
+ "preview": "_원본_합친모습.png",
+ "previewOffset": {
+  "x": -28,
+  "y": -20
+ },
+ "layers": [
+  {
+   "order": 1,
+   "file": "001_0_pback_배경.png",
+   "kind": "panel",
+   "element": {
+    "tag": "div",
+    "id": "",
+    "class": "pback",
+    "depth": 0,
+    "elementId": 1,
+    "parentId": 0
+   },
+   "text": "",
+   "image": {
+    "x": -26,
+    "y": -20,
+    "w": 112,
+    "h": 130
+   },
+   "box": {
+    "x": 0,
+    "y": 0,
+    "w": 60,
+    "h": 84
+   },
+   "nineSlicePx2x": 68,
+   "style": {
+    "background": "rgba(0, 0, 0, 0)",
+    "backgroundImage": "url(\"http://127.0.0.1:5193/assets/cards/back.webp\")",
+    "border": "0px none rgb(244, 241, 232)",
+    "radius": "8px",
+    "shadow": "rgba(0, 0, 0, 0.4) 3px 3px 0px 0px",
+    "opacity": "1",
+    "transform": "matrix(1, 0, 0, 1, 0, 0)",
+    "font": "Noto Sans KR",
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "color": "rgb(244, 241, 232)",
+    "letterSpacing": "normal",
+    "mixBlendMode": "normal",
+    "filter": "none",
+    "lineHeight": "normal",
+    "textAlign": "start",
+    "textShadow": "none"
+   },
+   "pseudoInBackground": []
+  }
+ ]
+}

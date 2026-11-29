@@ -1,0 +1,492 @@
+{
+ "component": "홈_대전패널",
+ "state": "기본",
+ "pixelScale": 2,
+ "size": {
+  "w": 540,
+  "h": 286
+ },
+ "preview": "_원본_합친모습.png",
+ "previewOffset": {
+  "x": -28,
+  "y": -28
+ },
+ "layers": [
+  {
+   "order": 1,
+   "file": "001_0_duel_배경.png",
+   "kind": "panel",
+   "element": {
+    "tag": "div",
+    "id": "",
+    "class": "duel",
+    "depth": 0,
+    "elementId": 1,
+    "parentId": 0
+   },
+   "text": "",
+   "image": {
+    "x": -26,
+    "y": -26,
+    "w": 592,
+    "h": 338
+   },
+   "box": {
+    "x": 0,
+    "y": 0,
+    "w": 540,
+    "h": 286
+   },
+   "nineSlicePx2x": 80,
+   "style": {
+    "background": "rgb(11, 42, 34)",
+    "backgroundImage": "none",
+    "border": "4px solid rgb(255, 255, 255)",
+    "radius": "14px",
+    "shadow": "rgba(0, 0, 0, 0.35) 8px 8px 0px 0px",
+    "opacity": "1",
+    "transform": "none",
+    "font": "Noto Sans KR",
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "color": "rgb(244, 241, 232)",
+    "letterSpacing": "normal",
+    "mixBlendMode": "normal",
+    "filter": "none",
+    "lineHeight": "normal",
+    "textAlign": "start",
+    "textShadow": "none"
+   },
+   "pseudoInBackground": []
+  },
+  {
+   "order": 2,
+   "file": "002_1_duel-t_글자_DUEL.png",
+   "kind": "text",
+   "element": {
+    "tag": "div",
+    "id": "",
+    "class": "duel-t",
+    "depth": 1,
+    "elementId": 2,
+    "parentId": 1
+   },
+   "text": "DUEL",
+   "image": {
+    "x": 22,
+    "y": 4,
+    "w": 280,
+    "h": 139
+   },
+   "box": {
+    "x": 30,
+    "y": 26,
+    "w": 480,
+    "h": 96
+   },
+   "nineSlicePx2x": 0,
+   "style": {
+    "background": "rgba(0, 0, 0, 0)",
+    "backgroundImage": "none",
+    "border": "0px none rgb(255, 224, 138)",
+    "radius": "0px",
+    "shadow": "none",
+    "opacity": "1",
+    "transform": "matrix(1, 0, 0, 1, 0, 0)",
+    "font": "Silkscreen",
+    "fontSize": "96px",
+    "fontWeight": "400",
+    "color": "rgb(255, 224, 138)",
+    "letterSpacing": "normal",
+    "mixBlendMode": "normal",
+    "filter": "none",
+    "lineHeight": "96px",
+    "textAlign": "start",
+    "textShadow": "rgb(90, 58, 0) 6px 6px 0px, rgba(0, 0, 0, 0) 0px 0px 0px"
+   },
+   "pseudoInBackground": []
+  },
+  {
+   "order": 3,
+   "file": "003_2_b_글자_1VS1 듀얼.png",
+   "kind": "text",
+   "element": {
+    "tag": "b",
+    "id": "",
+    "class": "",
+    "depth": 2,
+    "elementId": 4,
+    "parentId": 3
+   },
+   "text": "1VS1 듀얼",
+   "image": {
+    "x": 22,
+    "y": 122,
+    "w": 117.23,
+    "h": 48
+   },
+   "box": {
+    "x": 30,
+    "y": 130,
+    "w": 101.23,
+    "h": 32
+   },
+   "nineSlicePx2x": 0,
+   "style": {
+    "background": "rgba(0, 0, 0, 0)",
+    "backgroundImage": "none",
+    "border": "0px none rgb(244, 241, 232)",
+    "radius": "0px",
+    "shadow": "none",
+    "opacity": "1",
+    "transform": "none",
+    "font": "Noto Sans KR",
+    "fontSize": "22px",
+    "fontWeight": "900",
+    "color": "rgb(244, 241, 232)",
+    "letterSpacing": "normal",
+    "mixBlendMode": "normal",
+    "filter": "none",
+    "lineHeight": "normal",
+    "textAlign": "start",
+    "textShadow": "none"
+   },
+   "pseudoInBackground": []
+  },
+  {
+   "order": 4,
+   "file": "004_2_span_글자_HP를 먼저 0으로.png",
+   "kind": "text",
+   "element": {
+    "tag": "span",
+    "id": "",
+    "class": "",
+    "depth": 2,
+    "elementId": 5,
+    "parentId": 3
+   },
+   "text": "HP를 먼저 0으로",
+   "image": {
+    "x": 417.08,
+    "y": 134,
+    "w": 100.92,
+    "h": 33
+   },
+   "box": {
+    "x": 425.08,
+    "y": 142,
+    "w": 84.92,
+    "h": 17
+   },
+   "nineSlicePx2x": 0,
+   "style": {
+    "background": "rgba(0, 0, 0, 0)",
+    "backgroundImage": "none",
+    "border": "0px none rgb(159, 203, 184)",
+    "radius": "0px",
+    "shadow": "none",
+    "opacity": "1",
+    "transform": "none",
+    "font": "Noto Sans KR",
+    "fontSize": "12px",
+    "fontWeight": "400",
+    "color": "rgb(159, 203, 184)",
+    "letterSpacing": "normal",
+    "mixBlendMode": "normal",
+    "filter": "none",
+    "lineHeight": "normal",
+    "textAlign": "start",
+    "textShadow": "none"
+   },
+   "pseudoInBackground": []
+  },
+  {
+   "order": 5,
+   "file": "005_2_btn_배경.png",
+   "kind": "panel",
+   "element": {
+    "tag": "button",
+    "id": "",
+    "class": "btn big",
+    "depth": 2,
+    "elementId": 7,
+    "parentId": 6
+   },
+   "text": "",
+   "image": {
+    "x": 4,
+    "y": 154,
+    "w": 285,
+    "h": 132
+   },
+   "box": {
+    "x": 30,
+    "y": 180,
+    "w": 233,
+    "h": 80
+   },
+   "nineSlicePx2x": 68,
+   "style": {
+    "background": "rgb(255, 90, 60)",
+    "backgroundImage": "none",
+    "border": "0px none rgb(255, 255, 255)",
+    "radius": "8px",
+    "shadow": "color(srgb 0.55 0.194118 0.129412) 0px 6px 0px 0px",
+    "opacity": "1",
+    "transform": "none",
+    "font": "Noto Sans KR",
+    "fontSize": "13.3333px",
+    "fontWeight": "400",
+    "color": "rgb(255, 255, 255)",
+    "letterSpacing": "normal",
+    "mixBlendMode": "normal",
+    "filter": "none",
+    "lineHeight": "normal",
+    "textAlign": "center",
+    "textShadow": "rgba(0, 0, 0, 0.35) 0px 2px 0px"
+   },
+   "pseudoInBackground": [
+    "::before",
+    "::after"
+   ]
+  },
+  {
+   "order": 6,
+   "file": "006_3_b_글자_무작위 상대.png",
+   "kind": "text",
+   "element": {
+    "tag": "b",
+    "id": "",
+    "class": "",
+    "depth": 3,
+    "elementId": 8,
+    "parentId": 7
+   },
+   "text": "무작위 상대",
+   "image": {
+    "x": 79.94,
+    "y": 188,
+    "w": 133.12,
+    "h": 51
+   },
+   "box": {
+    "x": 87.94,
+    "y": 196,
+    "w": 117.12,
+    "h": 35
+   },
+   "nineSlicePx2x": 0,
+   "style": {
+    "background": "rgba(0, 0, 0, 0)",
+    "backgroundImage": "none",
+    "border": "0px none rgb(255, 255, 255)",
+    "radius": "0px",
+    "shadow": "none",
+    "opacity": "1",
+    "transform": "none",
+    "font": "Noto Sans KR",
+    "fontSize": "24px",
+    "fontWeight": "900",
+    "color": "rgb(255, 255, 255)",
+    "letterSpacing": "normal",
+    "mixBlendMode": "normal",
+    "filter": "none",
+    "lineHeight": "normal",
+    "textAlign": "center",
+    "textShadow": "rgba(0, 0, 0, 0.35) 0px 2px 0px"
+   },
+   "pseudoInBackground": []
+  },
+  {
+   "order": 7,
+   "file": "007_3_small_글자_RANDOM.png",
+   "kind": "text",
+   "element": {
+    "tag": "small",
+    "id": "",
+    "class": "",
+    "depth": 3,
+    "elementId": 9,
+    "parentId": 7
+   },
+   "text": "RANDOM",
+   "image": {
+    "x": 112.94,
+    "y": 223,
+    "w": 67.11,
+    "h": 29
+   },
+   "box": {
+    "x": 120.94,
+    "y": 231,
+    "w": 51.11,
+    "h": 13
+   },
+   "nineSlicePx2x": 0,
+   "style": {
+    "background": "rgba(0, 0, 0, 0)",
+    "backgroundImage": "none",
+    "border": "0px none rgb(255, 255, 255)",
+    "radius": "0px",
+    "shadow": "none",
+    "opacity": "0.95",
+    "transform": "none",
+    "font": "Silkscreen",
+    "fontSize": "10px",
+    "fontWeight": "400",
+    "color": "rgb(255, 255, 255)",
+    "letterSpacing": "0.6px",
+    "mixBlendMode": "normal",
+    "filter": "none",
+    "lineHeight": "normal",
+    "textAlign": "center",
+    "textShadow": "rgba(0, 0, 0, 0.35) 0px 2px 0px"
+   },
+   "pseudoInBackground": []
+  },
+  {
+   "order": 8,
+   "file": "008_2_btn_배경.png",
+   "kind": "panel",
+   "element": {
+    "tag": "button",
+    "id": "",
+    "class": "btn big",
+    "depth": 2,
+    "elementId": 10,
+    "parentId": 6
+   },
+   "text": "",
+   "image": {
+    "x": 251,
+    "y": 154,
+    "w": 285,
+    "h": 132
+   },
+   "box": {
+    "x": 277,
+    "y": 180,
+    "w": 233,
+    "h": 80
+   },
+   "nineSlicePx2x": 68,
+   "style": {
+    "background": "rgb(42, 107, 189)",
+    "backgroundImage": "none",
+    "border": "0px none rgb(255, 255, 255)",
+    "radius": "8px",
+    "shadow": "color(srgb 0.0905882 0.230784 0.407647) 0px 6px 0px 0px",
+    "opacity": "1",
+    "transform": "none",
+    "font": "Noto Sans KR",
+    "fontSize": "13.3333px",
+    "fontWeight": "400",
+    "color": "rgb(255, 255, 255)",
+    "letterSpacing": "normal",
+    "mixBlendMode": "normal",
+    "filter": "none",
+    "lineHeight": "normal",
+    "textAlign": "center",
+    "textShadow": "rgba(0, 0, 0, 0.35) 0px 2px 0px"
+   },
+   "pseudoInBackground": [
+    "::before",
+    "::after"
+   ]
+  },
+  {
+   "order": 9,
+   "file": "009_3_b_글자_친구와 경기.png",
+   "kind": "text",
+   "element": {
+    "tag": "b",
+    "id": "",
+    "class": "",
+    "depth": 3,
+    "elementId": 11,
+    "parentId": 10
+   },
+   "text": "친구와 경기",
+   "image": {
+    "x": 326.94,
+    "y": 188,
+    "w": 133.12,
+    "h": 51
+   },
+   "box": {
+    "x": 334.94,
+    "y": 196,
+    "w": 117.12,
+    "h": 35
+   },
+   "nineSlicePx2x": 0,
+   "style": {
+    "background": "rgba(0, 0, 0, 0)",
+    "backgroundImage": "none",
+    "border": "0px none rgb(255, 255, 255)",
+    "radius": "0px",
+    "shadow": "none",
+    "opacity": "1",
+    "transform": "none",
+    "font": "Noto Sans KR",
+    "fontSize": "24px",
+    "fontWeight": "900",
+    "color": "rgb(255, 255, 255)",
+    "letterSpacing": "normal",
+    "mixBlendMode": "normal",
+    "filter": "none",
+    "lineHeight": "normal",
+    "textAlign": "center",
+    "textShadow": "rgba(0, 0, 0, 0.35) 0px 2px 0px"
+   },
+   "pseudoInBackground": []
+  },
+  {
+   "order": 10,
+   "file": "010_3_small_글자_FRIEND.png",
+   "kind": "text",
+   "element": {
+    "tag": "small",
+    "id": "",
+    "class": "",
+    "depth": 3,
+    "elementId": 12,
+    "parentId": 10
+   },
+   "text": "FRIEND",
+   "image": {
+    "x": 363.69,
+    "y": 223,
+    "w": 59.61,
+    "h": 29
+   },
+   "box": {
+    "x": 371.69,
+    "y": 231,
+    "w": 43.61,
+    "h": 13
+   },
+   "nineSlicePx2x": 0,
+   "style": {
+    "background": "rgba(0, 0, 0, 0)",
+    "backgroundImage": "none",
+    "border": "0px none rgb(255, 255, 255)",
+    "radius": "0px",
+    "shadow": "none",
+    "opacity": "0.95",
+    "transform": "none",
+    "font": "Silkscreen",
+    "fontSize": "10px",
+    "fontWeight": "400",
+    "color": "rgb(255, 255, 255)",
+    "letterSpacing": "0.6px",
+    "mixBlendMode": "normal",
+    "filter": "none",
+    "lineHeight": "normal",
+    "textAlign": "center",
+    "textShadow": "rgba(0, 0, 0, 0.35) 0px 2px 0px"
+   },
+   "pseudoInBackground": []
+  }
+ ]
+}

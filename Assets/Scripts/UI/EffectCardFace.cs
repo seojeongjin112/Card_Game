@@ -5,11 +5,26 @@ using UnityEngine.UI;
 
 namespace Poker_Card
 {
-    // 프로토타입의 효과 카드(프레임, 문양·숫자, 등급 글자, 이름, 분류, 아이콘, 설명, 하단 문구)를 같은 구조로 그리는 카드 얼굴.
-    // 디자인 에셋이 없어서 아이콘은 분류 색의 마름모와 글자로 대신한다. 구조를 코드가 만들어서 씬에는 빈 오브젝트만 있으면 된다.
+    // 프로토타입의 효과 카드 얼굴. 디자인 에셋(RuneUI/효과카드52)이 있으면 그 그림을 쌓아 쓰고,
+    // 없는 카드만 코드로 그린 얼굴(프레임, 문양·숫자, 등급 글자, 이름, 분류, 아이콘, 설명, 하단 문구)로 대신한다.
     public class EffectCardFace : MonoBehaviour
     {
         private const string SuitGlyphs = "♠♥♦♣";
+        private const string ArtFolder = "효과카드52/";
+        private static readonly string[] SuitFolderNames = { "스페이드", "하트", "다이아", "클로버" };
+
+        // 에셋 하단 문구는 프로토타입 초기판의 "쿨타임 N턴"이라 지금 규칙과 다르다. 그 글자 겹만 숨기고 우리 문구로 덮는다.
+        [SerializeField] private float _artFooterFontSize = 14.448f;
+        [SerializeField] private Color _artFooterColor = new Color(0.067f, 0.067f, 0.067f, 1f);
+
+        private Font _font;
+        private RectTransform _codeRoot;
+        private RectTransform _artHolder;
+        private RuneUiKit.Part _artPart;
+        private string _artPath;
+        private Text _artFooterText;
+        private RectTransform _artFooterBackground;
+        private float _artFooterPadding;
 
         private Text _suitText;
         private Text _rankText;
@@ -54,31 +69,36 @@ namespace Poker_Card
 
         private void Build(Font font, Vector2 size)
         {
+            _font = font;
             var root = Rect;
             root.anchorMin = root.anchorMax = root.pivot = new Vector2(0.5f, 0.5f);
             root.sizeDelta = size;
 
+            _artHolder = AddContainer("Art", root, size);
+            _codeRoot = AddContainer("Code", root, size);
+            var codeRoot = _codeRoot;
+
             float h = size.y;
             float w = size.x;
-            _border = AddImage("Border", root, Vector2.zero, size, new Color(0.1f, 0.12f, 0.12f, 1f));
+            _border = AddImage("Border", codeRoot, Vector2.zero, size, new Color(0.1f, 0.12f, 0.12f, 1f));
             float inset = h * 0.022f;
-            _paper = AddImage("Paper", root, Vector2.zero, size - new Vector2(inset * 2f, inset * 2f), new Color(0.97f, 0.94f, 0.86f, 1f));
+            _paper = AddImage("Paper", codeRoot, Vector2.zero, size - new Vector2(inset * 2f, inset * 2f), new Color(0.97f, 0.94f, 0.86f, 1f));
 
-            _suitText = AddText("Suit", root, font, new Vector2(-w * 0.34f, h * 0.38f), new Vector2(w * 0.2f, h * 0.12f), Mathf.RoundToInt(h * 0.1f), TextAnchor.MiddleCenter, FontStyle.Bold);
-            _rankText = AddText("Rank", root, font, new Vector2(-w * 0.14f, h * 0.38f), new Vector2(w * 0.24f, h * 0.14f), Mathf.RoundToInt(h * 0.13f), TextAnchor.MiddleLeft, FontStyle.Bold);
-            _gradeText = AddText("Grade", root, font, new Vector2(w * 0.3f, h * 0.38f), new Vector2(w * 0.3f, h * 0.16f), Mathf.RoundToInt(h * 0.14f), TextAnchor.MiddleRight, FontStyle.Bold);
-            _nameText = AddText("Name", root, font, new Vector2(0f, h * 0.22f), new Vector2(w * 0.86f, h * 0.12f), Mathf.RoundToInt(h * 0.1f), TextAnchor.MiddleLeft, FontStyle.Bold);
-            _typeText = AddText("Type", root, font, new Vector2(0f, h * 0.13f), new Vector2(w * 0.86f, h * 0.06f), Mathf.RoundToInt(h * 0.048f), TextAnchor.MiddleLeft, FontStyle.Normal);
+            _suitText = AddText("Suit", codeRoot, font, new Vector2(-w * 0.34f, h * 0.38f), new Vector2(w * 0.2f, h * 0.12f), Mathf.RoundToInt(h * 0.1f), TextAnchor.MiddleCenter, FontStyle.Bold);
+            _rankText = AddText("Rank", codeRoot, font, new Vector2(-w * 0.14f, h * 0.38f), new Vector2(w * 0.24f, h * 0.14f), Mathf.RoundToInt(h * 0.13f), TextAnchor.MiddleLeft, FontStyle.Bold);
+            _gradeText = AddText("Grade", codeRoot, font, new Vector2(w * 0.3f, h * 0.38f), new Vector2(w * 0.3f, h * 0.16f), Mathf.RoundToInt(h * 0.14f), TextAnchor.MiddleRight, FontStyle.Bold);
+            _nameText = AddText("Name", codeRoot, font, new Vector2(0f, h * 0.22f), new Vector2(w * 0.86f, h * 0.12f), Mathf.RoundToInt(h * 0.1f), TextAnchor.MiddleLeft, FontStyle.Bold);
+            _typeText = AddText("Type", codeRoot, font, new Vector2(0f, h * 0.13f), new Vector2(w * 0.86f, h * 0.06f), Mathf.RoundToInt(h * 0.048f), TextAnchor.MiddleLeft, FontStyle.Normal);
 
             // 아이콘 자리: 분류 색 마름모와 분류 첫 글자
-            _iconImage = AddImage("Icon", root, new Vector2(0f, -h * 0.02f), new Vector2(h * 0.17f, h * 0.17f), Color.gray);
+            _iconImage = AddImage("Icon", codeRoot, new Vector2(0f, -h * 0.02f), new Vector2(h * 0.17f, h * 0.17f), Color.gray);
             _iconImage.rectTransform.localRotation = Quaternion.Euler(0f, 0f, 45f);
-            _iconText = AddText("IconLetter", root, font, new Vector2(0f, -h * 0.02f), new Vector2(h * 0.2f, h * 0.2f), Mathf.RoundToInt(h * 0.09f), TextAnchor.MiddleCenter, FontStyle.Bold);
+            _iconText = AddText("IconLetter", codeRoot, font, new Vector2(0f, -h * 0.02f), new Vector2(h * 0.2f, h * 0.2f), Mathf.RoundToInt(h * 0.09f), TextAnchor.MiddleCenter, FontStyle.Bold);
             _iconText.color = Color.white;
 
-            AddImage("DescriptionBox", root, new Vector2(0f, -h * 0.25f), new Vector2(w * 0.86f, h * 0.2f), new Color(0.85f, 0.84f, 0.8f, 1f));
-            _descriptionText = AddText("Description", root, font, new Vector2(0f, -h * 0.25f), new Vector2(w * 0.8f, h * 0.19f), Mathf.RoundToInt(h * 0.046f), TextAnchor.MiddleLeft, FontStyle.Normal);
-            _footerText = AddText("Footer", root, font, new Vector2(0f, -h * 0.4f), new Vector2(w * 0.86f, h * 0.06f), Mathf.RoundToInt(h * 0.048f), TextAnchor.MiddleLeft, FontStyle.Bold);
+            AddImage("DescriptionBox", codeRoot, new Vector2(0f, -h * 0.25f), new Vector2(w * 0.86f, h * 0.2f), new Color(0.85f, 0.84f, 0.8f, 1f));
+            _descriptionText = AddText("Description", codeRoot, font, new Vector2(0f, -h * 0.25f), new Vector2(w * 0.8f, h * 0.19f), Mathf.RoundToInt(h * 0.046f), TextAnchor.MiddleLeft, FontStyle.Normal);
+            _footerText = AddText("Footer", codeRoot, font, new Vector2(0f, -h * 0.4f), new Vector2(w * 0.86f, h * 0.06f), Mathf.RoundToInt(h * 0.048f), TextAnchor.MiddleLeft, FontStyle.Bold);
 
             // 홀로 효과는 맨 위에 덮는다. 카드 종이 모양 밖으로 번지지 않도록 마스크 안에서만 띠가 움직인다.
             var holoMask = AddImage("Holo", root, Vector2.zero, size - new Vector2(inset * 2f, inset * 2f), Color.clear);
@@ -247,6 +267,152 @@ namespace Poker_Card
             _descriptionText.color = new Color(0.2f, 0.2f, 0.2f, 1f);
             _footerText.text = footer;
             _footerText.color = new Color(0.25f, 0.25f, 0.25f, 1f);
+
+            bool hasArt = ShowArt(card);
+            _codeRoot.gameObject.SetActive(!hasArt);
+            if (hasArt)
+            {
+                SetArtFooter(footer);
+            }
+        }
+
+        // 그림 카드는 Show가 같은 카드로 여러 번 불려도 다시 쌓지 않는다.
+        private bool ShowArt(EffectCardData card)
+        {
+            string path = GetArtPath(card);
+            if (path == _artPath)
+            {
+                return _artPart != null;
+            }
+
+            _artPath = path;
+            if (_artPart != null)
+            {
+                Destroy(_artPart.Root.gameObject);
+                _artPart = null;
+            }
+
+            if (!RuneUiKit.Exists(path))
+            {
+                return false;
+            }
+
+            _artPart = RuneUiKit.Build(path, _artHolder);
+            float scale = Rect.sizeDelta.x / _artPart.Size.x;
+            _artPart.Root.localScale = new Vector3(scale, scale, 1f);
+
+            // 굳은 홀로 겹은 color-dodge 합성이라 uGUI에서 그대로 보이지 않는다. 움직이는 코드 홀로를 대신 쓴다.
+            foreach (var layer in _artPart.FindAll("holo"))
+            {
+                layer.Image.gameObject.SetActive(false);
+            }
+
+            BuildArtFooter();
+            return true;
+        }
+
+        // 하단 문구는 마지막 span 글자 겹이다(이름도 span이라 마지막 것을 고른다). 바로 앞의 span 배경이 그 글자의 알약 모양 바탕이다.
+        private void BuildArtFooter()
+        {
+            _artFooterText = null;
+            _artFooterBackground = null;
+            RuneUiKit.Layer footerLayer = null;
+            RuneUiKit.Layer backgroundLayer = null;
+            RuneUiKit.Layer previous = null;
+            foreach (var layer in _artPart.Layers)
+            {
+                if (layer.CssClass == string.Empty && layer.File.Contains("_span_글자_"))
+                {
+                    footerLayer = layer;
+                    backgroundLayer = previous != null && previous.File.Contains("_span_배경") ? previous : null;
+                }
+
+                previous = layer;
+            }
+
+            if (footerLayer == null)
+            {
+                return;
+            }
+
+            footerLayer.Image.gameObject.SetActive(false);
+            var go = new GameObject("Footer", typeof(RectTransform));
+            go.layer = _artPart.Root.gameObject.layer;
+            go.transform.SetParent(_artPart.Root, false);
+            var rect = (RectTransform)go.transform;
+            rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(0f, 1f);
+            rect.anchoredPosition = new Vector2(footerLayer.Box.x, -footerLayer.Box.y);
+            rect.sizeDelta = new Vector2(_artPart.Size.x, footerLayer.Box.height);
+            _artFooterText = go.AddComponent<Text>();
+            _artFooterText.font = _font;
+            _artFooterText.fontSize = Mathf.RoundToInt(_artFooterFontSize * RuneUiKit.Scale);
+            _artFooterText.fontStyle = FontStyle.Bold;
+            _artFooterText.alignment = TextAnchor.MiddleLeft;
+            _artFooterText.horizontalOverflow = HorizontalWrapMode.Overflow;
+            _artFooterText.verticalOverflow = VerticalWrapMode.Overflow;
+            _artFooterText.color = _artFooterColor;
+            _artFooterText.raycastTarget = false;
+
+            if (backgroundLayer != null)
+            {
+                _artFooterBackground = backgroundLayer.Image.rectTransform;
+                _artFooterPadding = _artFooterBackground.sizeDelta.x - footerLayer.Box.width;
+            }
+        }
+
+        private void SetArtFooter(string footer)
+        {
+            if (_artFooterText == null)
+            {
+                return;
+            }
+
+            _artFooterText.text = footer;
+            if (_artFooterBackground != null)
+            {
+                // 손패처럼 상태를 태그로 따로 보여 주는 곳은 문구를 비워 보내므로 빈 바탕도 숨긴다.
+                _artFooterBackground.gameObject.SetActive(!string.IsNullOrEmpty(footer));
+                var size = _artFooterBackground.sizeDelta;
+                _artFooterBackground.sizeDelta = new Vector2(_artFooterText.preferredWidth + _artFooterPadding, size.y);
+            }
+        }
+
+        // 효과카드52 에셋 한 장의 무대 크기(200x272를 무대 배율로 늘린 값). 슬롯이 이 크기를 기준으로 줄여 쓴다.
+        public static Vector2 ArtSize => new Vector2(200f, 272f) * RuneUiKit.Scale;
+
+        // 그림 카드 전체를 한 색으로 곱한다. 쓸 수 없는 카드를 어둡게, 강조 밖 카드를 흐리게 보이게 할 때 쓴다.
+        public void SetTint(Color tint)
+        {
+            if (_artPart == null)
+            {
+                return;
+            }
+
+            foreach (var layer in _artPart.Layers)
+            {
+                layer.Image.color = tint;
+            }
+
+            if (_artFooterText != null)
+            {
+                _artFooterText.color = _artFooterColor * tint;
+            }
+        }
+
+        public static string GetArtPath(EffectCardData card)
+        {
+            return ArtFolder + SuitFolderNames[(int)card.Suit] + "_" + GetRankText(card.Rank) + "_" + card.DisplayName;
+        }
+
+        private static RectTransform AddContainer(string name, RectTransform parent, Vector2 size)
+        {
+            var go = new GameObject(name, typeof(RectTransform));
+            go.layer = parent.gameObject.layer;
+            go.transform.SetParent(parent, false);
+            var rect = (RectTransform)go.transform;
+            rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(0.5f, 0.5f);
+            rect.sizeDelta = size;
+            return rect;
         }
 
         private static string GetRankText(Rank rank)

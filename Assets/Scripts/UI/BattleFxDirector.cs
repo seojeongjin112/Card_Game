@@ -104,6 +104,7 @@ namespace Poker_Card
         [SerializeField] private RectTransform _enemyHud;
         [SerializeField] private RectTransform _playerBar;
         [SerializeField] private RectTransform _enemyBar;
+        [SerializeField] private BattleHudSkin _hudSkin = new BattleHudSkin();
         [SerializeField] private RectTransform _eventBox;
 
         [Header("라운드 배너")]
@@ -574,6 +575,10 @@ namespace Poker_Card
         // 씬에 오브젝트를 더하지 않고 기존 HUD에 흔들림을 걸고, 비네트 두 장은 효과 레이어 맨 아래에 코드로 만든다.
         private void BuildHudReactions()
         {
+            // 피격 반응이 HUD 색을 기억하기 전에 그림을 먼저 입힌다.
+            _hudSkin.Apply(_playerHud, _playerBar, true);
+            _hudSkin.Apply(_enemyHud, _enemyBar, false);
+
             var settings = new UiFxHudHit.Settings();
             _playerHudHit = new UiFxHudHit(_playerHud, _playerBar, settings);
             _enemyHudHit = new UiFxHudHit(_enemyHud, _enemyBar, settings);

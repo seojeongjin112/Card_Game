@@ -1,0 +1,676 @@
+{
+ "component": "손패_숫자카드",
+ "state": "리롤표시",
+ "pixelScale": 2,
+ "size": {
+  "w": 102.88,
+  "h": 138.84
+ },
+ "preview": "_원본_합친모습.png",
+ "previewOffset": {
+  "x": -28.0,
+  "y": -28.0
+ },
+ "layers": [
+  {
+   "order": 1,
+   "file": "001_0_pc_배경.png",
+   "kind": "panel",
+   "element": {
+    "tag": "div",
+    "id": "",
+    "class": "pc red rr can",
+    "depth": 0,
+    "elementId": 1,
+    "parentId": 0
+   },
+   "text": "",
+   "image": {
+    "x": -26.0,
+    "y": -26.0,
+    "w": 154.88,
+    "h": 190.84
+   },
+   "box": {
+    "x": 0,
+    "y": 0,
+    "w": 102.88,
+    "h": 138.84
+   },
+   "nineSlicePx2x": 72,
+   "style": {
+    "background": "rgb(255, 242, 176)",
+    "backgroundImage": "none",
+    "border": "2px solid rgb(17, 17, 17)",
+    "radius": "10px",
+    "shadow": "rgb(230, 163, 60) 4px 4px 0px 0px",
+    "opacity": "1",
+    "transform": "matrix(0.99863, -0.052336, 0.052336, 0.99863, 0, -6)",
+    "font": "Noto Sans KR",
+    "fontSize": "16px",
+    "fontWeight": "900",
+    "color": "rgb(232, 38, 44)",
+    "letterSpacing": "normal",
+    "mixBlendMode": "normal",
+    "filter": "none",
+    "lineHeight": "normal",
+    "textAlign": "start",
+    "textShadow": "none"
+   },
+   "pseudoInBackground": [
+    "::after"
+   ]
+  },
+  {
+   "order": 2,
+   "file": "002_2_b_글자_9.png",
+   "kind": "text",
+   "element": {
+    "tag": "b",
+    "id": "",
+    "class": "",
+    "depth": 2,
+    "elementId": 3,
+    "parentId": 2
+   },
+   "text": "9",
+   "image": {
+    "x": -1.75,
+    "y": -1.32,
+    "w": 28.91,
+    "h": 40.58
+   },
+   "box": {
+    "x": 6.46,
+    "y": 10.68,
+    "w": 12.52,
+    "h": 17.18
+   },
+   "nineSlicePx2x": 0,
+   "style": {
+    "background": "rgba(0, 0, 0, 0)",
+    "backgroundImage": "none",
+    "border": "0px none rgb(232, 38, 44)",
+    "radius": "0px",
+    "shadow": "none",
+    "opacity": "1",
+    "transform": "none",
+    "font": "Libre Baskerville",
+    "fontSize": "19.32px",
+    "fontWeight": "700",
+    "color": "rgb(232, 38, 44)",
+    "letterSpacing": "-1.3524px",
+    "mixBlendMode": "normal",
+    "filter": "none",
+    "lineHeight": "16.6152px",
+    "textAlign": "start",
+    "textShadow": "none"
+   },
+   "pseudoInBackground": []
+  },
+  {
+   "order": 3,
+   "file": "003_2_svg_그래픽.png",
+   "kind": "image",
+   "element": {
+    "tag": "svg",
+    "id": "",
+    "class": "",
+    "depth": 2,
+    "elementId": 4,
+    "parentId": 2
+   },
+   "text": "",
+   "image": {
+    "x": 3.69,
+    "y": 24.17,
+    "w": 19.59,
+    "h": 19.59
+   },
+   "box": {
+    "x": 7.69,
+    "y": 28.17,
+    "w": 11.59,
+    "h": 11.59
+   },
+   "nineSlicePx2x": 0,
+   "style": {
+    "background": "rgba(0, 0, 0, 0)",
+    "backgroundImage": "none",
+    "border": "0px none rgb(232, 38, 44)",
+    "radius": "0px",
+    "shadow": "none",
+    "opacity": "1",
+    "transform": "none",
+    "font": "Libre Baskerville",
+    "fontSize": "19.32px",
+    "fontWeight": "700",
+    "color": "rgb(232, 38, 44)",
+    "letterSpacing": "-1.3524px",
+    "mixBlendMode": "normal",
+    "filter": "none",
+    "lineHeight": "16.6152px",
+    "textAlign": "start",
+    "textShadow": "none"
+   },
+   "pseudoInBackground": []
+  },
+  {
+   "order": 4,
+   "file": "004_2_pip_그래픽.png",
+   "kind": "image",
+   "element": {
+    "tag": "svg",
+    "id": "",
+    "class": "pip",
+    "depth": 2,
+    "elementId": 6,
+    "parentId": 5
+   },
+   "text": "",
+   "image": {
+    "x": 21.5,
+    "y": 17.77,
+    "w": 24.42,
+    "h": 24.42
+   },
+   "box": {
+    "x": 25.5,
+    "y": 21.77,
+    "w": 16.42,
+    "h": 16.42
+   },
+   "nineSlicePx2x": 0,
+   "style": {
+    "background": "rgba(0, 0, 0, 0)",
+    "backgroundImage": "none",
+    "border": "0px none rgb(232, 38, 44)",
+    "radius": "0px",
+    "shadow": "none",
+    "opacity": "1",
+    "transform": "matrix(1, 0, 0, 1, -7.8125, -7.8125)",
+    "font": "Noto Sans KR",
+    "fontSize": "16px",
+    "fontWeight": "900",
+    "color": "rgb(232, 38, 44)",
+    "letterSpacing": "normal",
+    "mixBlendMode": "normal",
+    "filter": "none",
+    "lineHeight": "normal",
+    "textAlign": "start",
+    "textShadow": "none"
+   },
+   "pseudoInBackground": []
+  },
+  {
+   "order": 5,
+   "file": "005_2_pip_그래픽.png",
+   "kind": "image",
+   "element": {
+    "tag": "svg",
+    "id": "",
+    "class": "pip",
+    "depth": 2,
+    "elementId": 7,
+    "parentId": 5
+   },
+   "text": "",
+   "image": {
+    "x": 52.72,
+    "y": 16.13,
+    "w": 24.42,
+    "h": 24.42
+   },
+   "box": {
+    "x": 56.72,
+    "y": 20.13,
+    "w": 16.42,
+    "h": 16.42
+   },
+   "nineSlicePx2x": 0,
+   "style": {
+    "background": "rgba(0, 0, 0, 0)",
+    "backgroundImage": "none",
+    "border": "0px none rgb(232, 38, 44)",
+    "radius": "0px",
+    "shadow": "none",
+    "opacity": "1",
+    "transform": "matrix(1, 0, 0, 1, -7.8125, -7.8125)",
+    "font": "Noto Sans KR",
+    "fontSize": "16px",
+    "fontWeight": "900",
+    "color": "rgb(232, 38, 44)",
+    "letterSpacing": "normal",
+    "mixBlendMode": "normal",
+    "filter": "none",
+    "lineHeight": "normal",
+    "textAlign": "start",
+    "textShadow": "none"
+   },
+   "pseudoInBackground": []
+  },
+  {
+   "order": 6,
+   "file": "006_2_pip_그래픽.png",
+   "kind": "image",
+   "element": {
+    "tag": "svg",
+    "id": "",
+    "class": "pip",
+    "depth": 2,
+    "elementId": 8,
+    "parentId": 5
+   },
+   "text": "",
+   "image": {
+    "x": 22.9,
+    "y": 44.39,
+    "w": 24.42,
+    "h": 24.42
+   },
+   "box": {
+    "x": 26.9,
+    "y": 48.39,
+    "w": 16.42,
+    "h": 16.42
+   },
+   "nineSlicePx2x": 0,
+   "style": {
+    "background": "rgba(0, 0, 0, 0)",
+    "backgroundImage": "none",
+    "border": "0px none rgb(232, 38, 44)",
+    "radius": "0px",
+    "shadow": "none",
+    "opacity": "1",
+    "transform": "matrix(1, 0, 0, 1, -7.8125, -7.8125)",
+    "font": "Noto Sans KR",
+    "fontSize": "16px",
+    "fontWeight": "900",
+    "color": "rgb(232, 38, 44)",
+    "letterSpacing": "normal",
+    "mixBlendMode": "normal",
+    "filter": "none",
+    "lineHeight": "normal",
+    "textAlign": "start",
+    "textShadow": "none"
+   },
+   "pseudoInBackground": []
+  },
+  {
+   "order": 7,
+   "file": "007_2_pip_그래픽.png",
+   "kind": "image",
+   "element": {
+    "tag": "svg",
+    "id": "",
+    "class": "pip",
+    "depth": 2,
+    "elementId": 9,
+    "parentId": 5
+   },
+   "text": "",
+   "image": {
+    "x": 54.12,
+    "y": 42.75,
+    "w": 24.42,
+    "h": 24.42
+   },
+   "box": {
+    "x": 58.12,
+    "y": 46.75,
+    "w": 16.42,
+    "h": 16.42
+   },
+   "nineSlicePx2x": 0,
+   "style": {
+    "background": "rgba(0, 0, 0, 0)",
+    "backgroundImage": "none",
+    "border": "0px none rgb(232, 38, 44)",
+    "radius": "0px",
+    "shadow": "none",
+    "opacity": "1",
+    "transform": "matrix(1, 0, 0, 1, -7.8125, -7.8125)",
+    "font": "Noto Sans KR",
+    "fontSize": "16px",
+    "fontWeight": "900",
+    "color": "rgb(232, 38, 44)",
+    "letterSpacing": "normal",
+    "mixBlendMode": "normal",
+    "filter": "none",
+    "lineHeight": "normal",
+    "textAlign": "start",
+    "textShadow": "none"
+   },
+   "pseudoInBackground": []
+  },
+  {
+   "order": 8,
+   "file": "008_2_pip_그래픽.png",
+   "kind": "image",
+   "element": {
+    "tag": "svg",
+    "id": "",
+    "class": "pip flip",
+    "depth": 2,
+    "elementId": 10,
+    "parentId": 5
+   },
+   "text": "",
+   "image": {
+    "x": 24.32,
+    "y": 71.65,
+    "w": 24.42,
+    "h": 24.42
+   },
+   "box": {
+    "x": 28.32,
+    "y": 75.65,
+    "w": 16.42,
+    "h": 16.42
+   },
+   "nineSlicePx2x": 0,
+   "style": {
+    "background": "rgba(0, 0, 0, 0)",
+    "backgroundImage": "none",
+    "border": "0px none rgb(232, 38, 44)",
+    "radius": "0px",
+    "shadow": "none",
+    "opacity": "1",
+    "transform": "matrix(-1, 0, 0, -1, -7.8125, -7.8125)",
+    "font": "Noto Sans KR",
+    "fontSize": "16px",
+    "fontWeight": "900",
+    "color": "rgb(232, 38, 44)",
+    "letterSpacing": "normal",
+    "mixBlendMode": "normal",
+    "filter": "none",
+    "lineHeight": "normal",
+    "textAlign": "start",
+    "textShadow": "none"
+   },
+   "pseudoInBackground": []
+  },
+  {
+   "order": 9,
+   "file": "009_2_pip_그래픽.png",
+   "kind": "image",
+   "element": {
+    "tag": "svg",
+    "id": "",
+    "class": "pip flip",
+    "depth": 2,
+    "elementId": 11,
+    "parentId": 5
+   },
+   "text": "",
+   "image": {
+    "x": 55.55,
+    "y": 70.01,
+    "w": 24.42,
+    "h": 24.42
+   },
+   "box": {
+    "x": 59.55,
+    "y": 74.01,
+    "w": 16.42,
+    "h": 16.42
+   },
+   "nineSlicePx2x": 0,
+   "style": {
+    "background": "rgba(0, 0, 0, 0)",
+    "backgroundImage": "none",
+    "border": "0px none rgb(232, 38, 44)",
+    "radius": "0px",
+    "shadow": "none",
+    "opacity": "1",
+    "transform": "matrix(-1, 0, 0, -1, -7.8125, -7.8125)",
+    "font": "Noto Sans KR",
+    "fontSize": "16px",
+    "fontWeight": "900",
+    "color": "rgb(232, 38, 44)",
+    "letterSpacing": "normal",
+    "mixBlendMode": "normal",
+    "filter": "none",
+    "lineHeight": "normal",
+    "textAlign": "start",
+    "textShadow": "none"
+   },
+   "pseudoInBackground": []
+  },
+  {
+   "order": 10,
+   "file": "010_2_pip_그래픽.png",
+   "kind": "image",
+   "element": {
+    "tag": "svg",
+    "id": "",
+    "class": "pip flip",
+    "depth": 2,
+    "elementId": 12,
+    "parentId": 5
+   },
+   "text": "",
+   "image": {
+    "x": 25.72,
+    "y": 98.27,
+    "w": 24.42,
+    "h": 24.42
+   },
+   "box": {
+    "x": 29.72,
+    "y": 102.27,
+    "w": 16.42,
+    "h": 16.42
+   },
+   "nineSlicePx2x": 0,
+   "style": {
+    "background": "rgba(0, 0, 0, 0)",
+    "backgroundImage": "none",
+    "border": "0px none rgb(232, 38, 44)",
+    "radius": "0px",
+    "shadow": "none",
+    "opacity": "1",
+    "transform": "matrix(-1, 0, 0, -1, -7.8125, -7.8125)",
+    "font": "Noto Sans KR",
+    "fontSize": "16px",
+    "fontWeight": "900",
+    "color": "rgb(232, 38, 44)",
+    "letterSpacing": "normal",
+    "mixBlendMode": "normal",
+    "filter": "none",
+    "lineHeight": "normal",
+    "textAlign": "start",
+    "textShadow": "none"
+   },
+   "pseudoInBackground": []
+  },
+  {
+   "order": 11,
+   "file": "011_2_pip_그래픽.png",
+   "kind": "image",
+   "element": {
+    "tag": "svg",
+    "id": "",
+    "class": "pip flip",
+    "depth": 2,
+    "elementId": 13,
+    "parentId": 5
+   },
+   "text": "",
+   "image": {
+    "x": 56.94,
+    "y": 96.63,
+    "w": 24.42,
+    "h": 24.42
+   },
+   "box": {
+    "x": 60.94,
+    "y": 100.63,
+    "w": 16.42,
+    "h": 16.42
+   },
+   "nineSlicePx2x": 0,
+   "style": {
+    "background": "rgba(0, 0, 0, 0)",
+    "backgroundImage": "none",
+    "border": "0px none rgb(232, 38, 44)",
+    "radius": "0px",
+    "shadow": "none",
+    "opacity": "1",
+    "transform": "matrix(-1, 0, 0, -1, -7.8125, -7.8125)",
+    "font": "Noto Sans KR",
+    "fontSize": "16px",
+    "fontWeight": "900",
+    "color": "rgb(232, 38, 44)",
+    "letterSpacing": "normal",
+    "mixBlendMode": "normal",
+    "filter": "none",
+    "lineHeight": "normal",
+    "textAlign": "start",
+    "textShadow": "none"
+   },
+   "pseudoInBackground": []
+  },
+  {
+   "order": 12,
+   "file": "012_2_pip_그래픽.png",
+   "kind": "image",
+   "element": {
+    "tag": "svg",
+    "id": "",
+    "class": "pip",
+    "depth": 2,
+    "elementId": 14,
+    "parentId": 5
+   },
+   "text": "",
+   "image": {
+    "x": 39.23,
+    "y": 57.21,
+    "w": 24.42,
+    "h": 24.42
+   },
+   "box": {
+    "x": 43.23,
+    "y": 61.21,
+    "w": 16.42,
+    "h": 16.42
+   },
+   "nineSlicePx2x": 0,
+   "style": {
+    "background": "rgba(0, 0, 0, 0)",
+    "backgroundImage": "none",
+    "border": "0px none rgb(232, 38, 44)",
+    "radius": "0px",
+    "shadow": "none",
+    "opacity": "1",
+    "transform": "matrix(1, 0, 0, 1, -7.8125, -7.8125)",
+    "font": "Noto Sans KR",
+    "fontSize": "16px",
+    "fontWeight": "900",
+    "color": "rgb(232, 38, 44)",
+    "letterSpacing": "normal",
+    "mixBlendMode": "normal",
+    "filter": "none",
+    "lineHeight": "normal",
+    "textAlign": "start",
+    "textShadow": "none"
+   },
+   "pseudoInBackground": []
+  },
+  {
+   "order": 13,
+   "file": "013_2_b_글자_9.png",
+   "kind": "text",
+   "element": {
+    "tag": "b",
+    "id": "",
+    "class": "",
+    "depth": 2,
+    "elementId": 16,
+    "parentId": 15
+   },
+   "text": "9",
+   "image": {
+    "x": 75.72,
+    "y": 99.58,
+    "w": 28.91,
+    "h": 40.58
+   },
+   "box": {
+    "x": 83.9,
+    "y": 110.98,
+    "w": 12.52,
+    "h": 17.18
+   },
+   "nineSlicePx2x": 0,
+   "style": {
+    "background": "rgba(0, 0, 0, 0)",
+    "backgroundImage": "none",
+    "border": "0px none rgb(232, 38, 44)",
+    "radius": "0px",
+    "shadow": "none",
+    "opacity": "1",
+    "transform": "none",
+    "font": "Libre Baskerville",
+    "fontSize": "19.32px",
+    "fontWeight": "700",
+    "color": "rgb(232, 38, 44)",
+    "letterSpacing": "-1.3524px",
+    "mixBlendMode": "normal",
+    "filter": "none",
+    "lineHeight": "16.6152px",
+    "textAlign": "start",
+    "textShadow": "none"
+   },
+   "pseudoInBackground": []
+  },
+  {
+   "order": 14,
+   "file": "014_2_svg_그래픽.png",
+   "kind": "image",
+   "element": {
+    "tag": "svg",
+    "id": "",
+    "class": "",
+    "depth": 2,
+    "elementId": 17,
+    "parentId": 15
+   },
+   "text": "",
+   "image": {
+    "x": 79.6,
+    "y": 95.08,
+    "w": 19.59,
+    "h": 19.59
+   },
+   "box": {
+    "x": 83.6,
+    "y": 99.08,
+    "w": 11.59,
+    "h": 11.59
+   },
+   "nineSlicePx2x": 0,
+   "style": {
+    "background": "rgba(0, 0, 0, 0)",
+    "backgroundImage": "none",
+    "border": "0px none rgb(232, 38, 44)",
+    "radius": "0px",
+    "shadow": "none",
+    "opacity": "1",
+    "transform": "none",
+    "font": "Libre Baskerville",
+    "fontSize": "19.32px",
+    "fontWeight": "700",
+    "color": "rgb(232, 38, 44)",
+    "letterSpacing": "-1.3524px",
+    "mixBlendMode": "normal",
+    "filter": "none",
+    "lineHeight": "16.6152px",
+    "textAlign": "start",
+    "textShadow": "none"
+   },
+   "pseudoInBackground": []
+  }
+ ]
+}

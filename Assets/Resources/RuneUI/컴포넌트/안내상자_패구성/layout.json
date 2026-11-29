@@ -1,0 +1,777 @@
+{
+ "component": "안내상자_패구성",
+ "state": "기본",
+ "pixelScale": 2,
+ "size": {
+  "w": 876,
+  "h": 252
+ },
+ "preview": "_원본_합친모습.png",
+ "previewOffset": {
+  "x": -28,
+  "y": -28
+ },
+ "layers": [
+  {
+   "order": 1,
+   "file": "001_0_ev_evbox_배경.png",
+   "kind": "panel",
+   "element": {
+    "tag": "div",
+    "id": "ev",
+    "class": "evbox",
+    "depth": 0,
+    "elementId": 1,
+    "parentId": 0
+   },
+   "text": "",
+   "image": {
+    "x": -26,
+    "y": -26,
+    "w": 928,
+    "h": 304
+   },
+   "box": {
+    "x": 0,
+    "y": 0,
+    "w": 876,
+    "h": 252
+   },
+   "nineSlicePx2x": 80,
+   "style": {
+    "background": "rgba(6, 26, 20, 0.92)",
+    "backgroundImage": "none",
+    "border": "4px solid rgb(255, 255, 255)",
+    "radius": "14px",
+    "shadow": "rgba(0, 0, 0, 0.35) 6px 6px 0px 0px",
+    "opacity": "1",
+    "transform": "none",
+    "font": "Noto Sans KR",
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "color": "rgb(244, 241, 232)",
+    "letterSpacing": "normal",
+    "mixBlendMode": "normal",
+    "filter": "none",
+    "lineHeight": "normal",
+    "textAlign": "start",
+    "textShadow": "none"
+   },
+   "pseudoInBackground": []
+  },
+  {
+   "order": 2,
+   "file": "002_2_ev-k_글자_전투 패 구성.png",
+   "kind": "text",
+   "element": {
+    "tag": "div",
+    "id": "",
+    "class": "ev-k",
+    "depth": 2,
+    "elementId": 3,
+    "parentId": 2
+   },
+   "text": "전투 패 구성",
+   "image": {
+    "x": 56.5,
+    "y": 19,
+    "w": 88.25,
+    "h": 36
+   },
+   "box": {
+    "x": 30,
+    "y": 24,
+    "w": 816,
+    "h": 26
+   },
+   "nineSlicePx2x": 0,
+   "style": {
+    "background": "rgba(0, 0, 0, 0)",
+    "backgroundImage": "none",
+    "border": "0px none rgb(244, 241, 232)",
+    "radius": "0px",
+    "shadow": "none",
+    "opacity": "1",
+    "transform": "none",
+    "font": "Noto Sans KR",
+    "fontSize": "14px",
+    "fontWeight": "900",
+    "color": "rgb(244, 241, 232)",
+    "letterSpacing": "normal",
+    "mixBlendMode": "normal",
+    "filter": "none",
+    "lineHeight": "normal",
+    "textAlign": "start",
+    "textShadow": "none"
+   },
+   "pseudoInBackground": []
+  },
+  {
+   "order": 3,
+   "file": "003_3_pix_글자_02.png",
+   "kind": "text",
+   "element": {
+    "tag": "b",
+    "id": "",
+    "class": "pix",
+    "depth": 3,
+    "elementId": 4,
+    "parentId": 3
+   },
+   "text": "02",
+   "image": {
+    "x": 22,
+    "y": 20,
+    "w": 40.5,
+    "h": 34
+   },
+   "box": {
+    "x": 30,
+    "y": 28,
+    "w": 24.5,
+    "h": 18
+   },
+   "nineSlicePx2x": 0,
+   "style": {
+    "background": "rgba(0, 0, 0, 0)",
+    "backgroundImage": "none",
+    "border": "0px none rgb(255, 224, 138)",
+    "radius": "0px",
+    "shadow": "none",
+    "opacity": "1",
+    "transform": "none",
+    "font": "Silkscreen",
+    "fontSize": "14px",
+    "fontWeight": "900",
+    "color": "rgb(255, 224, 138)",
+    "letterSpacing": "normal",
+    "mixBlendMode": "normal",
+    "filter": "none",
+    "lineHeight": "normal",
+    "textAlign": "start",
+    "textShadow": "none"
+   },
+   "pseudoInBackground": []
+  },
+  {
+   "order": 4,
+   "file": "004_3_ev-r_배경.png",
+   "kind": "panel",
+   "element": {
+    "tag": "span",
+    "id": "",
+    "class": "ev-r num",
+    "depth": 3,
+    "elementId": 5,
+    "parentId": 3
+   },
+   "text": "",
+   "image": {
+    "x": 120.75,
+    "y": -2,
+    "w": 146.33,
+    "h": 78
+   },
+   "box": {
+    "x": 146.75,
+    "y": 24,
+    "w": 94.33,
+    "h": 26
+   },
+   "nineSlicePx2x": 62,
+   "style": {
+    "background": "rgb(255, 255, 255)",
+    "backgroundImage": "none",
+    "border": "0px none rgb(17, 17, 17)",
+    "radius": "5px",
+    "shadow": "none",
+    "opacity": "1",
+    "transform": "none",
+    "font": "VT323",
+    "fontSize": "18px",
+    "fontWeight": "900",
+    "color": "rgb(17, 17, 17)",
+    "letterSpacing": "normal",
+    "mixBlendMode": "normal",
+    "filter": "none",
+    "lineHeight": "normal",
+    "textAlign": "start",
+    "textShadow": "none"
+   },
+   "pseudoInBackground": []
+  },
+  {
+   "order": 5,
+   "file": "005_3_ev-r_글자_선택 0   5.png",
+   "kind": "text",
+   "element": {
+    "tag": "span",
+    "id": "",
+    "class": "ev-r num",
+    "depth": 3,
+    "elementId": 5,
+    "parentId": 3
+   },
+   "text": "선택 0 / 5",
+   "image": {
+    "x": 147.75,
+    "y": 23,
+    "w": 92.33,
+    "h": 34
+   },
+   "box": {
+    "x": 146.75,
+    "y": 24,
+    "w": 94.33,
+    "h": 26
+   },
+   "nineSlicePx2x": 0,
+   "style": {
+    "background": "rgb(255, 255, 255)",
+    "backgroundImage": "none",
+    "border": "0px none rgb(17, 17, 17)",
+    "radius": "5px",
+    "shadow": "none",
+    "opacity": "1",
+    "transform": "none",
+    "font": "VT323",
+    "fontSize": "18px",
+    "fontWeight": "900",
+    "color": "rgb(17, 17, 17)",
+    "letterSpacing": "normal",
+    "mixBlendMode": "normal",
+    "filter": "none",
+    "lineHeight": "normal",
+    "textAlign": "start",
+    "textShadow": "none"
+   },
+   "pseudoInBackground": []
+  },
+  {
+   "order": 6,
+   "file": "006_2_h2_글자_공격할 5장을 고르세요.png",
+   "kind": "text",
+   "element": {
+    "tag": "h2",
+    "id": "",
+    "class": "",
+    "depth": 2,
+    "elementId": 6,
+    "parentId": 2
+   },
+   "text": "공격할 5장을 고르세요",
+   "image": {
+    "x": 22,
+    "y": 52,
+    "w": 318.38,
+    "h": 62
+   },
+   "box": {
+    "x": 30,
+    "y": 60,
+    "w": 816,
+    "h": 46
+   },
+   "nineSlicePx2x": 0,
+   "style": {
+    "background": "rgba(0, 0, 0, 0)",
+    "backgroundImage": "none",
+    "border": "0px none rgb(244, 241, 232)",
+    "radius": "0px",
+    "shadow": "none",
+    "opacity": "1",
+    "transform": "none",
+    "font": "Noto Sans KR",
+    "fontSize": "32px",
+    "fontWeight": "900",
+    "color": "rgb(244, 241, 232)",
+    "letterSpacing": "normal",
+    "mixBlendMode": "normal",
+    "filter": "none",
+    "lineHeight": "normal",
+    "textAlign": "start",
+    "textShadow": "rgb(4, 20, 15) 3px 3px 0px"
+   },
+   "pseudoInBackground": []
+  },
+  {
+   "order": 7,
+   "file": "007_2_p_글자_포커 카드 7장 중 5장을 골라 족보를 만드세요. .png",
+   "kind": "text",
+   "element": {
+    "tag": "p",
+    "id": "",
+    "class": "",
+    "depth": 2,
+    "elementId": 7,
+    "parentId": 2
+   },
+   "text": "포커 카드 7장 중 5장을 골라 족보를 만드세요. 액티브 효과 카드도 지금 사용할 수 있습니다.",
+   "image": {
+    "x": 22,
+    "y": 108,
+    "w": 545.05,
+    "h": 36
+   },
+   "box": {
+    "x": 30,
+    "y": 116,
+    "w": 816,
+    "h": 20
+   },
+   "nineSlicePx2x": 0,
+   "style": {
+    "background": "rgba(0, 0, 0, 0)",
+    "backgroundImage": "none",
+    "border": "0px none rgb(207, 230, 220)",
+    "radius": "0px",
+    "shadow": "none",
+    "opacity": "1",
+    "transform": "none",
+    "font": "Noto Sans KR",
+    "fontSize": "14px",
+    "fontWeight": "400",
+    "color": "rgb(207, 230, 220)",
+    "letterSpacing": "normal",
+    "mixBlendMode": "normal",
+    "filter": "none",
+    "lineHeight": "normal",
+    "textAlign": "start",
+    "textShadow": "none"
+   },
+   "pseudoInBackground": []
+  },
+  {
+   "order": 8,
+   "file": "008_2_ev-hint_배경.png",
+   "kind": "panel",
+   "element": {
+    "tag": "p",
+    "id": "",
+    "class": "ev-hint",
+    "depth": 2,
+    "elementId": 8,
+    "parentId": 2
+   },
+   "text": "",
+   "image": {
+    "x": 4,
+    "y": 118,
+    "w": 868,
+    "h": 79
+   },
+   "box": {
+    "x": 30,
+    "y": 144,
+    "w": 816,
+    "h": 27
+   },
+   "nineSlicePx2x": 60,
+   "style": {
+    "background": "rgba(230, 163, 60, 0.12)",
+    "backgroundImage": "none",
+    "border": "0px none rgb(255, 224, 138)",
+    "radius": "4px",
+    "shadow": "none",
+    "opacity": "1",
+    "transform": "none",
+    "font": "Noto Sans KR",
+    "fontSize": "13px",
+    "fontWeight": "400",
+    "color": "rgb(255, 224, 138)",
+    "letterSpacing": "normal",
+    "mixBlendMode": "normal",
+    "filter": "none",
+    "lineHeight": "normal",
+    "textAlign": "start",
+    "textShadow": "none"
+   },
+   "pseudoInBackground": []
+  },
+  {
+   "order": 9,
+   "file": "009_2_ev-hint_글자_💡 ◆ 문양이 4장 — ◆ 1장만 더 오면 . 다른.png",
+   "kind": "text",
+   "element": {
+    "tag": "p",
+    "id": "",
+    "class": "ev-hint",
+    "depth": 2,
+    "elementId": 8,
+    "parentId": 2
+   },
+   "text": "💡 ◆ 문양이 4장 — ◆ 1장만 더 오면 . 다른 문양 카드를 리롤해 보세요.",
+   "image": {
+    "x": 36,
+    "y": 140,
+    "w": 480.28,
+    "h": 35
+   },
+   "box": {
+    "x": 30,
+    "y": 144,
+    "w": 816,
+    "h": 27
+   },
+   "nineSlicePx2x": 0,
+   "style": {
+    "background": "rgba(230, 163, 60, 0.12)",
+    "backgroundImage": "none",
+    "border": "0px none rgb(255, 224, 138)",
+    "radius": "4px",
+    "shadow": "none",
+    "opacity": "1",
+    "transform": "none",
+    "font": "Noto Sans KR",
+    "fontSize": "13px",
+    "fontWeight": "400",
+    "color": "rgb(255, 224, 138)",
+    "letterSpacing": "normal",
+    "mixBlendMode": "normal",
+    "filter": "none",
+    "lineHeight": "normal",
+    "textAlign": "start",
+    "textShadow": "none"
+   },
+   "pseudoInBackground": []
+  },
+  {
+   "order": 10,
+   "file": "010_3_b_글자_플러시(30점).png",
+   "kind": "text",
+   "element": {
+    "tag": "b",
+    "id": "",
+    "class": "",
+    "depth": 3,
+    "elementId": 9,
+    "parentId": 8
+   },
+   "text": "플러시(30점)",
+   "image": {
+    "x": 246.33,
+    "y": 140,
+    "w": 89.02,
+    "h": 35
+   },
+   "box": {
+    "x": 254.33,
+    "y": 148,
+    "w": 73.02,
+    "h": 19
+   },
+   "nineSlicePx2x": 0,
+   "style": {
+    "background": "rgba(0, 0, 0, 0)",
+    "backgroundImage": "none",
+    "border": "0px none rgb(255, 255, 255)",
+    "radius": "0px",
+    "shadow": "none",
+    "opacity": "1",
+    "transform": "none",
+    "font": "Noto Sans KR",
+    "fontSize": "13px",
+    "fontWeight": "700",
+    "color": "rgb(255, 255, 255)",
+    "letterSpacing": "normal",
+    "mixBlendMode": "normal",
+    "filter": "none",
+    "lineHeight": "normal",
+    "textAlign": "start",
+    "textShadow": "none"
+   },
+   "pseudoInBackground": []
+  },
+  {
+   "order": 11,
+   "file": "011_3_btn_배경.png",
+   "kind": "panel",
+   "element": {
+    "tag": "button",
+    "id": "",
+    "class": "btn sm",
+    "depth": 3,
+    "elementId": 11,
+    "parentId": 10
+   },
+   "text": "",
+   "image": {
+    "x": 4,
+    "y": 166,
+    "w": 159.12,
+    "h": 88
+   },
+   "box": {
+    "x": 30,
+    "y": 192,
+    "w": 107.12,
+    "h": 36
+   },
+   "nineSlicePx2x": 68,
+   "style": {
+    "background": "rgb(63, 76, 71)",
+    "backgroundImage": "none",
+    "border": "0px none rgb(255, 255, 255)",
+    "radius": "8px",
+    "shadow": "color(srgb 0.135882 0.163922 0.153137) 0px 4px 0px 0px",
+    "opacity": "1",
+    "transform": "none",
+    "font": "Noto Sans KR",
+    "fontSize": "13.3333px",
+    "fontWeight": "400",
+    "color": "rgb(255, 255, 255)",
+    "letterSpacing": "normal",
+    "mixBlendMode": "normal",
+    "filter": "none",
+    "lineHeight": "normal",
+    "textAlign": "center",
+    "textShadow": "rgba(0, 0, 0, 0.35) 0px 2px 0px"
+   },
+   "pseudoInBackground": [
+    "::before",
+    "::after"
+   ]
+  },
+  {
+   "order": 12,
+   "file": "012_4_b_글자_리롤 모드 (1).png",
+   "kind": "text",
+   "element": {
+    "tag": "b",
+    "id": "",
+    "class": "",
+    "depth": 4,
+    "elementId": 12,
+    "parentId": 11
+   },
+   "text": "리롤 모드 (1)",
+   "image": {
+    "x": 36,
+    "y": 192,
+    "w": 95.12,
+    "h": 36
+   },
+   "box": {
+    "x": 44,
+    "y": 200,
+    "w": 79.12,
+    "h": 20
+   },
+   "nineSlicePx2x": 0,
+   "style": {
+    "background": "rgba(0, 0, 0, 0)",
+    "backgroundImage": "none",
+    "border": "0px none rgb(255, 255, 255)",
+    "radius": "0px",
+    "shadow": "none",
+    "opacity": "1",
+    "transform": "none",
+    "font": "Noto Sans KR",
+    "fontSize": "14px",
+    "fontWeight": "900",
+    "color": "rgb(255, 255, 255)",
+    "letterSpacing": "normal",
+    "mixBlendMode": "normal",
+    "filter": "none",
+    "lineHeight": "normal",
+    "textAlign": "center",
+    "textShadow": "rgba(0, 0, 0, 0.35) 0px 2px 0px"
+   },
+   "pseudoInBackground": []
+  },
+  {
+   "order": 13,
+   "file": "013_3_btn_배경.png",
+   "kind": "panel",
+   "element": {
+    "tag": "button",
+    "id": "",
+    "class": "btn sm",
+    "depth": 3,
+    "elementId": 13,
+    "parentId": 10
+   },
+   "text": "",
+   "image": {
+    "x": 121.12,
+    "y": 166,
+    "w": 190.45,
+    "h": 88
+   },
+   "box": {
+    "x": 147.12,
+    "y": 192,
+    "w": 138.45,
+    "h": 36
+   },
+   "nineSlicePx2x": 68,
+   "style": {
+    "background": "rgb(63, 76, 71)",
+    "backgroundImage": "none",
+    "border": "0px none rgb(255, 255, 255)",
+    "radius": "8px",
+    "shadow": "color(srgb 0.135882 0.163922 0.153137) 0px 4px 0px 0px",
+    "opacity": "1",
+    "transform": "none",
+    "font": "Noto Sans KR",
+    "fontSize": "13.3333px",
+    "fontWeight": "400",
+    "color": "rgb(255, 255, 255)",
+    "letterSpacing": "normal",
+    "mixBlendMode": "normal",
+    "filter": "none",
+    "lineHeight": "normal",
+    "textAlign": "center",
+    "textShadow": "rgba(0, 0, 0, 0.35) 0px 2px 0px"
+   },
+   "pseudoInBackground": [
+    "::before",
+    "::after"
+   ]
+  },
+  {
+   "order": 14,
+   "file": "014_4_b_글자_최적 5장 자동 선택.png",
+   "kind": "text",
+   "element": {
+    "tag": "b",
+    "id": "",
+    "class": "",
+    "depth": 4,
+    "elementId": 14,
+    "parentId": 13
+   },
+   "text": "최적 5장 자동 선택",
+   "image": {
+    "x": 153.12,
+    "y": 192,
+    "w": 126.45,
+    "h": 36
+   },
+   "box": {
+    "x": 161.12,
+    "y": 200,
+    "w": 110.45,
+    "h": 20
+   },
+   "nineSlicePx2x": 0,
+   "style": {
+    "background": "rgba(0, 0, 0, 0)",
+    "backgroundImage": "none",
+    "border": "0px none rgb(255, 255, 255)",
+    "radius": "0px",
+    "shadow": "none",
+    "opacity": "1",
+    "transform": "none",
+    "font": "Noto Sans KR",
+    "fontSize": "14px",
+    "fontWeight": "900",
+    "color": "rgb(255, 255, 255)",
+    "letterSpacing": "normal",
+    "mixBlendMode": "normal",
+    "filter": "none",
+    "lineHeight": "normal",
+    "textAlign": "center",
+    "textShadow": "rgba(0, 0, 0, 0.35) 0px 2px 0px"
+   },
+   "pseudoInBackground": []
+  },
+  {
+   "order": 15,
+   "file": "015_3_btn_배경.png",
+   "kind": "panel",
+   "element": {
+    "tag": "button",
+    "id": "",
+    "class": "btn pri sm",
+    "depth": 3,
+    "elementId": 15,
+    "parentId": 10
+   },
+   "text": "",
+   "image": {
+    "x": 711.22,
+    "y": 166,
+    "w": 160.78,
+    "h": 88
+   },
+   "box": {
+    "x": 737.22,
+    "y": 192,
+    "w": 108.78,
+    "h": 36
+   },
+   "nineSlicePx2x": 68,
+   "style": {
+    "background": "rgb(255, 90, 60)",
+    "backgroundImage": "none",
+    "border": "0px none rgb(255, 255, 255)",
+    "radius": "8px",
+    "shadow": "color(srgb 0.55 0.194118 0.129412) 0px 4px 0px 0px",
+    "opacity": "1",
+    "transform": "none",
+    "font": "Noto Sans KR",
+    "fontSize": "13.3333px",
+    "fontWeight": "400",
+    "color": "rgb(255, 255, 255)",
+    "letterSpacing": "normal",
+    "mixBlendMode": "normal",
+    "filter": "grayscale(0.7) brightness(0.6)",
+    "lineHeight": "normal",
+    "textAlign": "center",
+    "textShadow": "rgba(0, 0, 0, 0.35) 0px 2px 0px"
+   },
+   "pseudoInBackground": [
+    "::before",
+    "::after"
+   ]
+  },
+  {
+   "order": 16,
+   "file": "016_4_b_글자_5장 선택 필요.png",
+   "kind": "text",
+   "element": {
+    "tag": "b",
+    "id": "",
+    "class": "",
+    "depth": 4,
+    "elementId": 16,
+    "parentId": 15
+   },
+   "text": "5장 선택 필요",
+   "image": {
+    "x": 743.22,
+    "y": 192,
+    "w": 96.78,
+    "h": 36
+   },
+   "box": {
+    "x": 751.22,
+    "y": 200,
+    "w": 80.78,
+    "h": 20
+   },
+   "nineSlicePx2x": 0,
+   "style": {
+    "background": "rgba(0, 0, 0, 0)",
+    "backgroundImage": "none",
+    "border": "0px none rgb(255, 255, 255)",
+    "radius": "0px",
+    "shadow": "none",
+    "opacity": "1",
+    "transform": "none",
+    "font": "Noto Sans KR",
+    "fontSize": "14px",
+    "fontWeight": "900",
+    "color": "rgb(255, 255, 255)",
+    "letterSpacing": "normal",
+    "mixBlendMode": "normal",
+    "filter": "none",
+    "lineHeight": "normal",
+    "textAlign": "center",
+    "textShadow": "rgba(0, 0, 0, 0.35) 0px 2px 0px"
+   },
+   "pseudoInBackground": []
+  }
+ ]
+}

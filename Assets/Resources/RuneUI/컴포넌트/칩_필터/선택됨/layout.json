@@ -1,0 +1,112 @@
+{
+ "component": "칩_필터",
+ "state": "선택됨",
+ "pixelScale": 2,
+ "size": {
+  "w": 69.89,
+  "h": 35
+ },
+ "preview": "_원본_합친모습.png",
+ "previewOffset": {
+  "x": -28.0,
+  "y": -28.0
+ },
+ "layers": [
+  {
+   "order": 1,
+   "file": "001_0_chip_배경.png",
+   "kind": "panel",
+   "element": {
+    "tag": "button",
+    "id": "",
+    "class": "chip on",
+    "depth": 0,
+    "elementId": 1,
+    "parentId": 0
+   },
+   "text": "",
+   "image": {
+    "x": -26.0,
+    "y": -26.0,
+    "w": 121.89,
+    "h": 87.0
+   },
+   "box": {
+    "x": 0,
+    "y": 0,
+    "w": 69.89,
+    "h": 35
+   },
+   "nineSlicePx2x": 250,
+   "style": {
+    "background": "rgb(255, 90, 60)",
+    "backgroundImage": "none",
+    "border": "3px solid rgb(255, 90, 60)",
+    "radius": "99px",
+    "shadow": "color(srgb 0.55 0.194118 0.129412) 0px 3px 0px 0px",
+    "opacity": "1",
+    "transform": "none",
+    "font": "Noto Sans KR",
+    "fontSize": "13px",
+    "fontWeight": "900",
+    "color": "rgb(244, 241, 232)",
+    "letterSpacing": "normal",
+    "mixBlendMode": "normal",
+    "filter": "none",
+    "lineHeight": "normal",
+    "textAlign": "center",
+    "textShadow": "none"
+   },
+   "pseudoInBackground": [
+    "::before"
+   ]
+  },
+  {
+   "order": 2,
+   "file": "002_0_chip_글자_액티브.png",
+   "kind": "text",
+   "element": {
+    "tag": "button",
+    "id": "",
+    "class": "chip on",
+    "depth": 0,
+    "elementId": 1,
+    "parentId": 0
+   },
+   "text": "액티브",
+   "image": {
+    "x": 9.0,
+    "y": 0.0,
+    "w": 51.89,
+    "h": 35.0
+   },
+   "box": {
+    "x": 0,
+    "y": 0,
+    "w": 69.89,
+    "h": 35
+   },
+   "nineSlicePx2x": 0,
+   "style": {
+    "background": "rgb(255, 90, 60)",
+    "backgroundImage": "none",
+    "border": "3px solid rgb(255, 90, 60)",
+    "radius": "99px",
+    "shadow": "color(srgb 0.55 0.194118 0.129412) 0px 3px 0px 0px",
+    "opacity": "1",
+    "transform": "none",
+    "font": "Noto Sans KR",
+    "fontSize": "13px",
+    "fontWeight": "900",
+    "color": "rgb(244, 241, 232)",
+    "letterSpacing": "normal",
+    "mixBlendMode": "normal",
+    "filter": "none",
+    "lineHeight": "normal",
+    "textAlign": "center",
+    "textShadow": "none"
+   },
+   "pseudoInBackground": []
+  }
+ ]
+}

@@ -1,0 +1,160 @@
+{
+ "component": "버튼_파랑_큰",
+ "state": "마우스오버",
+ "pixelScale": 2,
+ "size": {
+  "w": 234.36,
+  "h": 84.05
+ },
+ "preview": "_원본_합친모습.png",
+ "previewOffset": {
+  "x": -28.0,
+  "y": -28.0
+ },
+ "layers": [
+  {
+   "order": 1,
+   "file": "001_0_btn_배경.png",
+   "kind": "panel",
+   "element": {
+    "tag": "button",
+    "id": "",
+    "class": "btn big",
+    "depth": 0,
+    "elementId": 1,
+    "parentId": 0
+   },
+   "text": "",
+   "image": {
+    "x": -26.0,
+    "y": -26.0,
+    "w": 286.36,
+    "h": 136.05
+   },
+   "box": {
+    "x": 0,
+    "y": 0,
+    "w": 234.36,
+    "h": 84.05
+   },
+   "nineSlicePx2x": 68,
+   "style": {
+    "background": "rgb(42, 107, 189)",
+    "backgroundImage": "none",
+    "border": "0px none rgb(255, 255, 255)",
+    "radius": "8px",
+    "shadow": "color(srgb 0.0905882 0.230784 0.407647) 0px 6px 0px 0px",
+    "opacity": "1",
+    "transform": "matrix(0.999848, -0.0174524, 0.0174524, 0.999848, 0, -2)",
+    "font": "Noto Sans KR",
+    "fontSize": "13.3333px",
+    "fontWeight": "400",
+    "color": "rgb(255, 255, 255)",
+    "letterSpacing": "normal",
+    "mixBlendMode": "normal",
+    "filter": "brightness(1.12)",
+    "lineHeight": "normal",
+    "textAlign": "center",
+    "textShadow": "rgba(0, 0, 0, 0.35) 0px 2px 0px"
+   },
+   "pseudoInBackground": [
+    "::before",
+    "::after"
+   ]
+  },
+  {
+   "order": 2,
+   "file": "002_1_b_글자_친구와 경기.png",
+   "kind": "text",
+   "element": {
+    "tag": "b",
+    "id": "",
+    "class": "",
+    "depth": 1,
+    "elementId": 2,
+    "parentId": 1
+   },
+   "text": "친구와 경기",
+   "image": {
+    "x": 50.21,
+    "y": 9.01,
+    "w": 133.72,
+    "h": 53.04
+   },
+   "box": {
+    "x": 58.21,
+    "y": 17.01,
+    "w": 117.72,
+    "h": 37.04
+   },
+   "nineSlicePx2x": 0,
+   "style": {
+    "background": "rgba(0, 0, 0, 0)",
+    "backgroundImage": "none",
+    "border": "0px none rgb(255, 255, 255)",
+    "radius": "0px",
+    "shadow": "none",
+    "opacity": "1",
+    "transform": "none",
+    "font": "Noto Sans KR",
+    "fontSize": "24px",
+    "fontWeight": "900",
+    "color": "rgb(255, 255, 255)",
+    "letterSpacing": "normal",
+    "mixBlendMode": "normal",
+    "filter": "none",
+    "lineHeight": "normal",
+    "textAlign": "center",
+    "textShadow": "rgba(0, 0, 0, 0.35) 0px 2px 0px"
+   },
+   "pseudoInBackground": []
+  },
+  {
+   "order": 3,
+   "file": "003_1_small_글자_FRIEND.png",
+   "kind": "text",
+   "element": {
+    "tag": "small",
+    "id": "",
+    "class": "",
+    "depth": 1,
+    "elementId": 3,
+    "parentId": 1
+   },
+   "text": "FRIEND",
+   "image": {
+    "x": 87.56,
+    "y": 44.65,
+    "w": 59.83,
+    "h": 29.76
+   },
+   "box": {
+    "x": 95.56,
+    "y": 52.65,
+    "w": 43.83,
+    "h": 13.76
+   },
+   "nineSlicePx2x": 0,
+   "style": {
+    "background": "rgba(0, 0, 0, 0)",
+    "backgroundImage": "none",
+    "border": "0px none rgb(255, 255, 255)",
+    "radius": "0px",
+    "shadow": "none",
+    "opacity": "0.95",
+    "transform": "none",
+    "font": "Silkscreen",
+    "fontSize": "10px",
+    "fontWeight": "400",
+    "color": "rgb(255, 255, 255)",
+    "letterSpacing": "0.6px",
+    "mixBlendMode": "normal",
+    "filter": "none",
+    "lineHeight": "normal",
+    "textAlign": "center",
+    "textShadow": "rgba(0, 0, 0, 0.35) 0px 2px 0px"
+   },
+   "pseudoInBackground": []
+  }
+ ]
+}

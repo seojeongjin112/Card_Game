@@ -45,6 +45,12 @@ namespace Poker_Card
         [SerializeField] private float _transitionSeconds = 0.2f;
         [SerializeField] private float _barPaddingX = 6f;
 
+        [Header("RuneUI 그림 (배경만 입히고 글자는 코드가 그린다)")]
+        [SerializeField] private string _panelSkinPath = "컴포넌트/족보점수표/기본";
+        [SerializeField] private string _panelSkinLayer = "htable_배경";
+        [SerializeField] private string _barSkinPath = "컴포넌트/족보점수표/현재족보강조";
+        [SerializeField] private string _barSkinLayer = "on_배경";
+
         [Header("설명 상자")]
         [SerializeField] private string _tipTitleFormat = "{0} · {1}점";
 
@@ -166,6 +172,15 @@ namespace Poker_Card
 
             Canvas.ForceUpdateCanvases();
             var panel = (RectTransform)transform;
+            SkinPanel();
+            var barSprite = RuneUiKit.LoadBoxSprite(_barSkinPath, _barSkinLayer);
+
+            // 그림에는 이미 강조 색이 들어 있으므로, 색을 곱하지 않도록 흰색으로 바꾸고 투명도만 남긴다.
+            if (barSprite != null)
+            {
+                _currentBarColor = new Color(1f, 1f, 1f, _currentBarColor.a);
+            }
+
             float lineHeight = _nameText.preferredHeight / Mathf.Max(1, _rows.Count);
             var corners = new Vector3[4];
             _nameText.rectTransform.GetWorldCorners(corners);
@@ -187,6 +202,11 @@ namespace Poker_Card
                 var image = go.AddComponent<Image>();
                 image.color = Color.clear;
                 image.raycastTarget = true;
+                if (barSprite != null)
+                {
+                    image.sprite = barSprite;
+                    image.type = Image.Type.Sliced;
+                }
                 var hover = go.AddComponent<UiHandRowHover>();
                 hover.Initialize(i, ShowTip, HideTip);
                 _bars.Add(image);
@@ -195,6 +215,20 @@ namespace Poker_Card
 
             var stage = (RectTransform)panel.parent;
             _tip = UiHandTip.Create(stage, _nameText.font);
+        }
+
+        private void SkinPanel()
+        {
+            var image = GetComponent<Image>();
+            var sprite = RuneUiKit.LoadBoxSprite(_panelSkinPath, _panelSkinLayer);
+            if (image == null || sprite == null)
+            {
+                return;
+            }
+
+            image.sprite = sprite;
+            image.type = Image.Type.Sliced;
+            image.color = Color.white;
         }
 
         // 5장을 다 골랐을 때만 족보가 정해지므로, 그 전에는 모든 줄이 꺼진 상태다.

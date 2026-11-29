@@ -1,0 +1,345 @@
+{
+ "component": "도구줄",
+ "state": "리롤모드",
+ "pixelScale": 2,
+ "size": {
+  "w": 876,
+  "h": 30
+ },
+ "preview": "_원본_합친모습.png",
+ "previewOffset": {
+  "x": -28,
+  "y": -28
+ },
+ "layers": [
+  {
+   "order": 1,
+   "file": "001_1_tSel_span_글자_전투 패 7장 · 선택.png",
+   "kind": "text",
+   "element": {
+    "tag": "span",
+    "id": "tSel",
+    "class": "",
+    "depth": 1,
+    "elementId": 2,
+    "parentId": 1
+   },
+   "text": "전투 패 7장 · 선택",
+   "image": {
+    "x": -8,
+    "y": -2,
+    "w": 119.75,
+    "h": 35
+   },
+   "box": {
+    "x": 0,
+    "y": 5,
+    "w": 143.75,
+    "h": 20
+   },
+   "nineSlicePx2x": 0,
+   "style": {
+    "background": "rgba(0, 0, 0, 0)",
+    "backgroundImage": "none",
+    "border": "0px none rgb(159, 203, 184)",
+    "radius": "0px",
+    "shadow": "none",
+    "opacity": "1",
+    "transform": "none",
+    "font": "Noto Sans KR",
+    "fontSize": "13px",
+    "fontWeight": "400",
+    "color": "rgb(159, 203, 184)",
+    "letterSpacing": "normal",
+    "mixBlendMode": "normal",
+    "filter": "none",
+    "lineHeight": "normal",
+    "textAlign": "start",
+    "textShadow": "none"
+   },
+   "pseudoInBackground": []
+  },
+  {
+   "order": 2,
+   "file": "002_2_num_글자_0   5.png",
+   "kind": "text",
+   "element": {
+    "tag": "b",
+    "id": "",
+    "class": "num",
+    "depth": 2,
+    "elementId": 3,
+    "parentId": 2
+   },
+   "text": "0 / 5",
+   "image": {
+    "x": 95.75,
+    "y": -3,
+    "w": 56.0,
+    "h": 36
+   },
+   "box": {
+    "x": 103.75,
+    "y": 5,
+    "w": 40,
+    "h": 20
+   },
+   "nineSlicePx2x": 0,
+   "style": {
+    "background": "rgba(0, 0, 0, 0)",
+    "backgroundImage": "none",
+    "border": "0px none rgb(255, 255, 255)",
+    "radius": "0px",
+    "shadow": "none",
+    "opacity": "1",
+    "transform": "none",
+    "font": "VT323",
+    "fontSize": "20px",
+    "fontWeight": "700",
+    "color": "rgb(255, 255, 255)",
+    "letterSpacing": "normal",
+    "mixBlendMode": "normal",
+    "filter": "none",
+    "lineHeight": "normal",
+    "textAlign": "start",
+    "textShadow": "none"
+   },
+   "pseudoInBackground": []
+  },
+  {
+   "order": 3,
+   "file": "003_1_tHand_span_글자_현재 족보.png",
+   "kind": "text",
+   "element": {
+    "tag": "span",
+    "id": "tHand",
+    "class": "",
+    "depth": 1,
+    "elementId": 4,
+    "parentId": 1
+   },
+   "text": "현재 족보",
+   "image": {
+    "x": 153.75,
+    "y": -2.5,
+    "w": 71.12,
+    "h": 35.0
+   },
+   "box": {
+    "x": 161.75,
+    "y": 5.5,
+    "w": 66.78,
+    "h": 19
+   },
+   "nineSlicePx2x": 0,
+   "style": {
+    "background": "rgba(0, 0, 0, 0)",
+    "backgroundImage": "none",
+    "border": "0px none rgb(159, 203, 184)",
+    "radius": "0px",
+    "shadow": "none",
+    "opacity": "1",
+    "transform": "none",
+    "font": "Noto Sans KR",
+    "fontSize": "13px",
+    "fontWeight": "400",
+    "color": "rgb(159, 203, 184)",
+    "letterSpacing": "normal",
+    "mixBlendMode": "normal",
+    "filter": "none",
+    "lineHeight": "normal",
+    "textAlign": "start",
+    "textShadow": "none"
+   },
+   "pseudoInBackground": []
+  },
+  {
+   "order": 4,
+   "file": "004_2_b_글자_—.png",
+   "kind": "text",
+   "element": {
+    "tag": "b",
+    "id": "",
+    "class": "",
+    "depth": 2,
+    "elementId": 5,
+    "parentId": 4
+   },
+   "text": "—",
+   "image": {
+    "x": 208.88,
+    "y": -2.5,
+    "w": 27.66,
+    "h": 35.0
+   },
+   "box": {
+    "x": 216.88,
+    "y": 5.5,
+    "w": 11.66,
+    "h": 19
+   },
+   "nineSlicePx2x": 0,
+   "style": {
+    "background": "rgba(0, 0, 0, 0)",
+    "backgroundImage": "none",
+    "border": "0px none rgb(255, 255, 255)",
+    "radius": "0px",
+    "shadow": "none",
+    "opacity": "1",
+    "transform": "none",
+    "font": "Noto Sans KR",
+    "fontSize": "13px",
+    "fontWeight": "700",
+    "color": "rgb(255, 255, 255)",
+    "letterSpacing": "normal",
+    "mixBlendMode": "normal",
+    "filter": "none",
+    "lineHeight": "normal",
+    "textAlign": "start",
+    "textShadow": "none"
+   },
+   "pseudoInBackground": []
+  },
+  {
+   "order": 5,
+   "file": "005_1_tRr_tchip_배경.png",
+   "kind": "panel",
+   "element": {
+    "tag": "span",
+    "id": "tRr",
+    "class": "tchip on",
+    "depth": 1,
+    "elementId": 6,
+    "parentId": 1
+   },
+   "text": "",
+   "image": {
+    "x": 220.53,
+    "y": -21.5,
+    "w": 152.2,
+    "h": 73.0
+   },
+   "box": {
+    "x": 246.53,
+    "y": 4.5,
+    "w": 100.2,
+    "h": 21
+   },
+   "nineSlicePx2x": 62,
+   "style": {
+    "background": "rgb(230, 163, 60)",
+    "backgroundImage": "none",
+    "border": "0px none rgb(17, 17, 17)",
+    "radius": "5px",
+    "shadow": "none",
+    "opacity": "1",
+    "transform": "none",
+    "font": "Noto Sans KR",
+    "fontSize": "12px",
+    "fontWeight": "700",
+    "color": "rgb(17, 17, 17)",
+    "letterSpacing": "normal",
+    "mixBlendMode": "normal",
+    "filter": "none",
+    "lineHeight": "normal",
+    "textAlign": "start",
+    "textShadow": "none"
+   },
+   "pseudoInBackground": []
+  },
+  {
+   "order": 6,
+   "file": "006_1_tRr_tchip_글자_리롤 1 · 선택 중.png",
+   "kind": "text",
+   "element": {
+    "tag": "span",
+    "id": "tRr",
+    "class": "tchip on",
+    "depth": 1,
+    "elementId": 6,
+    "parentId": 1
+   },
+   "text": "리롤 1 · 선택 중",
+   "image": {
+    "x": 247.53,
+    "y": -1.5,
+    "w": 98.2,
+    "h": 33.0
+   },
+   "box": {
+    "x": 246.53,
+    "y": 4.5,
+    "w": 100.2,
+    "h": 21
+   },
+   "nineSlicePx2x": 0,
+   "style": {
+    "background": "rgb(230, 163, 60)",
+    "backgroundImage": "none",
+    "border": "0px none rgb(17, 17, 17)",
+    "radius": "5px",
+    "shadow": "none",
+    "opacity": "1",
+    "transform": "none",
+    "font": "Noto Sans KR",
+    "fontSize": "12px",
+    "fontWeight": "700",
+    "color": "rgb(17, 17, 17)",
+    "letterSpacing": "normal",
+    "mixBlendMode": "normal",
+    "filter": "none",
+    "lineHeight": "normal",
+    "textAlign": "start",
+    "textShadow": "none"
+   },
+   "pseudoInBackground": []
+  },
+  {
+   "order": 7,
+   "file": "007_1_tHint_tools-r_글자_바꿀 카드를 누르세요.png",
+   "kind": "text",
+   "element": {
+    "tag": "span",
+    "id": "tHint",
+    "class": "tools-r",
+    "depth": 1,
+    "elementId": 7,
+    "parentId": 1
+   },
+   "text": "바꿀 카드를 누르세요",
+   "image": {
+    "x": 761.91,
+    "y": -1.5,
+    "w": 122.09,
+    "h": 33.0
+   },
+   "box": {
+    "x": 769.91,
+    "y": 6.5,
+    "w": 106.09,
+    "h": 17
+   },
+   "nineSlicePx2x": 0,
+   "style": {
+    "background": "rgba(0, 0, 0, 0)",
+    "backgroundImage": "none",
+    "border": "0px none rgb(159, 203, 184)",
+    "radius": "0px",
+    "shadow": "none",
+    "opacity": "1",
+    "transform": "none",
+    "font": "Noto Sans KR",
+    "fontSize": "12px",
+    "fontWeight": "400",
+    "color": "rgb(159, 203, 184)",
+    "letterSpacing": "normal",
+    "mixBlendMode": "normal",
+    "filter": "none",
+    "lineHeight": "normal",
+    "textAlign": "start",
+    "textShadow": "none"
+   },
+   "pseudoInBackground": []
+  }
+ ]
+}

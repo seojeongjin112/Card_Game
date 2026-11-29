@@ -1,0 +1,110 @@
+{
+ "component": "토스트_일반",
+ "state": "기본",
+ "pixelScale": 2,
+ "size": {
+  "w": 297.41,
+  "h": 49
+ },
+ "preview": "_원본_합친모습.png",
+ "previewOffset": {
+  "x": -28.0,
+  "y": -28
+ },
+ "layers": [
+  {
+   "order": 1,
+   "file": "001_0_toast_배경.png",
+   "kind": "panel",
+   "element": {
+    "tag": "div",
+    "id": "",
+    "class": "toast",
+    "depth": 0,
+    "elementId": 1,
+    "parentId": 0
+   },
+   "text": "",
+   "image": {
+    "x": -26.0,
+    "y": -26,
+    "w": 349.41,
+    "h": 101
+   },
+   "box": {
+    "x": 0,
+    "y": 0,
+    "w": 297.41,
+    "h": 49
+   },
+   "nineSlicePx2x": 68,
+   "style": {
+    "background": "rgb(255, 255, 255)",
+    "backgroundImage": "none",
+    "border": "3px solid rgb(17, 17, 17)",
+    "radius": "8px",
+    "shadow": "rgba(0, 0, 0, 0.4) 5px 5px 0px 0px",
+    "opacity": "1",
+    "transform": "none",
+    "font": "Noto Sans KR",
+    "fontSize": "15px",
+    "fontWeight": "900",
+    "color": "rgb(17, 17, 17)",
+    "letterSpacing": "normal",
+    "mixBlendMode": "normal",
+    "filter": "none",
+    "lineHeight": "normal",
+    "textAlign": "start",
+    "textShadow": "none"
+   },
+   "pseudoInBackground": []
+  },
+  {
+   "order": 2,
+   "file": "002_0_toast_글자_튜토리얼 팁을 처음부터 다시 보여줍니다.png",
+   "kind": "text",
+   "element": {
+    "tag": "div",
+    "id": "",
+    "class": "toast",
+    "depth": 0,
+    "elementId": 1,
+    "parentId": 0
+   },
+   "text": "튜토리얼 팁을 처음부터 다시 보여줍니다",
+   "image": {
+    "x": 15.0,
+    "y": 6,
+    "w": 267.41,
+    "h": 37
+   },
+   "box": {
+    "x": 0,
+    "y": 0,
+    "w": 297.41,
+    "h": 49
+   },
+   "nineSlicePx2x": 0,
+   "style": {
+    "background": "rgb(255, 255, 255)",
+    "backgroundImage": "none",
+    "border": "3px solid rgb(17, 17, 17)",
+    "radius": "8px",
+    "shadow": "rgba(0, 0, 0, 0.4) 5px 5px 0px 0px",
+    "opacity": "1",
+    "transform": "none",
+    "font": "Noto Sans KR",
+    "fontSize": "15px",
+    "fontWeight": "900",
+    "color": "rgb(17, 17, 17)",
+    "letterSpacing": "normal",
+    "mixBlendMode": "normal",
+    "filter": "none",
+    "lineHeight": "normal",
+    "textAlign": "start",
+    "textShadow": "none"
+   },
+   "pseudoInBackground": []
+  }
+ ]
+}

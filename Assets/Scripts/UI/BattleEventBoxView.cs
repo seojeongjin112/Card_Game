@@ -101,6 +101,28 @@ namespace Poker_Card
         [SerializeField] private Color _primaryButtonColor = new Color(1f, 0.353f, 0.235f, 1f);
         [SerializeField] private Color _disabledButtonColor = new Color(0.32f, 0.4f, 0.37f, 1f);
 
+        [Header("RuneUI 그림 (배경만 입히고 글자와 배치는 코드가 정한다)")]
+        [SerializeField] private string _skinPath = "컴포넌트/안내상자_패구성";
+        [SerializeField] private string _boxLayer = "evbox_배경";
+        [SerializeField] private string _pillLayer = "ev-r_배경";
+        [SerializeField] private string _hintLayer = "ev-hint_배경";
+        [SerializeField] private string _grayButtonLayer = "011_3_btn_배경";
+        [SerializeField] private string _primaryButtonLayer = "015_3_btn_배경";
+
+        // 프로토타입 CSS 그림자(1440 기준): 상자 6px 6px rgba(0,0,0,.35), 버튼 0 4px 진한 같은 색.
+        [SerializeField] private float _boxShadowCss = 6f;
+        [SerializeField] private Color _boxShadowColor = new Color(0f, 0f, 0f, 0.35f);
+        [SerializeField] private float _buttonShadowCss = 4f;
+        [SerializeField] private Color _grayButtonShadow = new Color(0.136f, 0.164f, 0.153f, 1f);
+        [SerializeField] private Color _primaryButtonShadow = new Color(0.55f, 0.194f, 0.129f, 1f);
+        [SerializeField] private Color _skinPressedTint = new Color(0.85f, 0.85f, 0.85f, 1f);
+        // 프로토타입 비활성 버튼은 grayscale(.7) brightness(.6). 주황 그림에 곱해 그 회갈색이 나오는 값이다.
+        [SerializeField] private Color _skinDisabledTint = new Color(0.4f, 0.78f, 1f, 1f);
+        [SerializeField] private Color _skinGrayDisabledTint = new Color(0.6f, 0.6f, 0.6f, 1f);
+
+        private Sprite _graySkin;
+        private Sprite _primarySkin;
+
         private PokerHandEvaluator _evaluator;
         private PokerBestHandChooser _chooser;
         private PokerDrawHint _drawHint;
@@ -208,6 +230,7 @@ namespace Poker_Card
             _chip = AddText("Chip", parent, 20, _mutedColor, FontStyle.Normal, TextAnchor.MiddleLeft);
 
             _autoButton = BuildAutoButton(parent);
+            ApplySkin();
 
             StyleHeading(_heading);
             StyleBody(_description);
@@ -510,6 +533,11 @@ namespace Poker_Card
                 image.color = Color.white;
             }
 
+            if (SkinButton(button, image, color == _primaryButtonColor))
+            {
+                return;
+            }
+
             var colors = button.colors;
             colors.normalColor = color;
             colors.highlightedColor = Color.Lerp(color, Color.white, 0.15f);
@@ -517,6 +545,78 @@ namespace Poker_Card
             colors.selectedColor = color;
             colors.disabledColor = _disabledButtonColor;
             button.colors = colors;
+        }
+
+        // 상자 Image는 끄기만 하고 색은 건드리지 않는다. 쇼다운 점수판이 그 색을 읽어 같은 바탕으로 덮기 때문이다.
+        private void ApplySkin()
+        {
+            _graySkin = RuneUiKit.LoadBoxSprite(_skinPath, _grayButtonLayer);
+            _primarySkin = RuneUiKit.LoadBoxSprite(_skinPath, _primaryButtonLayer);
+
+            var boxSprite = RuneUiKit.LoadBoxSprite(_skinPath, _boxLayer);
+            var boxImage = _box.GetComponent<Image>();
+            if (boxSprite != null && boxImage != null)
+            {
+                boxImage.enabled = false;
+                var skin = AddImage("Skin", _box, Color.white);
+                skin.transform.SetAsFirstSibling();
+                Stretch(skin.rectTransform);
+                skin.sprite = boxSprite;
+                skin.type = Image.Type.Sliced;
+                AddShadow(skin, new Vector2(_boxShadowCss, -_boxShadowCss), _boxShadowColor);
+            }
+
+            SetSkin(_pill, RuneUiKit.LoadBoxSprite(_skinPath, _pillLayer));
+            SetSkin(_hintBar, RuneUiKit.LoadBoxSprite(_skinPath, _hintLayer));
+        }
+
+        private static void SetSkin(Image image, Sprite sprite)
+        {
+            if (sprite == null)
+            {
+                return;
+            }
+
+            image.sprite = sprite;
+            image.type = Image.Type.Sliced;
+            image.color = Color.white;
+        }
+
+        // 그림에 이미 버튼 색이 들어 있으므로 색 곱하기는 눌림·비활성 표시에만 쓴다.
+        private bool SkinButton(Button button, Image image, bool primary)
+        {
+            var sprite = primary ? _primarySkin : _graySkin;
+            if (sprite == null || image == null)
+            {
+                return false;
+            }
+
+            image.sprite = sprite;
+            image.type = Image.Type.Sliced;
+            var colors = button.colors;
+            colors.normalColor = Color.white;
+            colors.highlightedColor = Color.white;
+            colors.selectedColor = Color.white;
+            colors.pressedColor = _skinPressedTint;
+            colors.disabledColor = primary ? _skinDisabledTint : _skinGrayDisabledTint;
+            button.colors = colors;
+
+            var shadow = button.GetComponent<Shadow>();
+            if (shadow == null)
+            {
+                shadow = button.gameObject.AddComponent<Shadow>();
+            }
+
+            shadow.effectDistance = new Vector2(0f, -_buttonShadowCss * RuneUiKit.Scale);
+            shadow.effectColor = primary ? _primaryButtonShadow : _grayButtonShadow;
+            return true;
+        }
+
+        private static void AddShadow(Image image, Vector2 css, Color color)
+        {
+            var shadow = image.gameObject.AddComponent<Shadow>();
+            shadow.effectDistance = css * RuneUiKit.Scale;
+            shadow.effectColor = color;
         }
 
         private int GetScore(HandRank rank)

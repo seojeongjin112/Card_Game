@@ -1,0 +1,627 @@
+{
+ "component": "튜토리얼_말풍선",
+ "state": "기본",
+ "pixelScale": 2,
+ "size": {
+  "w": 820,
+  "h": 85
+ },
+ "preview": "_원본_합친모습.png",
+ "previewOffset": {
+  "x": -28,
+  "y": -8
+ },
+ "layers": [
+  {
+   "order": 1,
+   "file": "001_0_coach_배경.png",
+   "kind": "panel",
+   "element": {
+    "tag": "div",
+    "id": "",
+    "class": "coach",
+    "depth": 0,
+    "elementId": 1,
+    "parentId": 0
+   },
+   "text": "",
+   "image": {
+    "x": -26,
+    "y": -8,
+    "w": 872,
+    "h": 119
+   },
+   "box": {
+    "x": 0,
+    "y": 0,
+    "w": 820,
+    "h": 85
+   },
+   "nineSlicePx2x": 76,
+   "style": {
+    "background": "rgb(255, 251, 232)",
+    "backgroundImage": "none",
+    "border": "3px solid rgb(17, 17, 17)",
+    "radius": "12px",
+    "shadow": "rgba(0, 0, 0, 0.45) 6px 6px 0px 0px, rgb(255, 224, 138) 0px 0px 0px 3px",
+    "opacity": "1",
+    "transform": "matrix(1, 0, 0, 1, -410, 0)",
+    "font": "Noto Sans KR",
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "color": "rgb(17, 17, 17)",
+    "letterSpacing": "normal",
+    "mixBlendMode": "normal",
+    "filter": "none",
+    "lineHeight": "normal",
+    "textAlign": "start",
+    "textShadow": "none"
+   },
+   "pseudoInBackground": []
+  },
+  {
+   "order": 2,
+   "file": "002_1_pix_배경.png",
+   "kind": "panel",
+   "element": {
+    "tag": "span",
+    "id": "",
+    "class": "pix",
+    "depth": 1,
+    "elementId": 2,
+    "parentId": 1
+   },
+   "text": "",
+   "image": {
+    "x": -9,
+    "y": 4.5,
+    "w": 91.25,
+    "h": 78.0
+   },
+   "box": {
+    "x": 17,
+    "y": 30.5,
+    "w": 39.25,
+    "h": 26
+   },
+   "nineSlicePx2x": 64,
+   "style": {
+    "background": "rgb(255, 224, 138)",
+    "backgroundImage": "none",
+    "border": "2px solid rgb(17, 17, 17)",
+    "radius": "6px",
+    "shadow": "none",
+    "opacity": "1",
+    "transform": "none",
+    "font": "Silkscreen",
+    "fontSize": "11px",
+    "fontWeight": "400",
+    "color": "rgb(17, 17, 17)",
+    "letterSpacing": "normal",
+    "mixBlendMode": "normal",
+    "filter": "none",
+    "lineHeight": "normal",
+    "textAlign": "start",
+    "textShadow": "none"
+   },
+   "pseudoInBackground": []
+  },
+  {
+   "order": 3,
+   "file": "003_1_pix_글자_TIP.png",
+   "kind": "text",
+   "element": {
+    "tag": "span",
+    "id": "",
+    "class": "pix",
+    "depth": 1,
+    "elementId": 2,
+    "parentId": 1
+   },
+   "text": "TIP",
+   "image": {
+    "x": 19,
+    "y": 28.5,
+    "w": 35.25,
+    "h": 30.0
+   },
+   "box": {
+    "x": 17,
+    "y": 30.5,
+    "w": 39.25,
+    "h": 26
+   },
+   "nineSlicePx2x": 0,
+   "style": {
+    "background": "rgb(255, 224, 138)",
+    "backgroundImage": "none",
+    "border": "2px solid rgb(17, 17, 17)",
+    "radius": "6px",
+    "shadow": "none",
+    "opacity": "1",
+    "transform": "none",
+    "font": "Silkscreen",
+    "fontSize": "11px",
+    "fontWeight": "400",
+    "color": "rgb(17, 17, 17)",
+    "letterSpacing": "normal",
+    "mixBlendMode": "normal",
+    "filter": "none",
+    "lineHeight": "normal",
+    "textAlign": "start",
+    "textShadow": "none"
+   },
+   "pseudoInBackground": []
+  },
+  {
+   "order": 4,
+   "file": "004_2_h4_글자_② 전투 패 구성.png",
+   "kind": "text",
+   "element": {
+    "tag": "h4",
+    "id": "",
+    "class": "",
+    "depth": 2,
+    "elementId": 4,
+    "parentId": 3
+   },
+   "text": "② 전투 패 구성",
+   "image": {
+    "x": 60.25,
+    "y": 4.88,
+    "w": 112.61,
+    "h": 37.0
+   },
+   "box": {
+    "x": 68.25,
+    "y": 12.88,
+    "w": 632.83,
+    "h": 21
+   },
+   "nineSlicePx2x": 0,
+   "style": {
+    "background": "rgba(0, 0, 0, 0)",
+    "backgroundImage": "none",
+    "border": "0px none rgb(17, 17, 17)",
+    "radius": "0px",
+    "shadow": "none",
+    "opacity": "1",
+    "transform": "none",
+    "font": "Noto Sans KR",
+    "fontSize": "15px",
+    "fontWeight": "900",
+    "color": "rgb(17, 17, 17)",
+    "letterSpacing": "normal",
+    "mixBlendMode": "normal",
+    "filter": "none",
+    "lineHeight": "normal",
+    "textAlign": "start",
+    "textShadow": "none"
+   },
+   "pseudoInBackground": []
+  },
+  {
+   "order": 5,
+   "file": "005_2_p_글자_포커 카드 7장 중 을 골라 족보를 만드세요. 어렵.png",
+   "kind": "text",
+   "element": {
+    "tag": "p",
+    "id": "",
+    "class": "",
+    "depth": 2,
+    "elementId": 5,
+    "parentId": 3
+   },
+   "text": "포커 카드 7장 중 을 골라 족보를 만드세요. 어렵다면 을 누르면 됩니다. 로 필요 없는 카드를 바꿀 수 있고, 왼쪽 (H 키)에서 족보 예시를 볼 수 있습니다.",
+   "image": {
+    "x": 60.25,
+    "y": 26.88,
+    "w": 634.64,
+    "h": 53.12
+   },
+   "box": {
+    "x": 68.25,
+    "y": 35.88,
+    "w": 632.83,
+    "h": 36.25
+   },
+   "nineSlicePx2x": 0,
+   "style": {
+    "background": "rgba(0, 0, 0, 0)",
+    "backgroundImage": "none",
+    "border": "0px none rgb(51, 51, 51)",
+    "radius": "0px",
+    "shadow": "none",
+    "opacity": "1",
+    "transform": "none",
+    "font": "Noto Sans KR",
+    "fontSize": "12.5px",
+    "fontWeight": "400",
+    "color": "rgb(51, 51, 51)",
+    "letterSpacing": "normal",
+    "mixBlendMode": "normal",
+    "filter": "none",
+    "lineHeight": "18.125px",
+    "textAlign": "start",
+    "textShadow": "none"
+   },
+   "pseudoInBackground": []
+  },
+  {
+   "order": 6,
+   "file": "006_3_b_글자_5장.png",
+   "kind": "text",
+   "element": {
+    "tag": "b",
+    "id": "",
+    "class": "",
+    "depth": 3,
+    "elementId": 6,
+    "parentId": 5
+   },
+   "text": "5장",
+   "image": {
+    "x": 150.19,
+    "y": 26.88,
+    "w": 34.88,
+    "h": 35.0
+   },
+   "box": {
+    "x": 158.19,
+    "y": 34.88,
+    "w": 18.88,
+    "h": 19
+   },
+   "nineSlicePx2x": 0,
+   "style": {
+    "background": "rgba(0, 0, 0, 0)",
+    "backgroundImage": "none",
+    "border": "0px none rgb(178, 64, 31)",
+    "radius": "0px",
+    "shadow": "none",
+    "opacity": "1",
+    "transform": "none",
+    "font": "Noto Sans KR",
+    "fontSize": "12.5px",
+    "fontWeight": "700",
+    "color": "rgb(178, 64, 31)",
+    "letterSpacing": "normal",
+    "mixBlendMode": "normal",
+    "filter": "none",
+    "lineHeight": "18.125px",
+    "textAlign": "start",
+    "textShadow": "none"
+   },
+   "pseudoInBackground": []
+  },
+  {
+   "order": 7,
+   "file": "007_3_b_글자_[최적 5장 자동 선택].png",
+   "kind": "text",
+   "element": {
+    "tag": "b",
+    "id": "",
+    "class": "",
+    "depth": 3,
+    "elementId": 7,
+    "parentId": 5
+   },
+   "text": "[최적 5장 자동 선택]",
+   "image": {
+    "x": 351.06,
+    "y": 26.88,
+    "w": 123.83,
+    "h": 35.0
+   },
+   "box": {
+    "x": 359.06,
+    "y": 34.88,
+    "w": 107.83,
+    "h": 19
+   },
+   "nineSlicePx2x": 0,
+   "style": {
+    "background": "rgba(0, 0, 0, 0)",
+    "backgroundImage": "none",
+    "border": "0px none rgb(178, 64, 31)",
+    "radius": "0px",
+    "shadow": "none",
+    "opacity": "1",
+    "transform": "none",
+    "font": "Noto Sans KR",
+    "fontSize": "12.5px",
+    "fontWeight": "700",
+    "color": "rgb(178, 64, 31)",
+    "letterSpacing": "normal",
+    "mixBlendMode": "normal",
+    "filter": "none",
+    "lineHeight": "18.125px",
+    "textAlign": "start",
+    "textShadow": "none"
+   },
+   "pseudoInBackground": []
+  },
+  {
+   "order": 8,
+   "file": "008_3_b_글자_리롤.png",
+   "kind": "text",
+   "element": {
+    "tag": "b",
+    "id": "",
+    "class": "",
+    "depth": 3,
+    "elementId": 8,
+    "parentId": 5
+   },
+   "text": "리롤",
+   "image": {
+    "x": 553.39,
+    "y": 26.88,
+    "w": 39.0,
+    "h": 35.0
+   },
+   "box": {
+    "x": 561.39,
+    "y": 34.88,
+    "w": 23,
+    "h": 19
+   },
+   "nineSlicePx2x": 0,
+   "style": {
+    "background": "rgba(0, 0, 0, 0)",
+    "backgroundImage": "none",
+    "border": "0px none rgb(178, 64, 31)",
+    "radius": "0px",
+    "shadow": "none",
+    "opacity": "1",
+    "transform": "none",
+    "font": "Noto Sans KR",
+    "fontSize": "12.5px",
+    "fontWeight": "700",
+    "color": "rgb(178, 64, 31)",
+    "letterSpacing": "normal",
+    "mixBlendMode": "normal",
+    "filter": "none",
+    "lineHeight": "18.125px",
+    "textAlign": "start",
+    "textShadow": "none"
+   },
+   "pseudoInBackground": []
+  },
+  {
+   "order": 9,
+   "file": "009_3_b_글자_[  예시 보기].png",
+   "kind": "text",
+   "element": {
+    "tag": "b",
+    "id": "",
+    "class": "",
+    "depth": 3,
+    "elementId": 9,
+    "parentId": 5
+   },
+   "text": "[? 예시 보기]",
+   "image": {
+    "x": 158.25,
+    "y": 45,
+    "w": 84.89,
+    "h": 35
+   },
+   "box": {
+    "x": 166.25,
+    "y": 53,
+    "w": 68.89,
+    "h": 19
+   },
+   "nineSlicePx2x": 0,
+   "style": {
+    "background": "rgba(0, 0, 0, 0)",
+    "backgroundImage": "none",
+    "border": "0px none rgb(178, 64, 31)",
+    "radius": "0px",
+    "shadow": "none",
+    "opacity": "1",
+    "transform": "none",
+    "font": "Noto Sans KR",
+    "fontSize": "12.5px",
+    "fontWeight": "700",
+    "color": "rgb(178, 64, 31)",
+    "letterSpacing": "normal",
+    "mixBlendMode": "normal",
+    "filter": "none",
+    "lineHeight": "18.125px",
+    "textAlign": "start",
+    "textShadow": "none"
+   },
+   "pseudoInBackground": []
+  },
+  {
+   "order": 10,
+   "file": "010_2_button_배경.png",
+   "kind": "panel",
+   "element": {
+    "tag": "button",
+    "id": "",
+    "class": "",
+    "depth": 2,
+    "elementId": 11,
+    "parentId": 10
+   },
+   "text": "",
+   "image": {
+    "x": 687.08,
+    "y": -8,
+    "w": 141.92,
+    "h": 74
+   },
+   "box": {
+    "x": 713.08,
+    "y": 11,
+    "w": 89.92,
+    "h": 29
+   },
+   "nineSlicePx2x": 64,
+   "style": {
+    "background": "rgb(17, 17, 17)",
+    "backgroundImage": "none",
+    "border": "2px solid rgb(17, 17, 17)",
+    "radius": "6px",
+    "shadow": "none",
+    "opacity": "1",
+    "transform": "none",
+    "font": "Noto Sans KR",
+    "fontSize": "12px",
+    "fontWeight": "700",
+    "color": "rgb(255, 255, 255)",
+    "letterSpacing": "normal",
+    "mixBlendMode": "normal",
+    "filter": "none",
+    "lineHeight": "normal",
+    "textAlign": "center",
+    "textShadow": "none"
+   },
+   "pseudoInBackground": []
+  },
+  {
+   "order": 11,
+   "file": "011_2_button_글자_알겠어요.png",
+   "kind": "text",
+   "element": {
+    "tag": "button",
+    "id": "",
+    "class": "",
+    "depth": 2,
+    "elementId": 11,
+    "parentId": 10
+   },
+   "text": "알겠어요",
+   "image": {
+    "x": 727.95,
+    "y": 9,
+    "w": 60.17,
+    "h": 33
+   },
+   "box": {
+    "x": 713.08,
+    "y": 11,
+    "w": 89.92,
+    "h": 29
+   },
+   "nineSlicePx2x": 0,
+   "style": {
+    "background": "rgb(17, 17, 17)",
+    "backgroundImage": "none",
+    "border": "2px solid rgb(17, 17, 17)",
+    "radius": "6px",
+    "shadow": "none",
+    "opacity": "1",
+    "transform": "none",
+    "font": "Noto Sans KR",
+    "fontSize": "12px",
+    "fontWeight": "700",
+    "color": "rgb(255, 255, 255)",
+    "letterSpacing": "normal",
+    "mixBlendMode": "normal",
+    "filter": "none",
+    "lineHeight": "normal",
+    "textAlign": "center",
+    "textShadow": "none"
+   },
+   "pseudoInBackground": []
+  },
+  {
+   "order": 12,
+   "file": "012_2_button_배경.png",
+   "kind": "panel",
+   "element": {
+    "tag": "button",
+    "id": "",
+    "class": "",
+    "depth": 2,
+    "elementId": 12,
+    "parentId": 10
+   },
+   "text": "",
+   "image": {
+    "x": 687.08,
+    "y": 19,
+    "w": 141.92,
+    "h": 81
+   },
+   "box": {
+    "x": 713.08,
+    "y": 45,
+    "w": 89.92,
+    "h": 29
+   },
+   "nineSlicePx2x": 64,
+   "style": {
+    "background": "rgb(255, 255, 255)",
+    "backgroundImage": "none",
+    "border": "2px solid rgb(17, 17, 17)",
+    "radius": "6px",
+    "shadow": "none",
+    "opacity": "1",
+    "transform": "none",
+    "font": "Noto Sans KR",
+    "fontSize": "12px",
+    "fontWeight": "700",
+    "color": "rgb(17, 17, 17)",
+    "letterSpacing": "normal",
+    "mixBlendMode": "normal",
+    "filter": "none",
+    "lineHeight": "normal",
+    "textAlign": "center",
+    "textShadow": "none"
+   },
+   "pseudoInBackground": []
+  },
+  {
+   "order": 13,
+   "file": "013_2_button_글자_팁 그만 보기.png",
+   "kind": "text",
+   "element": {
+    "tag": "button",
+    "id": "",
+    "class": "",
+    "depth": 2,
+    "elementId": 12,
+    "parentId": 10
+   },
+   "text": "팁 그만 보기",
+   "image": {
+    "x": 719.08,
+    "y": 43,
+    "w": 77.92,
+    "h": 33
+   },
+   "box": {
+    "x": 713.08,
+    "y": 45,
+    "w": 89.92,
+    "h": 29
+   },
+   "nineSlicePx2x": 0,
+   "style": {
+    "background": "rgb(255, 255, 255)",
+    "backgroundImage": "none",
+    "border": "2px solid rgb(17, 17, 17)",
+    "radius": "6px",
+    "shadow": "none",
+    "opacity": "1",
+    "transform": "none",
+    "font": "Noto Sans KR",
+    "fontSize": "12px",
+    "fontWeight": "700",
+    "color": "rgb(17, 17, 17)",
+    "letterSpacing": "normal",
+    "mixBlendMode": "normal",
+    "filter": "none",
+    "lineHeight": "normal",
+    "textAlign": "center",
+    "textShadow": "none"
+   },
+   "pseudoInBackground": []
+  }
+ ]
+}

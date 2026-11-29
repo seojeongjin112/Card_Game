@@ -7,7 +7,7 @@ using UnityEngine.UI;
 
 namespace Poker_Card
 {
-    // 효과 카드 한 장을 글자로 보여 주는 임시 슬롯. 디자인이 나오면 이 클래스만 이미지 기반으로 바꾼다.
+    // 효과 카드 한 장을 보여 주는 슬롯. 디자인 에셋이 있으면 카드 그림(EffectCardFace)을 슬롯 크기에 맞춰 띄우고, 없으면 글자 상자로 보여 준다.
     // 위치·크기 연출(흔들림, 호버, 날아오기, 강조)은 모두 이 클래스가 한곳에서 합쳐서 적용한다.
     [RequireComponent(typeof(Button))]
     public class EffectCardSlotView : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
@@ -28,6 +28,19 @@ namespace Poker_Card
         [SerializeField] private Color _emptyColor = new Color(0.3f, 0.3f, 0.3f, 1f);
         [SerializeField] private Color _dimmedTint = new Color(0.5f, 0.5f, 0.5f, 1f);
         [SerializeField] private float _selectedScale = 1.08f;
+
+        [Header("카드 그림 (RuneUI 에셋)")]
+        [SerializeField] private string _hiddenArtPath = "컴포넌트/상대_효과카드/비공개_뒷면";
+        [SerializeField] private string _artActiveLabel = "액티브";
+        [SerializeField] private string _artPassiveLabel = "패시브";
+        [SerializeField] private string[] _artGradeLetters = { "C", "R", "E", "L" };
+        [SerializeField] private Color _artDimmedTint = new Color(0.6f, 0.6f, 0.6f, 1f);
+        [SerializeField] private Color _artGrayTint = new Color(0.55f, 0.55f, 0.55f, 1f);
+        [SerializeField] private float _tagHeightFactor = 0.13f;
+        [SerializeField] private float _tagFontFactor = 0.07f;
+        [SerializeField] private float _tagPaddingFactor = 0.08f;
+        [SerializeField] private Color _tagColor = new Color(0.067f, 0.067f, 0.067f, 1f);
+        [SerializeField] private Color _tagTextColor = Color.white;
 
         [SerializeField] private float _spotlightDimAlpha = 0.3f;
         [SerializeField] private float _spotlightScale = 1.12f;
@@ -61,6 +74,15 @@ namespace Poker_Card
         private bool _grayed;
         private Color _baseBackground;
         private Color _labelColor;
+
+        private RectTransform _artHolder;
+        private EffectCardFace _artFace;
+        private RuneUiKit.Part _hiddenArt;
+        private Image _tag;
+        private Text _tagText;
+        private bool _visualsHidden;
+        private bool _artDimmed;
+        private Vector2 _artLaidOutFor;
 
         private bool _selected;
         private SpotlightState _spotlight;
@@ -123,18 +145,22 @@ namespace Poker_Card
             _hasCard = true;
             _label.text = string.Format(_cardFormat, _gradeLabels[grade], card.DisplayName, status);
             SetBackground(dimmed ? _gradeColors[grade] * _dimmedTint : _gradeColors[grade]);
+            ShowArt(card, status, dimmed);
         }
 
         public void ShowEmpty()
         {
             _hasCard = false;
             _label.text = _emptyText;
+            HideArt();
             SetBackground(_emptyColor);
         }
 
         // 카드 얼굴을 따로 그리는 쪽이 이 슬롯을 클릭 영역으로만 쓰도록 자기 그림과 글자를 숨긴다.
         public void HideVisuals()
         {
+            _visualsHidden = true;
+            HideArt();
             SetBackground(Color.clear);
             _label.enabled = false;
         }
@@ -145,6 +171,170 @@ namespace Poker_Card
             _hasCard = true;
             _label.text = text;
             SetBackground(_emptyColor);
+            ShowHiddenArt(text);
+        }
+
+        // 그림이 있는 카드는 글자 상자 대신 카드 얼굴을 띄우고, 상태 글자는 프로토타입처럼 카드 위쪽 태그로 옮긴다.
+        private void ShowArt(EffectCardData card, string status, bool dimmed)
+        {
+            if (_visualsHidden || !RuneUiKit.Exists(EffectCardFace.GetArtPath(card)))
+            {
+                HideArt();
+                return;
+            }
+
+            EnsureArtHolder();
+            if (_artFace == null)
+            {
+                _artFace = EffectCardFace.Create(_artHolder, _label.font, EffectCardFace.ArtSize);
+            }
+
+            SetHiddenArtActive(false);
+            _artFace.gameObject.SetActive(true);
+            _artFace.Show(card, _artActiveLabel, _artPassiveLabel, string.Empty, EffectCardFace.GetGradeColor(card.Grade),
+                _artGradeLetters[(int)card.Grade]);
+            _artDimmed = dimmed;
+            ApplyArtTint();
+            ShowArtChrome(status);
+        }
+
+        private void ShowHiddenArt(string text)
+        {
+            if (_visualsHidden || !RuneUiKit.Exists(_hiddenArtPath))
+            {
+                HideArt();
+                return;
+            }
+
+            EnsureArtHolder();
+            if (_hiddenArt == null)
+            {
+                _hiddenArt = RuneUiKit.Build(_hiddenArtPath, _artHolder);
+                _hiddenArt.Root.anchorMin = _hiddenArt.Root.anchorMax = _hiddenArt.Root.pivot = new Vector2(0.5f, 0.5f);
+                _hiddenArt.Root.anchoredPosition = Vector2.zero;
+                float fit = Mathf.Min(EffectCardFace.ArtSize.x / _hiddenArt.Size.x, EffectCardFace.ArtSize.y / _hiddenArt.Size.y);
+                _hiddenArt.Root.localScale = new Vector3(fit, fit, 1f);
+            }
+
+            if (_artFace != null)
+            {
+                _artFace.gameObject.SetActive(false);
+            }
+
+            SetHiddenArtActive(true);
+            ShowArtChrome(text);
+        }
+
+        private void ShowArtChrome(string status)
+        {
+            _artHolder.gameObject.SetActive(true);
+            _background.color = Color.clear;
+            _label.enabled = false;
+            _tagText.text = status;
+            _tag.gameObject.SetActive(!string.IsNullOrEmpty(status));
+            _artLaidOutFor = Vector2.zero;
+            LayoutArt();
+        }
+
+        private void HideArt()
+        {
+            if (_artHolder == null)
+            {
+                return;
+            }
+
+            _artHolder.gameObject.SetActive(false);
+            _tag.gameObject.SetActive(false);
+            if (!_visualsHidden)
+            {
+                _label.enabled = true;
+            }
+        }
+
+        private void SetHiddenArtActive(bool active)
+        {
+            if (_hiddenArt != null)
+            {
+                _hiddenArt.Root.gameObject.SetActive(active);
+            }
+        }
+
+        private void EnsureArtHolder()
+        {
+            if (_artHolder != null)
+            {
+                return;
+            }
+
+            var go = new GameObject("CardArt", typeof(RectTransform));
+            go.layer = gameObject.layer;
+            go.transform.SetParent(transform, false);
+            go.transform.SetSiblingIndex(_background.transform.GetSiblingIndex() + 1);
+            _artHolder = (RectTransform)go.transform;
+            _artHolder.anchorMin = _artHolder.anchorMax = _artHolder.pivot = new Vector2(0.5f, 0.5f);
+            _artHolder.sizeDelta = Vector2.zero;
+
+            var tagGo = new GameObject("StatusTag", typeof(RectTransform));
+            tagGo.layer = gameObject.layer;
+            tagGo.transform.SetParent(transform, false);
+            _tag = tagGo.AddComponent<Image>();
+            _tag.color = _tagColor;
+            _tag.raycastTarget = false;
+            var tagRect = _tag.rectTransform;
+            tagRect.anchorMin = tagRect.anchorMax = tagRect.pivot = new Vector2(0.5f, 1f);
+
+            var textGo = new GameObject("Text", typeof(RectTransform));
+            textGo.layer = gameObject.layer;
+            textGo.transform.SetParent(tagRect, false);
+            _tagText = textGo.AddComponent<Text>();
+            _tagText.font = _label.font;
+            _tagText.fontStyle = FontStyle.Bold;
+            _tagText.alignment = TextAnchor.MiddleCenter;
+            _tagText.horizontalOverflow = HorizontalWrapMode.Overflow;
+            _tagText.verticalOverflow = VerticalWrapMode.Overflow;
+            _tagText.color = _tagTextColor;
+            _tagText.raycastTarget = false;
+            var textRect = _tagText.rectTransform;
+            textRect.anchorMin = Vector2.zero;
+            textRect.anchorMax = Vector2.one;
+            textRect.offsetMin = textRect.offsetMax = Vector2.zero;
+        }
+
+        // 슬롯 크기는 레이아웃이 나중에 정하므로, 크기가 바뀔 때마다 카드 그림 배율과 태그 크기를 다시 맞춘다.
+        private void LayoutArt()
+        {
+            if (_artHolder == null || !_artHolder.gameObject.activeSelf)
+            {
+                return;
+            }
+
+            var size = ((RectTransform)transform).rect.size;
+            if (size == _artLaidOutFor || size.x <= 0f || size.y <= 0f)
+            {
+                return;
+            }
+
+            _artLaidOutFor = size;
+            var art = EffectCardFace.ArtSize;
+            float scale = Mathf.Min(size.x / art.x, size.y / art.y);
+            _artHolder.localScale = new Vector3(scale, scale, 1f);
+
+            float tagHeight = size.y * _tagHeightFactor;
+            _tagText.fontSize = Mathf.Max(1, Mathf.RoundToInt(size.y * _tagFontFactor));
+            var tagRect = _tag.rectTransform;
+            tagRect.anchoredPosition = new Vector2(0f, tagHeight * 0.5f);
+            tagRect.sizeDelta = new Vector2(_tagText.preferredWidth + size.x * _tagPaddingFactor, tagHeight);
+        }
+
+        private void ApplyArtTint()
+        {
+            if (_artFace == null)
+            {
+                return;
+            }
+
+            var tint = _grayed ? _artGrayTint : _artDimmed ? _artDimmedTint : Color.white;
+            _artFace.SetTint(tint);
         }
 
         // 눌러서 쓸 수 있는 카드만 버튼이 반응하게 해서 패시브나 사용한 카드를 눌러도 아무 일이 없음을 보여 준다.
@@ -205,6 +395,7 @@ namespace Poker_Card
             }
 
             _swayClock += dt;
+            LayoutArt();
             _hoverK = Mathf.MoveTowards(_hoverK, _hovered ? 1f : 0f, dt / _hoverSeconds);
             ApplyVisuals();
         }
@@ -313,6 +504,7 @@ namespace Poker_Card
 
                 _grayed = gray;
                 SetBackground(_baseBackground);
+                ApplyArtTint();
                 if (gray)
                 {
                     _label.color = Desaturate(_labelColor);
@@ -328,7 +520,8 @@ namespace Poker_Card
         private void SetBackground(Color color)
         {
             _baseBackground = color;
-            _background.color = _grayed ? Desaturate(color) : color;
+            bool artShown = _artHolder != null && _artHolder.gameObject.activeSelf;
+            _background.color = artShown ? Color.clear : _grayed ? Desaturate(color) : color;
         }
 
         private Color Desaturate(Color color)

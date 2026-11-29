@@ -1,0 +1,71 @@
+{
+ "set": "효과덱_남은장수",
+ "pixelScale": 2,
+ "font": "VT323",
+ "fontSize": "30px",
+ "fontWeight": "900",
+ "color": "rgb(255, 255, 255)",
+ "textShadow": "rgb(0, 0, 0) 0px 1px 0px, rgb(0, 0, 0) 0px 0px 6px",
+ "glyphs": [
+  {
+   "char": "0",
+   "file": "0.png",
+   "w": 24,
+   "h": 42.0
+  },
+  {
+   "char": "1",
+   "file": "1.png",
+   "w": 24,
+   "h": 42.0
+  },
+  {
+   "char": "2",
+   "file": "2.png",
+   "w": 24,
+   "h": 42.0
+  },
+  {
+   "char": "3",
+   "file": "3.png",
+   "w": 24,
+   "h": 42.0
+  },
+  {
+   "char": "4",
+   "file": "4.png",
+   "w": 24,
+   "h": 42.0
+  },
+  {
+   "char": "5",
+   "file": "5.png",
+   "w": 24,
+   "h": 42.0
+  },
+  {
+   "char": "6",
+   "file": "6.png",
+   "w": 24,
+   "h": 42.0
+  },
+  {
+   "char": "7",
+   "file": "7.png",
+   "w": 24,
+   "h": 42.0
+  },
+  {
+   "char": "8",
+   "file": "8.png",
+   "w": 24,
+   "h": 42.0
+  },
+  {
+   "char": "9",
+   "file": "9.png",
+   "w": 24,
+   "h": 42.0
+  }
+ ]
+}

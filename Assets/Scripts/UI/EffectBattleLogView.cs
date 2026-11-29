@@ -10,6 +10,8 @@ namespace Poker_Card
     public class EffectBattleLogView : MonoBehaviour
     {
         [SerializeField] private Text _text;
+        [SerializeField] private string _skinPath = "컴포넌트/전투로그";
+        [SerializeField] private string _skinLayer = "log_배경";
         [SerializeField] private int _maxLines = 40;
         [SerializeField] private string _lineFormat = "R{0}  {1}";
         [SerializeField] private string _playerLabel = "나";
@@ -31,6 +33,21 @@ namespace Poker_Card
 
         private readonly List<string> _lines = new List<string>();
         private EffectBattleCoordinator _coordinator;
+
+        // 로그 패널 바탕만 RuneUI 그림으로 바꾼다. 글자는 사건에 따라 달라지므로 계속 코드가 쓴다.
+        private void Awake()
+        {
+            var image = GetComponent<Image>();
+            var sprite = RuneUiKit.LoadBoxSprite(_skinPath, _skinLayer);
+            if (image == null || sprite == null)
+            {
+                return;
+            }
+
+            image.sprite = sprite;
+            image.type = Image.Type.Sliced;
+            image.color = Color.white;
+        }
 
         private void OnEnable()
         {

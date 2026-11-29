@@ -1,0 +1,580 @@
+{
+ "component": "명예의전당_MVP카드",
+ "state": "기본",
+ "pixelScale": 2,
+ "size": {
+  "w": 230,
+  "h": 330
+ },
+ "preview": "_원본_합친모습.png",
+ "previewOffset": {
+  "x": -28,
+  "y": -28
+ },
+ "layers": [
+  {
+   "order": 1,
+   "file": "001_0_hf-card_배경.png",
+   "kind": "panel",
+   "element": {
+    "tag": "div",
+    "id": "",
+    "class": "hf-card",
+    "depth": 0,
+    "elementId": 1,
+    "parentId": 0
+   },
+   "text": "",
+   "image": {
+    "x": -26,
+    "y": -26,
+    "w": 282,
+    "h": 382
+   },
+   "box": {
+    "x": 0,
+    "y": 0,
+    "w": 230,
+    "h": 330
+   },
+   "nineSlicePx2x": 80,
+   "style": {
+    "background": "rgb(255, 255, 255)",
+    "backgroundImage": "none",
+    "border": "5px solid rgb(17, 17, 17)",
+    "radius": "14px",
+    "shadow": "rgb(42, 107, 189) 10px 10px 0px 0px",
+    "opacity": "1",
+    "transform": "matrix(1, 0, 0, 1, 0, 0)",
+    "font": "Noto Sans KR",
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "color": "rgb(17, 17, 17)",
+    "letterSpacing": "normal",
+    "mixBlendMode": "normal",
+    "filter": "none",
+    "lineHeight": "normal",
+    "textAlign": "start",
+    "textShadow": "none"
+   },
+   "pseudoInBackground": []
+  },
+  {
+   "order": 2,
+   "file": "002_2_tagb_배경.png",
+   "kind": "panel",
+   "element": {
+    "tag": "span",
+    "id": "",
+    "class": "tagb win",
+    "depth": 2,
+    "elementId": 3,
+    "parentId": 2
+   },
+   "text": "",
+   "image": {
+    "x": -5,
+    "y": -7,
+    "w": 138.33,
+    "h": 75
+   },
+   "box": {
+    "x": 21,
+    "y": 19,
+    "w": 86.33,
+    "h": 23
+   },
+   "nineSlicePx2x": 64,
+   "style": {
+    "background": "rgb(42, 107, 189)",
+    "backgroundImage": "none",
+    "border": "0px none rgb(255, 255, 255)",
+    "radius": "6px",
+    "shadow": "none",
+    "opacity": "1",
+    "transform": "none",
+    "font": "Noto Sans KR",
+    "fontSize": "12px",
+    "fontWeight": "900",
+    "color": "rgb(255, 255, 255)",
+    "letterSpacing": "normal",
+    "mixBlendMode": "normal",
+    "filter": "none",
+    "lineHeight": "normal",
+    "textAlign": "start",
+    "textShadow": "none"
+   },
+   "pseudoInBackground": []
+  },
+  {
+   "order": 3,
+   "file": "003_2_tagb_글자_내 진영 MVP.png",
+   "kind": "text",
+   "element": {
+    "tag": "span",
+    "id": "",
+    "class": "tagb win",
+    "depth": 2,
+    "elementId": 3,
+    "parentId": 2
+   },
+   "text": "내 진영 MVP",
+   "image": {
+    "x": 23,
+    "y": 14,
+    "w": 82.33,
+    "h": 33
+   },
+   "box": {
+    "x": 21,
+    "y": 19,
+    "w": 86.33,
+    "h": 23
+   },
+   "nineSlicePx2x": 0,
+   "style": {
+    "background": "rgb(42, 107, 189)",
+    "backgroundImage": "none",
+    "border": "0px none rgb(255, 255, 255)",
+    "radius": "6px",
+    "shadow": "none",
+    "opacity": "1",
+    "transform": "none",
+    "font": "Noto Sans KR",
+    "fontSize": "12px",
+    "fontWeight": "900",
+    "color": "rgb(255, 255, 255)",
+    "letterSpacing": "normal",
+    "mixBlendMode": "normal",
+    "filter": "none",
+    "lineHeight": "normal",
+    "textAlign": "start",
+    "textShadow": "none"
+   },
+   "pseudoInBackground": []
+  },
+  {
+   "order": 4,
+   "file": "004_2_pix_글자_ACTIVE.png",
+   "kind": "text",
+   "element": {
+    "tag": "span",
+    "id": "",
+    "class": "pix",
+    "depth": 2,
+    "elementId": 4,
+    "parentId": 2
+   },
+   "text": "ACTIVE",
+   "image": {
+    "x": 161,
+    "y": 16,
+    "w": 56,
+    "h": 29
+   },
+   "box": {
+    "x": 169,
+    "y": 24,
+    "w": 40,
+    "h": 13
+   },
+   "nineSlicePx2x": 0,
+   "style": {
+    "background": "rgba(0, 0, 0, 0)",
+    "backgroundImage": "none",
+    "border": "0px none rgb(17, 17, 17)",
+    "radius": "0px",
+    "shadow": "none",
+    "opacity": "1",
+    "transform": "none",
+    "font": "Silkscreen",
+    "fontSize": "10px",
+    "fontWeight": "400",
+    "color": "rgb(17, 17, 17)",
+    "letterSpacing": "normal",
+    "mixBlendMode": "normal",
+    "filter": "none",
+    "lineHeight": "normal",
+    "textAlign": "start",
+    "textShadow": "none"
+   },
+   "pseudoInBackground": []
+  },
+  {
+   "order": 5,
+   "file": "005_2_cc_배경.png",
+   "kind": "panel",
+   "element": {
+    "tag": "span",
+    "id": "",
+    "class": "cc",
+    "depth": 2,
+    "elementId": 6,
+    "parentId": 5
+   },
+   "text": "",
+   "image": {
+    "x": -5,
+    "y": 32,
+    "w": 119.17,
+    "h": 82
+   },
+   "box": {
+    "x": 21,
+    "y": 58,
+    "w": 67.17,
+    "h": 30
+   },
+   "nineSlicePx2x": 60,
+   "style": {
+    "background": "rgb(255, 255, 255)",
+    "backgroundImage": "none",
+    "border": "0px none rgb(17, 17, 17)",
+    "radius": "4px",
+    "shadow": "none",
+    "opacity": "1",
+    "transform": "none",
+    "font": "Libre Baskerville",
+    "fontSize": "30px",
+    "fontWeight": "700",
+    "color": "rgb(17, 17, 17)",
+    "letterSpacing": "-1.2px",
+    "mixBlendMode": "normal",
+    "filter": "none",
+    "lineHeight": "30px",
+    "textAlign": "start",
+    "textShadow": "none"
+   },
+   "pseudoInBackground": []
+  },
+  {
+   "order": 6,
+   "file": "006_3_b_글자_Q.png",
+   "kind": "text",
+   "element": {
+    "tag": "b",
+    "id": "",
+    "class": "",
+    "depth": 3,
+    "elementId": 7,
+    "parentId": 6
+   },
+   "text": "Q",
+   "image": {
+    "x": 20.5,
+    "y": 46,
+    "w": 43.28,
+    "h": 53
+   },
+   "box": {
+    "x": 28.5,
+    "y": 58,
+    "w": 27.28,
+    "h": 30
+   },
+   "nineSlicePx2x": 0,
+   "style": {
+    "background": "rgba(0, 0, 0, 0)",
+    "backgroundImage": "none",
+    "border": "0px none rgb(17, 17, 17)",
+    "radius": "0px",
+    "shadow": "none",
+    "opacity": "1",
+    "transform": "none",
+    "font": "Libre Baskerville",
+    "fontSize": "30px",
+    "fontWeight": "900",
+    "color": "rgb(17, 17, 17)",
+    "letterSpacing": "-1.2px",
+    "mixBlendMode": "normal",
+    "filter": "none",
+    "lineHeight": "30px",
+    "textAlign": "start",
+    "textShadow": "none"
+   },
+   "pseudoInBackground": []
+  },
+  {
+   "order": 7,
+   "file": "007_3_svg_그래픽.png",
+   "kind": "image",
+   "element": {
+    "tag": "svg",
+    "id": "",
+    "class": "",
+    "depth": 3,
+    "elementId": 8,
+    "parentId": 6
+   },
+   "text": "",
+   "image": {
+    "x": 54.17,
+    "y": 57.75,
+    "w": 30.5,
+    "h": 30.5
+   },
+   "box": {
+    "x": 58.17,
+    "y": 61.75,
+    "w": 22.5,
+    "h": 22.5
+   },
+   "nineSlicePx2x": 0,
+   "style": {
+    "background": "rgba(0, 0, 0, 0)",
+    "backgroundImage": "none",
+    "border": "0px none rgb(17, 17, 17)",
+    "radius": "0px",
+    "shadow": "none",
+    "opacity": "1",
+    "transform": "none",
+    "font": "Libre Baskerville",
+    "fontSize": "30px",
+    "fontWeight": "700",
+    "color": "rgb(17, 17, 17)",
+    "letterSpacing": "-1.2px",
+    "mixBlendMode": "normal",
+    "filter": "none",
+    "lineHeight": "30px",
+    "textAlign": "start",
+    "textShadow": "none"
+   },
+   "pseudoInBackground": []
+  },
+  {
+   "order": 8,
+   "file": "008_1_h2_글자_심판.png",
+   "kind": "text",
+   "element": {
+    "tag": "h2",
+    "id": "",
+    "class": "",
+    "depth": 1,
+    "elementId": 9,
+    "parentId": 1
+   },
+   "text": "심판",
+   "image": {
+    "x": 13,
+    "y": 84,
+    "w": 82.25,
+    "h": 68
+   },
+   "box": {
+    "x": 21,
+    "y": 92,
+    "w": 188,
+    "h": 52
+   },
+   "nineSlicePx2x": 0,
+   "style": {
+    "background": "rgba(0, 0, 0, 0)",
+    "backgroundImage": "none",
+    "border": "0px none rgb(17, 17, 17)",
+    "radius": "0px",
+    "shadow": "none",
+    "opacity": "1",
+    "transform": "none",
+    "font": "Noto Sans KR",
+    "fontSize": "36px",
+    "fontWeight": "900",
+    "color": "rgb(17, 17, 17)",
+    "letterSpacing": "normal",
+    "mixBlendMode": "normal",
+    "filter": "none",
+    "lineHeight": "normal",
+    "textAlign": "start",
+    "textShadow": "none"
+   },
+   "pseudoInBackground": []
+  },
+  {
+   "order": 9,
+   "file": "009_2_ico_그래픽.png",
+   "kind": "image",
+   "element": {
+    "tag": "svg",
+    "id": "",
+    "class": "ico",
+    "depth": 2,
+    "elementId": 11,
+    "parentId": 10
+   },
+   "text": "",
+   "image": {
+    "x": 79,
+    "y": 150.91,
+    "w": 72,
+    "h": 72.0
+   },
+   "box": {
+    "x": 83,
+    "y": 154.91,
+    "w": 64,
+    "h": 64
+   },
+   "nineSlicePx2x": 0,
+   "style": {
+    "background": "rgba(0, 0, 0, 0)",
+    "backgroundImage": "none",
+    "border": "0px none rgb(17, 17, 17)",
+    "radius": "0px",
+    "shadow": "none",
+    "opacity": "1",
+    "transform": "none",
+    "font": "Noto Sans KR",
+    "fontSize": "16px",
+    "fontWeight": "400",
+    "color": "rgb(17, 17, 17)",
+    "letterSpacing": "normal",
+    "mixBlendMode": "normal",
+    "filter": "none",
+    "lineHeight": "normal",
+    "textAlign": "start",
+    "textShadow": "none"
+   },
+   "pseudoInBackground": []
+  },
+  {
+   "order": 10,
+   "file": "010_1_small_글자_이번 판, 이 카드가 추가한 피해.png",
+   "kind": "text",
+   "element": {
+    "tag": "small",
+    "id": "",
+    "class": "",
+    "depth": 1,
+    "elementId": 12,
+    "parentId": 1
+   },
+   "text": "이번 판, 이 카드가 추가한 피해",
+   "image": {
+    "x": 13,
+    "y": 226.81,
+    "w": 143.2,
+    "h": 31.0
+   },
+   "box": {
+    "x": 21,
+    "y": 234.81,
+    "w": 188,
+    "h": 15
+   },
+   "nineSlicePx2x": 0,
+   "style": {
+    "background": "rgba(0, 0, 0, 0)",
+    "backgroundImage": "none",
+    "border": "0px none rgb(102, 102, 102)",
+    "radius": "0px",
+    "shadow": "none",
+    "opacity": "1",
+    "transform": "none",
+    "font": "Noto Sans KR",
+    "fontSize": "10px",
+    "fontWeight": "400",
+    "color": "rgb(102, 102, 102)",
+    "letterSpacing": "normal",
+    "mixBlendMode": "normal",
+    "filter": "none",
+    "lineHeight": "normal",
+    "textAlign": "start",
+    "textShadow": "none"
+   },
+   "pseudoInBackground": []
+  },
+  {
+   "order": 11,
+   "file": "011_2_hfNum_num_글자_0.png",
+   "kind": "text",
+   "element": {
+    "tag": "b",
+    "id": "hfNum",
+    "class": "num",
+    "depth": 2,
+    "elementId": 14,
+    "parentId": 13
+   },
+   "text": "0",
+   "image": {
+    "x": 13,
+    "y": 237.81,
+    "w": 43.2,
+    "h": 84.0
+   },
+   "box": {
+    "x": 21,
+    "y": 249.81,
+    "w": 27.2,
+    "h": 61.19
+   },
+   "nineSlicePx2x": 0,
+   "style": {
+    "background": "rgba(0, 0, 0, 0)",
+    "backgroundImage": "none",
+    "border": "0px none rgb(42, 107, 189)",
+    "radius": "0px",
+    "shadow": "none",
+    "opacity": "1",
+    "transform": "none",
+    "font": "VT323",
+    "fontSize": "68px",
+    "fontWeight": "700",
+    "color": "rgb(42, 107, 189)",
+    "letterSpacing": "normal",
+    "mixBlendMode": "normal",
+    "filter": "none",
+    "lineHeight": "61.2px",
+    "textAlign": "start",
+    "textShadow": "none"
+   },
+   "pseudoInBackground": []
+  },
+  {
+   "order": 12,
+   "file": "012_2_span_글자_사용 0회.png",
+   "kind": "text",
+   "element": {
+    "tag": "span",
+    "id": "",
+    "class": "",
+    "depth": 2,
+    "elementId": 15,
+    "parentId": 13
+   },
+   "text": "사용 0회",
+   "image": {
+    "x": 157.2,
+    "y": 277.81,
+    "w": 59.8,
+    "h": 33.0
+   },
+   "box": {
+    "x": 165.2,
+    "y": 285.81,
+    "w": 43.8,
+    "h": 17
+   },
+   "nineSlicePx2x": 0,
+   "style": {
+    "background": "rgba(0, 0, 0, 0)",
+    "backgroundImage": "none",
+    "border": "0px none rgb(17, 17, 17)",
+    "radius": "0px",
+    "shadow": "none",
+    "opacity": "1",
+    "transform": "none",
+    "font": "Noto Sans KR",
+    "fontSize": "12px",
+    "fontWeight": "900",
+    "color": "rgb(17, 17, 17)",
+    "letterSpacing": "normal",
+    "mixBlendMode": "normal",
+    "filter": "none",
+    "lineHeight": "normal",
+    "textAlign": "start",
+    "textShadow": "none"
+   },
+   "pseudoInBackground": []
+  }
+ ]
+}

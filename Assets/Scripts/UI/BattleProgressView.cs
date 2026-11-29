@@ -35,6 +35,33 @@ namespace Poker_Card
             string.Empty
         };
 
+        [Header("RuneUI 그림 (현재 단계 줄의 주황 알약)")]
+        [SerializeField] private string _stepSkinPath = "컴포넌트/단계표시";
+        [SerializeField] private string _stepSkinLayer = "on_배경";
+        [SerializeField] private float _stepShadowCss = 4f;
+        [SerializeField] private Color _stepShadowColor = new Color(0.64f, 0.23f, 0.15f, 1f);
+
+        private void Awake()
+        {
+            var sprite = RuneUiKit.LoadBoxSprite(_stepSkinPath, _stepSkinLayer);
+            if (sprite == null)
+            {
+                return;
+            }
+
+            // 그림에 이미 주황색이 들어 있어서 강조 색은 흰색(원래 그림 그대로)으로 바꾼다. 평소 줄은 투명이라 그대로 둔다.
+            _activeColor = Color.white;
+            float shadow = _stepShadowCss * RuneUiKit.Scale;
+            foreach (var row in _stepRows)
+            {
+                row.sprite = sprite;
+                row.type = Image.Type.Sliced;
+                var effect = row.gameObject.AddComponent<Shadow>();
+                effect.effectDistance = new Vector2(0f, -shadow);
+                effect.effectColor = _stepShadowColor;
+            }
+        }
+
         // 단계가 바뀌었음을 알린다. 가운데 상자처럼 단계마다 구성이 달라지는 쪽이 자기 내용을 다시 그리는 데 쓴다.
         public event Action<int, BattlePhase> PhaseShown;
 

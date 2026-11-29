@@ -1,0 +1,79 @@
+using System.IO;
+using UnityEditor;
+using UnityEngine;
+
+namespace Poker_Card.EditorTools
+{
+    // Assets/Resources/RuneUI 아래의 분해 UI 이미지를 들여올 때 설정을 맞춘다.
+    // PNG는 1440x810 화면의 2배 해상도로 그려졌고 우리 무대는 1920x1080이므로, 2 × (1440/1920) = 1.5배 → Pixels Per Unit 150이면
+    // 무대 좌표 한 칸과 PNG가 같은 크기가 된다. 9-slice 테두리는 같은 폴더의 layout.json(nineSlicePx2x)에서 읽는다.
+    public class RuneUiImporter : AssetPostprocessor
+    {
+        private const string Root = "Assets/Resources/RuneUI/";
+        private const float PixelsPerUnit = 150f;
+
+        private void OnPreprocessTexture()
+        {
+            if (!assetPath.StartsWith(Root))
+            {
+                return;
+            }
+
+            var importer = (TextureImporter)assetImporter;
+            importer.textureType = TextureImporterType.Sprite;
+            importer.spriteImportMode = SpriteImportMode.Single;
+            importer.spritePixelsPerUnit = PixelsPerUnit;
+            importer.mipmapEnabled = false;
+            importer.alphaIsTransparency = true;
+            importer.textureCompression = TextureImporterCompression.Uncompressed;
+            importer.filterMode = FilterMode.Bilinear;
+            importer.wrapMode = TextureWrapMode.Clamp;
+
+            int border = ReadNineSlice(assetPath);
+            if (border > 0)
+            {
+                var settings = new TextureImporterSettings();
+                importer.ReadTextureSettings(settings);
+                settings.spriteBorder = new Vector4(border, border, border, border);
+                importer.SetTextureSettings(settings);
+            }
+        }
+
+        // 같은 폴더의 layout.json에서 이 파일 이름의 nineSlicePx2x 값을 찾는다. 간단한 글자 검색으로 충분하다.
+        private static int ReadNineSlice(string path)
+        {
+            string folder = Path.GetDirectoryName(path);
+            string layout = Path.Combine(folder ?? string.Empty, "layout.json");
+            if (!File.Exists(layout))
+            {
+                return 0;
+            }
+
+            string json = File.ReadAllText(layout);
+            string key = "\"file\": \"" + Path.GetFileName(path) + "\"";
+            int index = json.IndexOf(key, System.StringComparison.Ordinal);
+            if (index < 0)
+            {
+                return 0;
+            }
+
+            int slice = json.IndexOf("\"nineSlicePx2x\":", index, System.StringComparison.Ordinal);
+            int next = json.IndexOf("\"file\":", index + key.Length, System.StringComparison.Ordinal);
+            if (slice < 0 || (next >= 0 && slice > next))
+            {
+                return 0;
+            }
+
+            int start = slice + "\"nineSlicePx2x\":".Length;
+            int end = start;
+            while (end < json.Length && (char.IsWhiteSpace(json[end]) || char.IsDigit(json[end]) || json[end] == '.'))
+            {
+                end++;
+            }
+
+            float.TryParse(json.Substring(start, end - start).Trim(), System.Globalization.NumberStyles.Float,
+                System.Globalization.CultureInfo.InvariantCulture, out float value);
+            return Mathf.RoundToInt(value);
+        }
+    }
+}

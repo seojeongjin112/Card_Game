@@ -1,0 +1,71 @@
+{
+ "set": "족보점수표_숫자",
+ "pixelScale": 2,
+ "font": "VT323",
+ "fontSize": "20px",
+ "fontWeight": "700",
+ "color": "rgb(255, 224, 138)",
+ "textShadow": "none",
+ "glyphs": [
+  {
+   "char": "0",
+   "file": "0.png",
+   "w": 20,
+   "h": 32
+  },
+  {
+   "char": "1",
+   "file": "1.png",
+   "w": 20,
+   "h": 32
+  },
+  {
+   "char": "2",
+   "file": "2.png",
+   "w": 20,
+   "h": 32
+  },
+  {
+   "char": "3",
+   "file": "3.png",
+   "w": 20,
+   "h": 32
+  },
+  {
+   "char": "4",
+   "file": "4.png",
+   "w": 20,
+   "h": 32
+  },
+  {
+   "char": "5",
+   "file": "5.png",
+   "w": 20,
+   "h": 32
+  },
+  {
+   "char": "6",
+   "file": "6.png",
+   "w": 20,
+   "h": 32
+  },
+  {
+   "char": "7",
+   "file": "7.png",
+   "w": 20,
+   "h": 32
+  },
+  {
+   "char": "8",
+   "file": "8.png",
+   "w": 20,
+   "h": 32
+  },
+  {
+   "char": "9",
+   "file": "9.png",
+   "w": 20,
+   "h": 32
+  }
+ ]
+}
