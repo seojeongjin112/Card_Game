@@ -257,6 +257,7 @@ namespace Poker_Card
             {
                 _charging = true;
                 _chargeClock = 0f;
+                GameAudio.Play(card.Grade == EffectGrade.Legend ? SoundId.GradeChargeLegend : SoundId.GradeChargeEpic);
                 _revealTimer = charge;
                 return;
             }
@@ -279,6 +280,7 @@ namespace Poker_Card
         // 프로토타입의 backOut / frontIn: 뒷면이 먼저 좁아져 사라지고, 잠시 뒤 앞면이 튕기며 펴진다.
         private void StartFlip(int index)
         {
+            GameAudio.Play(SoundId.CardFlip);
             EnsureFlipClocks();
             _flipClock[index] = 0f;
             ApplyFlip(index);
@@ -427,6 +429,7 @@ namespace Poker_Card
                 return;
             }
 
+            GameAudio.Play(SoundId.UiConfirm);
             int discard = draft.NeedsReplace ? _selectedDiscard : -1;
             var picked = draft.Offer[_selectedOffer];
 
@@ -467,6 +470,7 @@ namespace Poker_Card
                 _selectedOffer = -1;
                 _selectedDiscard = -1;
                 _wasOpen = true;
+                GameAudio.Play(SoundId.UiOpen);
                 StartReveal();
             }
 

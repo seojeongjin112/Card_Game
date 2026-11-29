@@ -79,6 +79,16 @@ namespace Poker_Card
         {
             _text.text = message;
             ApplySkin(kind);
+
+            // 경고는 오류음, 성공은 알림음으로 알려 준다. 일반 안내는 조용히 뜬다.
+            if (kind == Kind.Warning)
+            {
+                Core.GameAudio.Play(Core.SoundId.UiError);
+            }
+            else if (kind == Kind.Success)
+            {
+                Core.GameAudio.Play(Core.SoundId.UiNotify);
+            }
             _clock = 0f;
             transform.SetAsLastSibling();
         }

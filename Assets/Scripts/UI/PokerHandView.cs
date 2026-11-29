@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Core;
 using UnityEngine;
 
 namespace Poker_Card
@@ -179,7 +180,11 @@ namespace Poker_Card
                 return;
             }
 
-            _selection.TryToggle(index);
+            // 6장째처럼 고를 수 없는 경우에는 바뀌지 않으므로 소리도 내지 않는다.
+            if (_selection.TryToggle(index))
+            {
+                GameAudio.Play(_selection.IsSelected(index) ? SoundId.CardSelect : SoundId.CardDeselect);
+            }
         }
 
         private void OnRerollButtonClicked()
@@ -195,6 +200,11 @@ namespace Poker_Card
             }
 
             _isRerollMode = !_isRerollMode;
+            if (_isRerollMode)
+            {
+                GameAudio.Play(SoundId.CardRerollMark);
+            }
+
             RefreshView();
         }
 
@@ -211,6 +221,7 @@ namespace Poker_Card
 
             _hand[index] = replacement;
             _slots[index].PlayFlipTo(replacement.Sprite);
+            GameAudio.Play(SoundId.CardRerollRun);
 
             // 선택 해제가 이벤트로 화면을 갱신한다. 선택돼 있지 않았다면 직접 갱신해야 한다.
             if (!_selection.Remove(index))

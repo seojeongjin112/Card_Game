@@ -1,4 +1,5 @@
 using System;
+using Core;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -209,6 +210,12 @@ namespace Poker_Card
 
             if (_dealing)
             {
+                // 기다리던 카드가 날아오기 시작하는 순간 분배 소리를 낸다(카드마다 시차가 있어 차르륵 들린다).
+                if (_dealTime < 0f && _dealTime + dt >= 0f)
+                {
+                    GameAudio.Play(SoundId.CardDeal);
+                }
+
                 _dealTime += dt;
                 if (_dealTime >= _dealDuration)
                 {

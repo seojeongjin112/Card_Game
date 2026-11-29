@@ -279,6 +279,15 @@ namespace Poker_Card
         [SerializeField] private Vector2 _dangerFalloff = new Vector2(0.1f, 0.175f);
         [SerializeField] private float _clutchEnterRatio = 0.35f;
         [SerializeField] private float _clutchExitRatio = 0.45f;
+
+        [Header("전투 배경음악 분위기 (프로토타입 battleMood: 우세·열세는 30%p 차이에서 들어가고 20%p 아래로 내려오면 나온다)")]
+        [SerializeField] private float _musicLeadEnterGap = 0.3f;
+        [SerializeField] private float _musicLeadExitGap = 0.2f;
+
+        private MusicId _musicMood = MusicId.None;
+
+        // 점수 카운트업 동안 이 간격마다 째깍 소리를 낸다.
+        [SerializeField] private float _scoreTickInterval = 0.07f;
         [SerializeField] private Color _clutchColor = new Color(0.745f, 0.157f, 1f, 1f);
         [SerializeField] private float _clutchStartAlpha = 0.4f;
         [SerializeField] private float _clutchMidAlpha = 0.55f;
@@ -478,6 +487,7 @@ namespace Poker_Card
             BuildHudReactions();
             ShowRivalDifficulty();
             _started = true;
+            RefreshMood();
             if (_settleSummary != null)
             {
                 _settleSummary.SetDirected(true);
@@ -629,6 +639,7 @@ namespace Poker_Card
             bool danger = alive && mine <= _dangerHpRatio;
             if (danger && !_dangerVignette.IsActive)
             {
+                GameAudio.Play(SoundId.BattleHpDanger);
                 _dangerVignette.Show(_dangerColor, _dangerStartAlpha, _dangerMidAlpha, _dangerPeriod, _vignetteFadeSeconds);
             }
             else if (!danger && _dangerVignette.IsActive)
@@ -646,6 +657,40 @@ namespace Poker_Card
             {
                 _clutchVignette.Hide();
             }
+
+            UpdateBattleMusic(mine, theirs, alive);
+        }
+
+        // 접전(둘 다 HP 낮음)이 가장 먼저, 그다음 우세·열세, 아니면 평소 음악. 내 HP가 위험하면 차이와 상관없이 열세 음악이다.
+        // 승패가 난 뒤에는 결과 음악을 덮어쓰지 않도록 바꾸지 않는다.
+        private void UpdateBattleMusic(float mine, float theirs, bool alive)
+        {
+            if (!alive)
+            {
+                return;
+            }
+
+            float gap = mine - theirs;
+            MusicId mood;
+            if (_clutchOn)
+            {
+                mood = MusicId.BattleClose;
+            }
+            else if (gap >= (_musicMood == MusicId.BattleWinning ? _musicLeadExitGap : _musicLeadEnterGap))
+            {
+                mood = MusicId.BattleWinning;
+            }
+            else if (-gap >= (_musicMood == MusicId.BattleLosing ? _musicLeadExitGap : _musicLeadEnterGap) || mine <= _dangerHpRatio)
+            {
+                mood = MusicId.BattleLosing;
+            }
+            else
+            {
+                mood = MusicId.BattleNormal;
+            }
+
+            _musicMood = mood;
+            GameAudio.PlayMusic(mood);
         }
 
         public void Tick(float dt)
@@ -748,6 +793,7 @@ namespace Poker_Card
         // 점수판의 카드가 뒤집히기 시작하는 순간 작은 불꽃이 튄다.
         private void OnBoardCardOpened(RectTransform card)
         {
+            GameAudio.Play(SoundId.CardFlip);
             _spawner.Burst(_spawner.ToLocal(card), _flipBurstColors, _flipBurstCount, _flipBurstSpeed);
         }
 
@@ -777,6 +823,9 @@ namespace Poker_Card
 
             _endOverlay.Hide();
             PlayRoundBanner(round);
+
+            // 새 판이 시작되면 결과 음악에서 전투 음악으로 돌아온다(HP가 다시 가득 찬 상태로 분위기를 고른다).
+            RefreshMood();
         }
 
         // 마지막 피해 연출이 끝난 뒤에 승패 연출이 나오도록 피해 지연 뒤로 미룬다.
@@ -828,10 +877,14 @@ namespace Poker_Card
 
             var state = _controller.State;
             _endOverlay.Show(win, _controller.Round, state.Player.Hp, state.Enemy.Hp, _endWinFormat, _endLoseFormat, _endHpFormat);
+            GameAudio.Play(win ? SoundId.ResultWin : SoundId.ResultLose);
+            GameAudio.PlayMusic(win ? MusicId.ResultWin : MusicId.ResultLose);
+            _musicMood = MusicId.None;
         }
 
         private void PlayRoundBanner(int round)
         {
+            GameAudio.Play(SoundId.BattleRoundStart);
             Pulse(_roundPulse);
             bool first = round == 1;
             _fx.ShowBanner(string.Format(_roundFormat, round), first ? _firstRoundSub : _nextRoundSub,
@@ -890,6 +943,12 @@ namespace Poker_Card
                     _showdown.ShowDetails(preview.PlayerHand.Name, preview.EnemyHand.Name);
                     _showdown.CountTo(preview.PlayerBaseScore, preview.EnemyBaseScore, _scoreCountSeconds);
                 });
+
+                int ticks = Mathf.Max(1, Mathf.CeilToInt(_scoreCountSeconds / Mathf.Max(0.01f, _scoreTickInterval)));
+                for (int i = 0; i < ticks; i++)
+                {
+                    Schedule(time + i * _scoreTickInterval, () => GameAudio.Play(SoundId.UiScoreTick));
+                }
             }
 
             time += _scoreCountSeconds;
@@ -913,7 +972,11 @@ namespace Poker_Card
             {
                 bool hasWinner = preview.Winner != BattleWinner.Draw;
                 bool playerWon = preview.Winner == BattleWinner.Player;
-                Schedule(time, () => _showdown.Clash(hasWinner, playerWon));
+                Schedule(time, () =>
+                {
+                    GameAudio.Play(SoundId.BattleClash);
+                    _showdown.Clash(hasWinner, playerWon);
+                });
                 time += _showdown.ClashSeconds;
             }
 
@@ -970,6 +1033,7 @@ namespace Poker_Card
 
         private void PlayPassiveFlash(bool isPlayer, EffectCardData card, RectTransform slot, int number)
         {
+            GameAudio.Play(SoundId.EffectPassive);
             if (isPlayer)
             {
                 _handView.SetSpotlight(card);
@@ -1038,6 +1102,7 @@ namespace Poker_Card
 
         private void PlayHandBanner(HandFx handFx, PokerHandResult hand)
         {
+            GameAudio.Play(SoundId.BattleBanner);
             bool topTier = handFx.Tier >= 4;
 
             // 프로토타입: 족보 배너와 함께 점수판의 내 카드가 차례로 통통 튄다.
@@ -1060,6 +1125,7 @@ namespace Poker_Card
 
         private void PlayCrit(bool isPlayer, int score)
         {
+            GameAudio.Play(SoundId.BattleCrit);
             StartHitStop(_critHitStop);
             _fx.Flash(_critFlashColor, _critFlashOpacity, _critFlashDuration);
             _fx.Shake(_critShakePower);
@@ -1125,6 +1191,7 @@ namespace Poker_Card
             float ratio = amount / (float)maxHp;
             bool heavy = ratio >= _heavyHitRatio;
             StartHitStop(heavy ? _heavyHitStop : _lightHitStop);
+            GameAudio.Play(ratio >= _devastatingRatio ? SoundId.HitDevastating : heavy ? SoundId.HitHeavy : SoundId.HitNormal);
             var hud = isPlayer ? _playerHud : _enemyHud;
             Vector2 position = _spawner.ToLocal(hud);
             float power = Mathf.Clamp(_shakePowerBase + ratio * _shakePowerPerRatio, _shakePowerRange.x, _shakePowerRange.y);
@@ -1209,7 +1276,11 @@ namespace Poker_Card
             // 컷인 오브젝트가 씬에 없어도 나머지 연출과 게임 진행은 멈추지 않게 한다.
             if (_cutIn != null)
             {
-                Schedule(start, () => _cutIn.Show(grade, card.DisplayName, card.Description, color, duration));
+                Schedule(start, () =>
+                {
+                    GameAudio.Play(legend ? SoundId.GradeCutInLegend : SoundId.GradeCutInEpic);
+                    _cutIn.Show(grade, card.DisplayName, card.Description, color, duration);
+                });
             }
 
             Schedule(start + duration * _cutInFlashAt, () =>
@@ -1233,6 +1304,7 @@ namespace Poker_Card
         // 액티브가 발동하는 순간: 이벤트 상자 가운데에서 분류 색 번쩍임·링·파편이 터지고, 카드 자리에도 반응이 간다.
         private void PlayActivation(bool isPlayer, EffectCardData card)
         {
+            GameAudio.Play(SoundId.EffectActive);
             Pulse(_activationPulse);
             Color color = GetCategoryColor(card);
             Vector2 center = _spawner.ToLocal(_eventBox);
@@ -1289,6 +1361,7 @@ namespace Poker_Card
         // 영웅·전설을 얻었을 때의 축하: 번쩍임, 흔들림, 겹친 링, 파편, 전설은 색종이까지.
         private void PlayRarityGet(EffectCardData card)
         {
+            GameAudio.Play(card.Grade == EffectGrade.Legend ? SoundId.GradeGetLegend : SoundId.GradeGetEpic);
             bool legend = card.Grade == EffectGrade.Legend;
             Color accent = legend ? _legendColor : _epicColor;
 
@@ -1316,6 +1389,7 @@ namespace Poker_Card
         // 고른 카드가 손패 슬롯으로 날아와 앉고, 앉을 즈음에 금색 링과 불꽃이 터진다.
         private void OnCardEquipped(Vector3 worldFrom, EffectCardData card)
         {
+            GameAudio.Play(SoundId.UiWhoosh);
             if (_handView == null)
             {
                 return;
@@ -1348,6 +1422,7 @@ namespace Poker_Card
             bool legend = card.Grade == EffectGrade.Legend;
             Color accent = legend ? _legendColor : _epicColor;
             Vector2 position = _spawner.ToLocal(slot);
+            GameAudio.Play(legend ? SoundId.GradeRevealLegend : SoundId.GradeRevealEpic);
 
             _fx.Flash(legend ? _legendRevealFlashColor : _epicRevealFlashColor,
                 legend ? _legendRevealFlashOpacity : _epicRevealFlashOpacity,
@@ -1367,6 +1442,7 @@ namespace Poker_Card
 
         private void PlayHealed(bool isPlayer, int amount)
         {
+            GameAudio.Play(SoundId.Heal);
             Vector2 position = _spawner.ToLocal(isPlayer ? _playerHud : _enemyHud);
             RefreshMood();
             _spawner.PopupDigits(position, _healDigitSet, string.Format(_healDigitFormat, amount), 0f,
@@ -1376,6 +1452,7 @@ namespace Poker_Card
 
         private void PlayShield(bool isPlayer, int amount, string format)
         {
+            GameAudio.Play(format == _shieldAddedFormat ? SoundId.BattleShieldGain : SoundId.BattleShieldBreak);
             Vector2 position = _spawner.ToLocal(isPlayer ? _playerHud : _enemyHud);
             _spawner.Popup(position, string.Format(format, amount), _shieldColor, _supportFontSize);
             _spawner.Bubble(isPlayer ? _playerHud : _enemyHud, _shieldColor);

@@ -39,6 +39,9 @@ namespace Poker_Card
         // 왼쪽에 RUNE DUEL 로고와 화면 이름(있으면 금색), 오른쪽에 버튼 하나(있으면)를 둔 위쪽 줄을 만든다.
         public static void BuildTopBar(RectTransform stage, Font font, string logoWord, string logoSub, string pageLabel, string buttonLabel, UnityEngine.Events.UnityAction onButton)
         {
+            // 로비 화면(홈·카드·덱)은 모두 이 윗줄을 만든다. 같은 곡이면 이어서 나오므로 탭을 옮겨도 음악이 끊기지 않는다.
+            Core.GameAudio.PlayMusic(Core.MusicId.Lobby);
+
             var bar = UiBuild.AddImage("TopBar", stage, BarColor);
             UiBuild.Place(bar.rectTransform, -Overflow, 0f, UiBuild.StageWidth + Overflow * 2f, TopBarHeight);
             SetSkin(bar, RuneUiKit.LoadBoxSprite(HeaderPath, "hd_배경"));
@@ -121,7 +124,11 @@ namespace Poker_Card
                 button.colors = colors;
                 if (!active)
                 {
-                    button.onClick.AddListener(() => onSelect(id));
+                    button.onClick.AddListener(() =>
+                    {
+                        Core.GameAudio.Play(Core.SoundId.UiTab);
+                        onSelect(id);
+                    });
                 }
 
                 var label = UiBuild.AddText("Label", tab.rectTransform, font, 26, active ? GoldColor : MutedColor, FontStyle.Bold, TextAnchor.MiddleCenter);
