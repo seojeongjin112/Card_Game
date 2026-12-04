@@ -478,7 +478,7 @@ namespace Poker_Card
             _gridContent.sizeDelta = Vector2.zero;
 
             var layout = contentGo.AddComponent<GridLayoutGroup>();
-            layout.cellSize = new Vector2(135f, 157f);
+            layout.cellSize = new Vector2(UiMiniCard.BaseWidth, UiMiniCard.ArtHeight);
             layout.spacing = new Vector2(16f, 16f);
             layout.padding = new RectOffset(5, 5, 14, 12);
             layout.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
@@ -620,7 +620,7 @@ namespace Poker_Card
         private MiniCard BuildMiniCard(EffectCardData data)
         {
             bool inDeck = _deck.Contains(data);
-            var border = UiMiniCard.Create(_gridContent, _font, data, new Vector2(UiMiniCard.BaseWidth, UiMiniCard.BaseHeight), data == _selected, inDeck ? _deckTag : null);
+            var border = UiMiniCard.Create(_gridContent, _font, data, new Vector2(UiMiniCard.BaseWidth, UiMiniCard.ArtHeight), data == _selected, inDeck ? _deckTag : null);
             var button = border.gameObject.AddComponent<Button>();
             button.targetGraphic = border;
             var colors = button.colors;

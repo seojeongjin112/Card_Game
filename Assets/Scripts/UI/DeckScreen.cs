@@ -16,7 +16,11 @@ namespace Poker_Card
     {
         private const float AsideWidth = 400f;
         private const float OwnLeft = 1440f;
-        private const int DeckColumns = 7;
+        // 카드 그림(세로로 긴 모양)을 3줄에 담는다. 26장 덱이 9칸 3줄에 들어가고, 더 많으면 칸을 늘려 줄 수를 지킨다.
+        private const int DeckColumns = 9;
+        private const int DeckRows = 3;
+        private const float DeckGridWidth = 984f;
+        private const float DeckGridGap = 8f;
         private static readonly Suit[] SuitOrder = { Suit.Spade, Suit.Heart, Suit.Clover, Suit.Diamond };
         private static readonly string[] SuitGlyphs = { "♠", "♥", "♦", "♣" };
 
@@ -243,10 +247,10 @@ namespace Poker_Card
             var gridGo = new GameObject("DeckGrid", typeof(RectTransform));
             gridGo.transform.SetParent(_stage, false);
             _deckGrid = (RectTransform)gridGo.transform;
-            UiBuild.Place(_deckGrid, left, 164f, 984f, 490f);
+            UiBuild.Place(_deckGrid, left, 164f, DeckGridWidth, 490f);
             var layout = gridGo.AddComponent<GridLayoutGroup>();
-            layout.cellSize = new Vector2(128f, 112f);
-            layout.spacing = new Vector2(10f, 10f);
+            layout.cellSize = GetDeckTileSize(DeckColumns);
+            layout.spacing = new Vector2(DeckGridGap, DeckGridGap);
             layout.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
             layout.constraintCount = DeckColumns;
             layout.childAlignment = TextAnchor.UpperLeft;
@@ -430,12 +434,24 @@ namespace Poker_Card
 
             var sorted = new List<EffectCardData>(_deck);
             sorted.Sort(CompareCards);
+            int columns = Mathf.Max(DeckColumns, Mathf.CeilToInt(sorted.Count / (float)DeckRows));
+            var tileSize = GetDeckTileSize(columns);
+            var layout = _deckGrid.GetComponent<GridLayoutGroup>();
+            layout.constraintCount = columns;
+            layout.cellSize = tileSize;
             foreach (var card in sorted)
             {
                 var captured = card;
-                var tile = UiMiniCard.Create(_deckGrid, _font, card, new Vector2(128f, 112f), card == _selected, null);
+                var tile = UiMiniCard.Create(_deckGrid, _font, card, tileSize, card == _selected, null);
                 AddTileInput(tile, captured);
             }
+        }
+
+        // 칸 수에 맞춰 폭을 나누고, 높이는 카드 그림 비율을 따른다.
+        private static Vector2 GetDeckTileSize(int columns)
+        {
+            float width = Mathf.Floor((DeckGridWidth - (columns - 1) * DeckGridGap) / columns);
+            return new Vector2(width, Mathf.Floor(width * UiMiniCard.ArtHeight / UiMiniCard.BaseWidth));
         }
 
         // 눌러서 선택, 더블클릭으로 덱에서 빼기.

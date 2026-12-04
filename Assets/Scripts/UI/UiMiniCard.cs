@@ -12,6 +12,10 @@ namespace Poker_Card
         public const float BaseWidth = 135f;
         public const float BaseHeight = 157f;
 
+        // 카드 그림을 그대로 보여 주는 타일의 높이. 그림 비율(816x1104)에 맞춘 값이다.
+        public const float ArtHeight = 183f;
+        private const float ArtInset = 3f;
+
         private static readonly Color Paper = new Color(0.97f, 0.96f, 0.92f, 1f);
         private static readonly Color Ink = new Color(0.1f, 0.1f, 0.1f, 1f);
         private static readonly Color RedSuit = new Color(0.78f, 0.12f, 0.1f, 1f);
@@ -46,6 +50,21 @@ namespace Poker_Card
             float scale = size.x / BaseWidth;
             var border = UiBuild.AddImage("Card_" + data.DisplayName, parent, selected ? Gold : EffectCardFace.GetGradeColor(data.Grade));
 
+            // 세로로 긴 타일(카드 화면)은 새 효과 카드 그림을 그대로 보여 준다. 그림이 없는 카드는 글자 카드로 남는다.
+            var art = size.y > size.x ? EffectCardFace.LoadFullArt(data) : null;
+            if (art != null)
+            {
+                var picture = UiBuild.AddImage("Art", border.rectTransform, Color.white);
+                picture.sprite = art;
+                picture.preserveAspect = true;
+                picture.raycastTarget = false;
+                UiBuild.Stretch(picture.rectTransform);
+                picture.rectTransform.offsetMin = new Vector2(ArtInset, ArtInset) * scale;
+                picture.rectTransform.offsetMax = new Vector2(-ArtInset, -ArtInset) * scale;
+                AddTag(picture.rectTransform, font, tagText, scale);
+                return border;
+            }
+
             var paper = UiBuild.AddImage("Paper", border.rectTransform, Paper);
             paper.raycastTarget = false;
             UiBuild.Stretch(paper.rectTransform);
@@ -70,19 +89,26 @@ namespace Poker_Card
             icon.rectTransform.anchoredPosition = new Vector2(24f, 16f) * scale;
             icon.rectTransform.localRotation = Quaternion.Euler(0f, 0f, 45f);
 
-            if (!string.IsNullOrEmpty(tagText))
+            AddTag(paper.rectTransform, font, tagText, scale);
+            return border;
+        }
+
+        // 그림 카드에서는 오른쪽 위에 등급 글자가 있어, 표는 카드 위쪽 가운데에 붙인다.
+        private static void AddTag(RectTransform parent, Font font, string tagText, float scale)
+        {
+            if (string.IsNullOrEmpty(tagText))
             {
-                var tag = UiBuild.AddImage("Tag", paper.rectTransform, TagColor);
-                tag.raycastTarget = false;
-                tag.rectTransform.anchorMin = tag.rectTransform.anchorMax = tag.rectTransform.pivot = new Vector2(1f, 1f);
-                tag.rectTransform.sizeDelta = new Vector2(38f, 22f) * scale;
-                tag.rectTransform.anchoredPosition = new Vector2(-6f, -6f) * scale;
-                var label = UiBuild.AddText("Text", tag.rectTransform, font, Mathf.RoundToInt(15f * scale), Color.white, FontStyle.Bold, TextAnchor.MiddleCenter);
-                label.text = tagText;
-                UiBuild.Stretch(label.rectTransform);
+                return;
             }
 
-            return border;
+            var tag = UiBuild.AddImage("Tag", parent, TagColor);
+            tag.raycastTarget = false;
+            tag.rectTransform.anchorMin = tag.rectTransform.anchorMax = tag.rectTransform.pivot = new Vector2(0.62f, 1f);
+            tag.rectTransform.sizeDelta = new Vector2(38f, 22f) * scale;
+            tag.rectTransform.anchoredPosition = new Vector2(0f, -6f) * scale;
+            var label = UiBuild.AddText("Text", tag.rectTransform, font, Mathf.RoundToInt(15f * scale), Color.white, FontStyle.Bold, TextAnchor.MiddleCenter);
+            label.text = tagText;
+            UiBuild.Stretch(label.rectTransform);
         }
     }
 }
