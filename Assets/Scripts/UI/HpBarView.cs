@@ -34,6 +34,7 @@ namespace Poker_Card
         private UiHudPanel _panel;
         private int _lastCurrent;
         private int _lastMax;
+        private bool _held;
 
         // 새 HP 패널이 있으면 이 막대는 값만 받아 패널에 넘긴다. 이미 받은 값이 있으면 바로 보여 준다.
         public void AttachPanel(UiHudPanel panel)
@@ -91,6 +92,33 @@ namespace Poker_Card
         {
             _lastCurrent = current;
             _lastMax = max;
+            if (_held)
+            {
+                return;
+            }
+
+            Render(current, max);
+        }
+
+        // 정산 연출이 타격 순간에 이르기 전에 HP가 먼저 줄어 보이지 않게, 그동안은 화면 값을 붙들어 둔다.
+        public void Hold()
+        {
+            _held = true;
+        }
+
+        public void Release()
+        {
+            if (!_held)
+            {
+                return;
+            }
+
+            _held = false;
+            Render(_lastCurrent, _lastMax);
+        }
+
+        private void Render(int current, int max)
+        {
             if (_panel != null)
             {
                 _panel.SetHp(current, max);

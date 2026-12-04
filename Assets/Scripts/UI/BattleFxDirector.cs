@@ -83,7 +83,7 @@ namespace Poker_Card
 
             private void OnHpHealed(int amount)
             {
-                _owner.PlayHealed(_isPlayer, amount);
+                _owner.OnHpHealed(_isPlayer, amount);
             }
 
             private void OnShieldAdded(int amount)
@@ -526,6 +526,7 @@ namespace Poker_Card
 
         // 정산 중 일어나는 피해 연출을 이 시간만큼 미룬다. 점수 연출이 끝난 뒤에 맞는 모습이 나오게 하려는 것이다.
         private float _hitDelay;
+        private float _settleDelay;
         private bool _started;
         private UiEndOverlay _endOverlay;
         private UiShowdownBoard _showdown;
@@ -583,6 +584,7 @@ namespace Poker_Card
         {
             Unsubscribe();
             EndHitStop();
+            HoldHpBars(false);
             if (_started)
             {
                 _playerHudHit.Cancel();
@@ -981,6 +983,10 @@ namespace Poker_Card
             _timeline.Clear();
             _clock = 0f;
             _hitDelay = 0f;
+            _settleDelay = 0f;
+
+            // 타격 전에 다음 판으로 넘어가 예약이 버려졌어도 HP는 실제 값을 보여야 한다.
+            HoldHpBars(false);
             _cutInBusyFor = 0f;
             ClearSpotlight();
             if (_showdown != null)
@@ -998,7 +1004,8 @@ namespace Poker_Card
         // 마지막 피해 연출이 끝난 뒤에 승패 연출이 나오도록 피해 지연 뒤로 미룬다.
         private void OnBattleEnded(BattleWinner winner, int round)
         {
-            Schedule(_hitDelay + _endDelay, () => PlayBattleEnd(winner));
+            Schedule(Mathf.Max(_hitDelay, _settleDelay) + _endDelay, () => PlayBattleEnd(winner));
+            _settleDelay = 0f;
         }
 
         private void PlayBattleEnd(BattleWinner winner)
@@ -1063,6 +1070,9 @@ namespace Poker_Card
         {
             // 정산 직전에 상대 액티브 컷인이 돌고 있다면 그것이 끝난 뒤에 점수 연출을 시작한다.
             float time = _cutInBusyFor;
+
+            // 이 알림 바로 뒤에 피해가 적용되므로, 여기서 HP 화면을 붙들어 둔다.
+            HoldHpBars(true);
 
             // 점수판은 정산이 시작되는 순간 0점으로 먼저 떠 있고, 뒤에서 숫자가 올라간다.
             if (_showdown != null)
@@ -1270,6 +1280,16 @@ namespace Poker_Card
         private void OnSettled(EffectBattleCoordinator.SettleResult result)
         {
             RefreshHudStatus();
+
+            // 같은 시각의 예약은 넣은 순서대로 실행되므로, 타격 연출 뒤에 HP 숫자가 풀린다.
+            Schedule(_hitDelay, () =>
+            {
+                HoldHpBars(false);
+                RefreshMood();
+            });
+
+            // 승패 알림은 이 뒤에 오므로, 승패 화면이 타격보다 먼저 뜨지 않게 지연을 기억해 둔다.
+            _settleDelay = _hitDelay;
             _hitDelay = 0f;
         }
 
@@ -1358,6 +1378,35 @@ namespace Poker_Card
             Vector2 from = _spawner.ToLocal(playerWon ? _playerHud : _enemyHud);
             Vector2 to = _spawner.ToLocal(playerWon ? _enemyHud : _playerHud);
             _spawner.Stream(from, to, playerWon ? _playerStreamColor : _enemyStreamColor, _streamCount, _streamDuration);
+        }
+
+        private void OnHpHealed(bool isPlayer, int amount)
+        {
+            Schedule(_hitDelay, () => PlayHealed(isPlayer, amount));
+        }
+
+        private void HoldHpBars(bool hold)
+        {
+            SetHold(_playerBar, hold);
+            SetHold(_enemyBar, hold);
+        }
+
+        private static void SetHold(RectTransform bar, bool hold)
+        {
+            var view = bar != null ? bar.GetComponent<HpBarView>() : null;
+            if (view == null)
+            {
+                return;
+            }
+
+            if (hold)
+            {
+                view.Hold();
+            }
+            else
+            {
+                view.Release();
+            }
         }
 
         // 피해는 사건이 일어난 순간의 HP 비율을 기억해 두었다가, 정산 연출이 끝난 뒤에 보여 준다.
