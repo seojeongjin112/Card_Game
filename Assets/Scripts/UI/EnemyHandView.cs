@@ -25,7 +25,7 @@ namespace Poker_Card
         [SerializeField] private float _dropStagger = 0.07f;
         [SerializeField] private Vector4 _dropEase = new Vector4(0.2f, 1f, 0.4f, 1f);
 
-        private Vector2[] _appliedOffsets;
+        private Vector2[] _restPositions;
         private CanvasGroup[] _groups;
         private float _dropTime;
         private bool _dropping;
@@ -36,7 +36,7 @@ namespace Poker_Card
         private void Awake()
         {
             SkinDeckPile();
-            _appliedOffsets = new Vector2[_faces.Length];
+            _restPositions = new Vector2[_faces.Length];
             _groups = new CanvasGroup[_faces.Length];
             for (int i = 0; i < _faces.Length; i++)
             {
@@ -54,6 +54,13 @@ namespace Poker_Card
             {
                 face.sprite = _backSprite;
                 face.color = Color.white;
+            }
+
+            // 가로 정렬이 자리를 다시 잡는 순간과 겹치면 카드가 내려간 채 남으므로, 먼저 정렬을 끝내고 그 자리를 기준으로 삼는다.
+            LayoutRebuilder.ForceRebuildLayoutImmediate((RectTransform)transform);
+            for (int i = 0; i < _faces.Length; i++)
+            {
+                _restPositions[i] = _faces[i].rectTransform.anchoredPosition;
             }
 
             _dropTime = -delay;
@@ -96,10 +103,7 @@ namespace Poker_Card
                 float progress = UiEase.CubicBezier(_dropEase.x, _dropEase.y, _dropEase.z, _dropEase.w, k);
                 float remain = 1f - progress;
 
-                // 레이아웃이 자리를 다시 잡아도 어긋나지 않도록, 지난번에 더한 오프셋만 빼고 새 오프셋을 더한다.
-                Vector2 offset = _dropOffset * remain;
-                _faces[i].rectTransform.anchoredPosition += offset - _appliedOffsets[i];
-                _appliedOffsets[i] = offset;
+                _faces[i].rectTransform.anchoredPosition = _restPositions[i] + _dropOffset * remain;
                 _faces[i].rectTransform.localRotation = Quaternion.Euler(0f, 0f, _dropRotation * remain);
                 _groups[i].alpha = _dropTime - i * _dropStagger <= 0f ? 0f : Mathf.Clamp01(progress);
             }
