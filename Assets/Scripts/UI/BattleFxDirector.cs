@@ -105,6 +105,13 @@ namespace Poker_Card
         [SerializeField] private RectTransform _playerBar;
         [SerializeField] private RectTransform _enemyBar;
         [SerializeField] private BattleHudSkin _hudSkin = new BattleHudSkin();
+
+        [Header("HP 패널 글자")]
+        [SerializeField] private string _playerPanelTitle = "Y O U";
+        [SerializeField] private string _enemyPanelTitle = "R I V A L";
+        [SerializeField] private string _playerPanelName = "나";
+        [SerializeField] private string _playerPanelSubtitle = "내 진영";
+        [SerializeField] private string _enemyPanelSubtitleFormat = "난이도 · {0}";
         [SerializeField] private RectTransform _eventBox;
 
         [Header("라운드 배너")]
@@ -492,6 +499,8 @@ namespace Poker_Card
         private bool _started;
         private UiEndOverlay _endOverlay;
         private UiShowdownBoard _showdown;
+        private UiHudPanel _playerPanel;
+        private UiHudPanel _enemyPanel;
         private UiFxHudHit _playerHudHit;
         private UiFxHudHit _enemyHudHit;
         private UiFxVignette _dangerVignette;
@@ -605,6 +614,12 @@ namespace Poker_Card
                 return;
             }
 
+            if (_enemyPanel != null)
+            {
+                _enemyPanel.SetName(string.Format(_rivalFormat, _difficultyNames[index]));
+                _enemyPanel.SetSubtitle(string.Format(_enemyPanelSubtitleFormat, _difficultyNames[index]));
+            }
+
             foreach (var label in _enemyHud.GetComponentsInChildren<Text>(true))
             {
                 if (label.text.StartsWith(_rivalPrefix))
@@ -614,12 +629,73 @@ namespace Poker_Card
             }
         }
 
+        // 기존 HUD 자리에 HP 패널을 그린다. 이름은 씬에 적힌 글자를 그대로 가져온다.
+        private void BuildHudPanels()
+        {
+            var font = _playerBar.GetComponentInChildren<Text>(true).font;
+            _playerPanel = UiHudPanel.Create(_playerHud, _playerBar, true, _playerPanelTitle,
+                FindHudName(_playerHud, _playerPanelName), _playerPanelSubtitle, font);
+            _enemyPanel = UiHudPanel.Create(_enemyHud, _enemyBar, false, _enemyPanelTitle,
+                FindHudName(_enemyHud, _rivalPrefix), string.Empty, font);
+
+            var playerBar = _playerBar.GetComponent<HpBarView>();
+            if (playerBar != null)
+            {
+                playerBar.AttachPanel(_playerPanel);
+            }
+
+            var enemyBar = _enemyBar.GetComponent<HpBarView>();
+            if (enemyBar != null)
+            {
+                enemyBar.AttachPanel(_enemyPanel);
+            }
+
+            // 첫 전투 시작 전에도 칸이 비어 보이지 않게 지금 값을 한 번 채운다.
+            var state = _controller.State;
+            _playerPanel.SetHp(state.Player.Hp, state.Player.MaxHp);
+            _enemyPanel.SetHp(state.Enemy.Hp, state.Enemy.MaxHp);
+            RefreshHudStatus();
+        }
+
+        private static string FindHudName(RectTransform hud, string prefix)
+        {
+            foreach (var label in hud.GetComponentsInChildren<Text>(true))
+            {
+                if (label.text.StartsWith(prefix))
+                {
+                    return label.text;
+                }
+            }
+
+            return prefix;
+        }
+
+        // 지속 피해·실드 같은 상태는 사건마다 따로 알림이 없어서, 전투가 바뀌는 알림을 받을 때마다 다시 그린다.
+        private void RefreshHudStatus()
+        {
+            if (_playerPanel == null)
+            {
+                return;
+            }
+
+            var state = _controller.State;
+            _playerPanel.SetStatus(state.Player);
+            _enemyPanel.SetStatus(state.Enemy);
+        }
+
         // 씬에 오브젝트를 더하지 않고 기존 HUD에 흔들림을 걸고, 비네트 두 장은 효과 레이어 맨 아래에 코드로 만든다.
         private void BuildHudReactions()
         {
             // 피격 반응이 HUD 색을 기억하기 전에 그림을 먼저 입힌다.
-            _hudSkin.Apply(_playerHud, _playerBar, true);
-            _hudSkin.Apply(_enemyHud, _enemyBar, false);
+            if (UiHudPanel.IsAvailable)
+            {
+                BuildHudPanels();
+            }
+            else
+            {
+                _hudSkin.Apply(_playerHud, _playerBar, true);
+                _hudSkin.Apply(_enemyHud, _enemyBar, false);
+            }
 
             var settings = new UiFxHudHit.Settings();
             _playerHudHit = new UiFxHudHit(_playerHud, _playerBar, settings);
@@ -784,6 +860,8 @@ namespace Poker_Card
                 _coordinator.Settled += OnSettled;
                 _coordinator.Logged -= OnLogged;
                 _coordinator.Logged += OnLogged;
+                _coordinator.Changed -= RefreshHudStatus;
+                _coordinator.Changed += RefreshHudStatus;
             }
 
             if (_draftView != null)
@@ -812,6 +890,7 @@ namespace Poker_Card
                 _coordinator.ScoresResolved -= OnScoresResolved;
                 _coordinator.Settled -= OnSettled;
                 _coordinator.Logged -= OnLogged;
+                _coordinator.Changed -= RefreshHudStatus;
             }
 
             if (_draftView != null)
@@ -842,6 +921,7 @@ namespace Poker_Card
         // 다음 라운드가 시작되면 앞 라운드의 남은 연출은 의미가 없으므로 버린다.
         private void OnRoundStarted(int round)
         {
+            RefreshHudStatus();
             _timeline.Clear();
             _clock = 0f;
             _hitDelay = 0f;
@@ -1133,6 +1213,7 @@ namespace Poker_Card
         // 정산이 끝나면(피해 적용까지 마친 뒤) 지연을 풀어서, 이후 사건은 바로 연출한다.
         private void OnSettled(EffectBattleCoordinator.SettleResult result)
         {
+            RefreshHudStatus();
             _hitDelay = 0f;
         }
 

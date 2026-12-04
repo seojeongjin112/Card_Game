@@ -29,7 +29,21 @@ namespace Poker_Card
         private float _maxLabelX;
 
         // 피격 반응이 HP 숫자를 키우고 붉게 물들일 대상이 숫자 그림인지 알려 준다. 시작 전에 정해져야 해서 Awake에서 만든다.
-        public bool HasReadout => _digits != null;
+        public bool HasReadout => _panel != null || _digits != null;
+
+        private UiHudPanel _panel;
+        private int _lastCurrent;
+        private int _lastMax;
+
+        // 새 HP 패널이 있으면 이 막대는 값만 받아 패널에 넘긴다. 이미 받은 값이 있으면 바로 보여 준다.
+        public void AttachPanel(UiHudPanel panel)
+        {
+            _panel = panel;
+            if (_lastMax > 0)
+            {
+                _panel.SetHp(_lastCurrent, _lastMax);
+            }
+        }
 
         private void Awake()
         {
@@ -42,6 +56,12 @@ namespace Poker_Card
         // 프로토타입 hpHit: HP 숫자가 커졌다 돌아오며 붉게 번쩍인다. 숫자 그림이 바뀌어도 같은 색이 이어지게 색을 기억해 둔다.
         public void SetHitFlash(float scale, Color tint)
         {
+            if (_panel != null)
+            {
+                _panel.SetHitFlash(scale, tint);
+                return;
+            }
+
             if (_digits == null)
             {
                 return;
@@ -69,6 +89,14 @@ namespace Poker_Card
         // 채움 막대는 스프라이트 없이도 그려지도록 앵커의 오른쪽 끝을 비율대로 옮겨 길이를 줄인다.
         public void SetHp(int current, int max)
         {
+            _lastCurrent = current;
+            _lastMax = max;
+            if (_panel != null)
+            {
+                _panel.SetHp(current, max);
+                return;
+            }
+
             float ratio = max > 0 ? Mathf.Clamp01((float)current / max) : 0f;
             _fill.anchorMax = new Vector2(ratio, _fill.anchorMax.y);
             _label.text = string.Format(_format, current, max);
