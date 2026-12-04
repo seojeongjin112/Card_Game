@@ -12,6 +12,7 @@ namespace Poker_Card.EditorTools
         private const string Root = "Assets/Resources/RuneUI/";
         private const float PixelsPerUnit = 150f;
         private const string RecolorFolder = "/AI난이도_카드/";
+        private const string FullCardFolder = "/효과카드완성/";
 
         private void OnPreprocessTexture()
         {
@@ -29,6 +30,15 @@ namespace Poker_Card.EditorTools
             importer.textureCompression = TextureImporterCompression.Uncompressed;
             importer.filterMode = FilterMode.Bilinear;
             importer.wrapMode = TextureWrapMode.Clamp;
+
+            // 완성된 카드 그림은 큰 원본(816x1104)을 작게 줄여 보여 주므로 밉맵으로 지글거림을 막고, 압축해서 메모리를 줄인다.
+            if (assetPath.Contains(FullCardFolder))
+            {
+                importer.mipmapEnabled = true;
+                importer.filterMode = FilterMode.Trilinear;
+                importer.npotScale = TextureImporterNPOTScale.None;
+                importer.textureCompression = TextureImporterCompression.CompressedHQ;
+            }
 
             // AI 난이도 카드는 "보통" 주황색으로만 내보내져 있어, 쉬움·어려움 색으로 바꿔 칠하려면 화면이 픽셀을 읽어야 한다.
             importer.isReadable = assetPath.Contains(RecolorFolder);

@@ -20,6 +20,15 @@ namespace Poker_Card
         [SerializeField] private float _artFooterFontSize = 14.448f;
         [SerializeField] private Color _artFooterColor = new Color(0.067f, 0.067f, 0.067f, 1f);
 
+        private const string FullArtFolder = "RuneUI/효과카드완성/";
+
+        [Header("한 장으로 된 카드 그림 (원본 픽셀 값)")]
+        [SerializeField] private float _fullBodyWidthPx = 800f;
+        [SerializeField] private Vector2 _fullImagePx = new Vector2(816f, 1104f);
+        [SerializeField] private Rect _fullFooterPatchPx = new Rect(36f, 946f, 440f, 100f);
+
+        private Image _fullArt;
+        private Image _fullFooterPatch;
         private Font _font;
         private RectTransform _codeRoot;
         private RectTransform _artHolder;
@@ -327,8 +336,46 @@ namespace Poker_Card
                 layer.Image.gameObject.SetActive(false);
             }
 
+            ApplyFullArt(card);
             BuildArtFooter();
             return true;
+        }
+
+        // 한 장으로 완성된 새 카드 그림이 있으면 겹 대신 그것을 보여 준다. 맨 아래 바탕 겹은 남겨 테두리 빛·그림자를 붙일 자리로 쓴다.
+        // 새 그림이 없는 카드는 겹을 쌓은 기존 그림을 그대로 쓴다.
+        private void ApplyFullArt(EffectCardData card)
+        {
+            _fullArt = null;
+            _fullFooterPatch = null;
+            var sprite = Resources.Load<Sprite>(FullArtFolder + SuitFolderNames[(int)card.Suit] + "_" + GetRankText(card.Rank));
+            if (sprite == null)
+            {
+                return;
+            }
+
+            for (int i = 1; i < _artPart.Layers.Count; i++)
+            {
+                _artPart.Layers[i].Image.gameObject.SetActive(false);
+            }
+
+            // 그림은 카드 본체(800x1088)에 오른쪽·아래 그림자 16px이 붙은 816x1104다. 본체가 카드 크기에 맞도록 왼쪽 위를 기준으로 놓는다.
+            float unit = _artPart.Size.x / _fullBodyWidthPx;
+            _fullArt = AddTopLeftImage("FullArt", Vector2.zero, _fullImagePx * unit, Color.white);
+            _fullArt.sprite = sprite;
+
+            // 상황에 따라 하단 문구를 바꿔야 할 때 그림에 박힌 문구를 가리는 흰 조각.
+            _fullFooterPatch = AddTopLeftImage("FooterPatch", new Vector2(_fullFooterPatchPx.x, -_fullFooterPatchPx.y) * unit,
+                new Vector2(_fullFooterPatchPx.width, _fullFooterPatchPx.height) * unit, Color.white);
+            _fullFooterPatch.gameObject.SetActive(false);
+        }
+
+        private Image AddTopLeftImage(string name, Vector2 position, Vector2 size, Color color)
+        {
+            var image = AddImage(name, _artPart.Root, position, size, color);
+            var rect = image.rectTransform;
+            rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(0f, 1f);
+            rect.anchoredPosition = position;
+            return image;
         }
 
         // 하단 문구는 마지막 span 글자 겹이다(이름도 span이라 마지막 것을 고른다). 바로 앞의 span 배경이 그 글자의 알약 모양 바탕이다.
@@ -384,6 +431,11 @@ namespace Poker_Card
 
         private void SetArtFooter(string footer, bool useAssetFooter)
         {
+            if (_fullFooterPatch != null)
+            {
+                _fullFooterPatch.gameObject.SetActive(!useAssetFooter);
+            }
+
             if (_artFooterText == null)
             {
                 return;
@@ -431,6 +483,12 @@ namespace Poker_Card
             if (_artFooterText != null)
             {
                 _artFooterText.color = _artFooterColor * tint;
+            }
+
+            if (_fullArt != null)
+            {
+                _fullArt.color = tint;
+                _fullFooterPatch.color = tint;
             }
         }
 
