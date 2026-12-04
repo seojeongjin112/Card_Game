@@ -38,6 +38,12 @@ namespace Poker_Card
             }
         }
 
+        // 코드로 붙이는 일반 버튼은 떠오름 없이 빛 띠만 쓴다.
+        public void UseShineOnly()
+        {
+            _idle = false;
+        }
+
         private void OnDisable()
         {
             // 꺼지는 동안 위치가 어긋난 채 남지 않도록 원래 자리로 돌린다.
@@ -77,8 +83,14 @@ namespace Poker_Card
         // 눌러서 쓸 수 있을 때만 떠오른다(프로토타입: :not([disabled])). 막히면 제자리로 내려온다.
         private void ApplyIdle(float dt)
         {
+            // 떠오름이 없는 버튼의 위치는 건드리지 않는다.
+            if (!_idle)
+            {
+                return;
+            }
+
             float lift = 0f;
-            if (_idle && _button.interactable)
+            if (_button.interactable)
             {
                 _idleClock += dt;
                 lift = _idleAmplitude * (1f - Mathf.Cos(_idleClock / _idlePeriod * Mathf.PI * 2f)) * 0.5f;

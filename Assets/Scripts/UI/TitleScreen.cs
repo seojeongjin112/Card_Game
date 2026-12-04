@@ -84,6 +84,8 @@ namespace Poker_Card
         [SerializeField] private Color _grayButton = new Color(0.247f, 0.298f, 0.278f, 1f);
         [SerializeField] private Color _heroShadow = new Color(0.9f, 0.62f, 0.18f, 1f);
 
+        [SerializeField] private string _backgroundPath = "RuneUI/배경/title_table";
+
         [Header("RuneUI 그림 (배경만 입히고 글자와 배치는 그대로, 1440 기준 px)")]
         [SerializeField] private string _duelSkinPath = "컴포넌트/홈_대전패널";
         [SerializeField] private string _rowSkinPath = "컴포넌트/홈_행버튼_연습듀얼/기본";
@@ -277,7 +279,18 @@ namespace Poker_Card
 
         private void BuildBackground()
         {
-            UiBuild.BuildBackdrop(_root, _font, _backInner, _backOuter);
+            var back = UiBuild.BuildBackdrop(_root, _font, _backInner, _backOuter);
+            var picture = Resources.Load<Sprite>(_backgroundPath);
+            if (picture == null)
+            {
+                return;
+            }
+
+            // 화면 비율이 달라도 그림이 찌그러지지 않고 화면을 꽉 채우도록 넘치는 쪽을 잘라 낸다.
+            back.sprite = picture;
+            var fitter = back.gameObject.AddComponent<AspectRatioFitter>();
+            fitter.aspectMode = AspectRatioFitter.AspectMode.EnvelopeParent;
+            fitter.aspectRatio = picture.rect.width / picture.rect.height;
         }
 
         private void BuildContent()
@@ -476,6 +489,19 @@ namespace Poker_Card
                 borderRect.anchoredPosition += new Vector2(MiniCardWidth * 0.5f, -144f * 0.5f);
                 border.gameObject.AddComponent<UiCardTilt>().Configure(_homeCardTiltDegrees,
                     _miniHoverLiftCss * RuneUiKit.Scale, _miniHoverRollDegrees);
+                // 새 효과 카드 그림이 있으면 그것을 그대로 보여 준다. 없는 카드만 글자 카드로 남는다.
+                var art = EffectCardFace.LoadFullArt(card);
+                if (art != null)
+                {
+                    border.color = Color.clear;
+                    var picture = AddImage("MiniArt", border.rectTransform, Color.white);
+                    picture.sprite = art;
+                    picture.preserveAspect = true;
+                    picture.raycastTarget = false;
+                    Stretch(picture.rectTransform);
+                    continue;
+                }
+
                 var paper = AddImage("MiniPaper", border.rectTransform, new Color(0.97f, 0.96f, 0.92f, 1f));
                 Stretch(paper.rectTransform);
                 paper.rectTransform.offsetMin = new Vector2(4f, 4f);

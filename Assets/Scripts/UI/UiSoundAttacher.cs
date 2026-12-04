@@ -68,6 +68,10 @@ namespace Poker_Card
                 }
 
                 selectable.gameObject.AddComponent<UiSound>();
+                if (selectable is Button)
+                {
+                    selectable.gameObject.AddComponent<UiClickFx>();
+                }
             }
         }
     }

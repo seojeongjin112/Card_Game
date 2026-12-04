@@ -24,6 +24,16 @@ namespace Poker_Card
         [SerializeField] private int _burstCount = 30;
         [SerializeField] private float _burstSpeed = 267f;
 
+        [Header("누르면 y축으로 돌기")]
+        [SerializeField] private float _spinTurns = 1f;
+        [SerializeField] private float _spinSeconds = 0.9f;
+        [SerializeField] private float _spinPop = 0.12f;
+        [SerializeField] private string _backSkinPath = "컴포넌트/효과덱_더미";
+        [SerializeField] private string _backSkinLayer = "pile_배경";
+
+        private Image _back;
+        private float _spinClock = -1f;
+
         private RectTransform _rect;
         private Image _shine;
         private UiFxSpawner _spawner;
@@ -58,8 +68,23 @@ namespace Poker_Card
             _hovered = false;
         }
 
+        public bool IsSpinning => _spinClock >= 0f;
+
+        // 도는 중에 또 누르면 처음부터 다시 돌지 않게 무시한다.
+        public void Spin()
+        {
+            if (IsSpinning)
+            {
+                return;
+            }
+
+            EnsureBack();
+            _spinClock = 0f;
+        }
+
         public void OnPointerClick(PointerEventData eventData)
         {
+            Spin();
             if (_spawner == null)
             {
                 return;
@@ -87,6 +112,15 @@ namespace Poker_Card
 
         public void Tick(float dt)
         {
+            if (_spinClock >= 0f)
+            {
+                _spinClock += dt;
+                if (_spinClock >= _spinSeconds)
+                {
+                    _spinClock = -1f;
+                }
+            }
+
             _hoverK = Mathf.MoveTowards(_hoverK, _hovered ? 1f : 0f, dt / _returnSeconds);
             Apply();
         }
@@ -94,11 +128,58 @@ namespace Poker_Card
         private void Apply()
         {
             var hover = Quaternion.Slerp(Quaternion.identity, _hoverRotation, _hoverK);
-            _rect.localRotation = hover * Quaternion.Euler(0f, 0f, _tiltDegrees);
+            float angle = 0f;
+            float scale = 1f;
+            if (_spinClock >= 0f)
+            {
+                float k = _spinClock / _spinSeconds;
+                float eased = 1f - Mathf.Pow(1f - k, 3f);
+                angle = 360f * _spinTurns * eased;
+                scale = 1f + _spinPop * Mathf.Sin(k * Mathf.PI);
+            }
+
+            _rect.localRotation = hover * Quaternion.Euler(0f, angle, 0f) * Quaternion.Euler(0f, 0f, _tiltDegrees);
+            _rect.localScale = Vector3.one * scale;
+
+            // UI는 뒤에서 봐도 앞면 글자가 거울처럼 보이므로, 뒤를 향하는 동안에는 카드 뒷면 그림을 덮는다.
+            if (_back != null)
+            {
+                _back.gameObject.SetActive(_spinClock >= 0f && Mathf.Cos(angle * Mathf.Deg2Rad) < 0f);
+            }
             if (_shine != null)
             {
                 _shine.color = new Color(1f, 1f, 1f, _shineAlpha * _hoverK);
             }
+        }
+
+        private void EnsureBack()
+        {
+            if (_back != null)
+            {
+                return;
+            }
+
+            var go = new GameObject("AceBack", typeof(RectTransform));
+            go.layer = gameObject.layer;
+            go.transform.SetParent(_rect, false);
+            var rect = (RectTransform)go.transform;
+            rect.anchorMin = Vector2.zero;
+            rect.anchorMax = Vector2.one;
+            rect.offsetMin = rect.offsetMax = Vector2.zero;
+            _back = go.AddComponent<Image>();
+            _back.raycastTarget = false;
+            var sprite = RuneUiKit.LoadBoxSprite(_backSkinPath, _backSkinLayer);
+            if (sprite != null)
+            {
+                _back.sprite = sprite;
+                _back.type = sprite.border != Vector4.zero ? Image.Type.Sliced : Image.Type.Simple;
+            }
+            else
+            {
+                _back.color = new Color(0.1f, 0.12f, 0.2f, 1f);
+            }
+
+            go.SetActive(false);
         }
 
         // 가운데가 불투명하고 반지름의 일정 비율에서 투명해지는 원 그라디언트.

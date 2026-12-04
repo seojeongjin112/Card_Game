@@ -120,7 +120,7 @@ namespace Poker_Card
         }
 
         // 가운데가 밝은 초록 그라데이션 위에 문양이 떠다니고, 가는 가로줄(CRT 느낌)이 덮인다. 모든 로비 화면의 배경이다.
-        public static void BuildBackdrop(RectTransform root, Font font, Color inner, Color outer)
+        public static Image BuildBackdrop(RectTransform root, Font font, Color inner, Color outer)
         {
             var back = AddImage("Background", root, Color.white);
             Stretch(back.rectTransform);
@@ -137,6 +137,7 @@ namespace Poker_Card
             lines.uvRect = new Rect(0f, 0f, 1f, StageHeight / 4f);
             lines.color = new Color(1f, 1f, 1f, 0.55f);
             lines.raycastTarget = false;
+            return back;
         }
 
         // 왼쪽 가운데가 밝고 가장자리가 어두운 원형 그라데이션.

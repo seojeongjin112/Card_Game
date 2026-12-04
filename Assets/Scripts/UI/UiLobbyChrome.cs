@@ -130,7 +130,7 @@ namespace Poker_Card
         // 덱을 기본으로 되돌렸으면 지금 화면을 다시 열어 새 덱을 보여 준다.
         private static void ReloadScene()
         {
-            UnityEngine.SceneManagement.SceneManager.LoadScene(UnityEngine.SceneManagement.SceneManager.GetActiveScene().name);
+            UiCardSweep.Go(UnityEngine.SceneManagement.SceneManager.GetActiveScene().name);
         }
 
         // 아래쪽 탭 줄. 지금 화면의 탭은 금색 글자와 위쪽 금색 띠로 표시하고, 다른 탭을 누르면 onSelect가 불린다.
