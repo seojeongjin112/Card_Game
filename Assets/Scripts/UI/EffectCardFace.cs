@@ -492,6 +492,12 @@ namespace Poker_Card
             }
         }
 
+        // 한 장으로 된 새 카드 그림. 없는 카드는 null이다.
+        public static Sprite LoadFullArt(EffectCardData card)
+        {
+            return Resources.Load<Sprite>(FullArtFolder + SuitFolderNames[(int)card.Suit] + "_" + GetRankText(card.Rank));
+        }
+
         public static string GetArtPath(EffectCardData card)
         {
             return ArtFolder + SuitFolderNames[(int)card.Suit] + "_" + GetRankText(card.Rank) + "_" + card.DisplayName;

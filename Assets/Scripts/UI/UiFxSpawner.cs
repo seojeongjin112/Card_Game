@@ -92,6 +92,7 @@ namespace Poker_Card
         private readonly Stack<FxItem> _imagePool = new Stack<FxItem>();
         private readonly Stack<FxItem> _textPool = new Stack<FxItem>();
         private Sprite _ringSprite;
+        private Sprite _pillarSprite;
         private Sprite _starSprite;
         private Sprite _bubbleSprite;
 
@@ -467,6 +468,49 @@ namespace Poker_Card
             item.Rect.gameObject.SetActive(delay <= 0f);
             // 끝점이 겹쳐 이어 보이도록 선분을 선 굵기만큼 늘린다.
             item.Rect.sizeDelta += new Vector2(thickness, 0f);
+        }
+
+        // 아래에서 위로 솟는 빛기둥. 가운데가 가장 밝고 양옆과 위로 갈수록 옅어진다.
+        public void Pillar(Vector2 position, Color color, Vector2 size, float life)
+        {
+            var item = Take(false);
+            if (item == null)
+            {
+                return;
+            }
+
+            if (_pillarSprite == null)
+            {
+                _pillarSprite = CreatePillarSprite();
+            }
+
+            item.Graphic.GetComponent<Image>().sprite = _pillarSprite;
+            Place(item, position, size, color);
+            item.Rect.SetAsLastSibling();
+            item.Life = life;
+            item.StartScale = 0.55f;
+            item.EndScale = 1.1f;
+            item.FadeStart = 0.45f;
+        }
+
+        private static Sprite CreatePillarSprite()
+        {
+            const int width = 64;
+            const int height = 128;
+            var texture = new Texture2D(width, height, TextureFormat.RGBA32, false);
+            texture.wrapMode = TextureWrapMode.Clamp;
+            for (int y = 0; y < height; y++)
+            {
+                for (int x = 0; x < width; x++)
+                {
+                    float side = 1f - Mathf.Abs(x / (width - 1f) - 0.5f) * 2f;
+                    float top = 1f - Mathf.InverseLerp(0.4f, 1f, y / (height - 1f));
+                    texture.SetPixel(x, y, new Color(1f, 1f, 1f, side * side * top));
+                }
+            }
+
+            texture.Apply();
+            return Sprite.Create(texture, new Rect(0, 0, width, height), new Vector2(0.5f, 0.5f), 100f);
         }
 
         public void Tick(float dt)
