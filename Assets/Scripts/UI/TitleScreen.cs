@@ -96,11 +96,7 @@ namespace Poker_Card
         [SerializeField] private Color _redButtonShadow = new Color(0.55f, 0.194f, 0.129f, 1f);
         [SerializeField] private Color _blueButtonShadow = new Color(0.091f, 0.231f, 0.408f, 1f);
         [Header("대표 카드 ACE (프로토타입 .ace, 1440 기준 px를 무대 배율로)")]
-        [SerializeField] private string _aceSkinPath = "컴포넌트/AI난이도_카드";
-        [SerializeField] private string _aceSkinLayer = "pr-ai_배경";
         [SerializeField] private Vector2 _aceSizeCss = new Vector2(308f, 438f);
-        [SerializeField] private float _aceShadowCss = 10f;
-        [SerializeField] private Color _aceShadowColor = new Color(0.902f, 0.639f, 0.235f, 1f);
         [Header("홈 카드 마우스 반응 (프로토타입 bindTilt3D 20°, .mc:hover 위로 6px · -2deg)")]
         [SerializeField] private float _homeCardTiltDegrees = 20f;
         [SerializeField] private float _miniHoverLiftCss = 6f;
@@ -127,9 +123,7 @@ namespace Poker_Card
         private CanvasGroup _content;
         private RectTransform _stage;
         private RectTransform _hero;
-        private UiAceCard _aceCard;
         private readonly List<UiCardSpin> _fanSpins = new List<UiCardSpin>();
-        private Image _aceShine;
         private Vector2 _heroRest;
         private Suit _topSuit = Suit.Spade;
         private Text _difficultyText;
@@ -298,10 +292,7 @@ namespace Poker_Card
 
             // 대표 카드를 누를 때의 링·파편은 다른 홈 요소보다 위에 그려지도록 맨 마지막에 연출 레이어를 만든다.
             var spawner = UiFxSpawner.Create(contentRect, _font);
-            _aceCard = _hero.gameObject.AddComponent<UiAceCard>();
-            _aceCard.Initialize(_aceShine, spawner);
-            _hero.gameObject.AddComponent<UiAceCharacter>()
-                .Initialize(_aceCard, (RectTransform)_aceShine.transform.parent, _aceShine.rectTransform);
+            _hero.gameObject.AddComponent<UiAceCharacter>().Initialize();
             foreach (var spin in _fanSpins)
             {
                 spin.Initialize(spawner, spin.transform.Find("Face"));
@@ -314,7 +305,7 @@ namespace Poker_Card
             UiLobbyChrome.BuildTabBar(parent, _font, "home", OnTabSelected);
         }
 
-        // 왼쪽의 큰 대표 카드와 그 옆의 문구, 현재 덱 미리보기 카드 5장.
+        // 왼쪽의 큰 대표 캐릭터와 그 옆의 문구, 현재 덱 미리보기 카드 5장.
         private void BuildHero(RectTransform parent)
         {
             // 프로토타입 .ace-show(왼쪽 40, 위 44, 340x470) 안쪽 16px에 카드가 놓인다. 우리 무대에서는 같은 가운데 자리에 둔다.
@@ -330,7 +321,6 @@ namespace Poker_Card
 
             var hit = heroGo.AddComponent<Image>();
             hit.color = Color.clear;
-            BuildAce(_hero, size);
 
             var label = AddText("HeroLabel", parent, 20, _goldColor, FontStyle.Bold, TextAnchor.MiddleLeft);
             label.text = _heroLabel;
@@ -352,36 +342,6 @@ namespace Poker_Card
             Place(deck.rectTransform, 560f, 432f, 560f, 32f);
 
             BuildMiniCards(parent);
-        }
-
-        // 대표 카드: 흰 바탕·검은 테두리 카드에 금색 그림자. 안의 족보 캐릭터는 UiAceCharacter가 채운다.
-        private void BuildAce(RectTransform hero, Vector2 size)
-        {
-            var sprite = RuneUiKit.LoadBoxSprite(_aceSkinPath, _aceSkinLayer);
-            float shadow = _aceShadowCss * RuneUiKit.Scale;
-            var back = AddImage("AceShadow", hero, _aceShadowColor);
-            Center(back.rectTransform, size, new Vector2(shadow, -shadow));
-            back.raycastTarget = false;
-
-            var card = AddImage("AceCard", hero, Color.white);
-            Center(card.rectTransform, size, Vector2.zero);
-            card.raycastTarget = false;
-            if (sprite != null)
-            {
-                foreach (var image in new[] { back, card })
-                {
-                    image.sprite = sprite;
-                    image.type = sprite.border != Vector4.zero ? Image.Type.Sliced : Image.Type.Simple;
-                }
-
-                back.color = _aceShadowColor;
-                card.color = Color.white;
-            }
-
-            // 빛 한 점이 카드 모양 밖으로 번지지 않게 카드 그림을 가림막으로 쓴다.
-            card.gameObject.AddComponent<Mask>().showMaskGraphic = true;
-            _aceShine = AddImage("AceShine", card.rectTransform, Color.clear);
-            _aceShine.raycastTarget = false;
         }
 
         // 스페이드 효과 카드 중 낮은 숫자부터 5장을 작은 카드로 늘어놓는다.

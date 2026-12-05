@@ -34,7 +34,7 @@ namespace Poker_Card
             var size = ((RectTransform)transform).rect.size;
             _canScale = size.x <= _maxScalingSize.x && size.y <= _maxScalingSize.y
                 && GetComponent<PokerCardSlot>() == null && GetComponent<EffectCardSlotView>() == null
-                && GetComponent<UiCardTilt>() == null && GetComponent<UiAceCard>() == null;
+                && GetComponent<UiCardTilt>() == null;
 
             // 이미 빛 띠를 가진 버튼(전투의 주요 버튼)은 그대로 둔다.
             if (_canScale && _selectable is Button && GetComponent<UiButtonFx>() == null)
