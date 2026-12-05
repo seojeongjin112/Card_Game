@@ -530,6 +530,7 @@ namespace Poker_Card
         private bool _started;
         private UiEndOverlay _endOverlay;
         private UiShowdownBoard _showdown;
+        private UiHandCutIn _handCutIn;
         private UiFxLegendAwaken _awaken;
         private UiFxSpinCard _spin;
         private UiHudPanel _playerPanel;
@@ -750,6 +751,7 @@ namespace Poker_Card
             _awaken = UiFxLegendAwaken.Create((RectTransform)_fx.transform, font);
             _awaken.Impacted += OnAwakenImpact;
             _spin = UiFxSpinCard.Create((RectTransform)_fx.transform, font);
+            _handCutIn = UiHandCutIn.Create((RectTransform)_fx.transform, font);
 
             var layer = (RectTransform)_fx.transform;
             _dangerVignette = UiFxVignette.Create(layer, "DangerVignette", _dangerFalloff);
@@ -859,6 +861,11 @@ namespace Poker_Card
             if (_spin != null)
             {
                 _spin.Tick(dt);
+            }
+
+            if (_handCutIn != null)
+            {
+                _handCutIn.Tick(dt);
             }
 
 
@@ -979,6 +986,11 @@ namespace Poker_Card
                 _spin.Cancel();
             }
 
+            if (_handCutIn != null)
+            {
+                _handCutIn.Cancel();
+            }
+
             RefreshHudStatus();
             _timeline.Clear();
             _clock = 0f;
@@ -1092,10 +1104,10 @@ namespace Poker_Card
             }
 
             var handFx = FindHandFx(preview.PlayerHand.HandRank);
-            if (handFx != null && handFx.Tier >= 1)
+            if (handFx != null && handFx.HandRank != HandRank.HighCard)
             {
                 Schedule(time, () => PlayHandBanner(handFx, preview.PlayerHand));
-                time += _bannerGap;
+                time += _handCutIn != null ? _handCutIn.Duration : _bannerGap;
             }
 
             time = SchedulePassiveFlash(time, true, preview.PlayerPassives);
@@ -1317,7 +1329,11 @@ namespace Poker_Card
                 _showdown.HopMine();
             }
 
-            _fx.ShowBanner(handFx.EnglishName, string.Format(_handBannerSubFormat, hand.Name, hand.Score), handFx.Color, topTier);
+            var cards = _pokerHand != null ? _pokerHand.GetSelectedCards() : null;
+            if (_handCutIn == null || !_handCutIn.Play(handFx.HandRank, hand.Name, handFx.EnglishName, hand.Score, cards))
+            {
+                _fx.ShowBanner(handFx.EnglishName, string.Format(_handBannerSubFormat, hand.Name, hand.Score), handFx.Color, topTier);
+            }
 
             if (handFx.Tier >= _tierConfettiThreshold)
             {

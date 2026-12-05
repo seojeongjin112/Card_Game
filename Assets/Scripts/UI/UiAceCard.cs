@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -70,6 +71,8 @@ namespace Poker_Card
 
         public bool IsSpinning => _spinClock >= 0f;
 
+        public event Action Clicked;
+
         // 도는 중에 또 누르면 처음부터 다시 돌지 않게 무시한다.
         public void Spin()
         {
@@ -85,6 +88,7 @@ namespace Poker_Card
         public void OnPointerClick(PointerEventData eventData)
         {
             Spin();
+            Clicked?.Invoke();
             if (_spawner == null)
             {
                 return;

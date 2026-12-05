@@ -98,23 +98,9 @@ namespace Poker_Card
         [Header("대표 카드 ACE (프로토타입 .ace, 1440 기준 px를 무대 배율로)")]
         [SerializeField] private string _aceSkinPath = "컴포넌트/AI난이도_카드";
         [SerializeField] private string _aceSkinLayer = "pr-ai_배경";
-        [SerializeField] private string _aceIconPath = "컴포넌트/홈_대표카드";
-        [SerializeField] private string _aceIconCardName = "심판";
         [SerializeField] private Vector2 _aceSizeCss = new Vector2(308f, 438f);
-        [SerializeField] private float _acePaddingCss = 20f;
         [SerializeField] private float _aceShadowCss = 10f;
         [SerializeField] private Color _aceShadowColor = new Color(0.902f, 0.639f, 0.235f, 1f);
-        [SerializeField] private float _aceCodeFontCss = 40f;
-        [SerializeField] private float _aceTagFontCss = 12f;
-        [SerializeField] private float _aceIconCss = 130f;
-        [SerializeField] private float _aceNameFontCss = 34f;
-        [SerializeField] private float _aceDescFontCss = 13f;
-        [SerializeField] private Color _aceInk = new Color(0.067f, 0.067f, 0.067f, 1f);
-        [SerializeField] private Color _aceMuted = new Color(0.4f, 0.4f, 0.4f, 1f);
-        [SerializeField] private Color _aceDescColor = new Color(0.267f, 0.267f, 0.267f, 1f);
-        [SerializeField] private string[] _aceGradeNames = { "일반", "희귀", "영웅", "전설" };
-        [SerializeField] private string _aceActiveName = "액티브";
-        [SerializeField] private string _acePassiveName = "패시브";
         [Header("홈 카드 마우스 반응 (프로토타입 bindTilt3D 20°, .mc:hover 위로 6px · -2deg)")]
         [SerializeField] private float _homeCardTiltDegrees = 20f;
         [SerializeField] private float _miniHoverLiftCss = 6f;
@@ -314,6 +300,8 @@ namespace Poker_Card
             var spawner = UiFxSpawner.Create(contentRect, _font);
             _aceCard = _hero.gameObject.AddComponent<UiAceCard>();
             _aceCard.Initialize(_aceShine, spawner);
+            _hero.gameObject.AddComponent<UiAceCharacter>()
+                .Initialize(_aceCard, (RectTransform)_aceShine.transform.parent, _aceShine.rectTransform);
             foreach (var spin in _fanSpins)
             {
                 spin.Initialize(spawner, spin.transform.Find("Face"));
@@ -366,8 +354,7 @@ namespace Poker_Card
             BuildMiniCards(parent);
         }
 
-        // 대표 카드: 흰 바탕·검은 5px 테두리 카드에 금색 그림자, 위에는 카드 코드와 "등급 · 종류", 가운데 큰 분류 아이콘, 아래에 이름과 설명.
-        // MVP 기록이 아직 없으므로 프로토타입 기본값처럼 Q♠를 건다.
+        // 대표 카드: 흰 바탕·검은 테두리 카드에 금색 그림자. 안의 족보 캐릭터는 UiAceCharacter가 채운다.
         private void BuildAce(RectTransform hero, Vector2 size)
         {
             var sprite = RuneUiKit.LoadBoxSprite(_aceSkinPath, _aceSkinLayer);
@@ -395,65 +382,6 @@ namespace Poker_Card
             card.gameObject.AddComponent<Mask>().showMaskGraphic = true;
             _aceShine = AddImage("AceShine", card.rectTransform, Color.clear);
             _aceShine.raycastTarget = false;
-
-            var data = _effectDatabase != null ? _effectDatabase.Find(Suit.Spade, Rank.Queen) : null;
-            if (data == null)
-            {
-                return;
-            }
-
-            float scale = RuneUiKit.Scale;
-            float pad = _acePaddingCss * scale;
-            var cardRect = card.rectTransform;
-
-            int codeSize = Mathf.RoundToInt(_aceCodeFontCss * scale);
-            var code = AddText("AceCode", cardRect, codeSize, _aceMuted, FontStyle.Bold, TextAnchor.MiddleLeft);
-            code.text = EffectCardFace.GetCodeText(data);
-            PlaceTopLeft(code.rectTransform, pad, pad, size.x * 0.5f, codeSize * 1.3f);
-
-            var tag = AddText("AceTag", cardRect, Mathf.RoundToInt(_aceTagFontCss * scale), _aceMuted, FontStyle.Bold, TextAnchor.MiddleRight);
-            tag.text = _aceGradeNames[(int)data.Grade] + " · " + (data.IsActive ? _aceActiveName : _acePassiveName);
-            PlaceTopLeft(tag.rectTransform, size.x * 0.5f, pad, size.x * 0.5f - pad, codeSize * 1.3f);
-
-            int nameSize = Mathf.RoundToInt(_aceNameFontCss * scale);
-            int descSize = Mathf.RoundToInt(_aceDescFontCss * scale);
-            var desc = AddText("AceDesc", cardRect, descSize, _aceDescColor, FontStyle.Normal, TextAnchor.LowerLeft);
-            desc.horizontalOverflow = HorizontalWrapMode.Wrap;
-            desc.text = data.Description;
-            float descHeight = descSize * 2.6f;
-            PlaceTopLeft(desc.rectTransform, pad, size.y - pad - descHeight, size.x - pad * 2f, descHeight);
-
-            var name = AddText("AceName", cardRect, nameSize, _aceInk, FontStyle.Bold, TextAnchor.LowerLeft);
-            name.text = data.DisplayName;
-            float nameTop = size.y - pad - descHeight - nameSize * 1.3f;
-            PlaceTopLeft(name.rectTransform, pad, nameTop, size.x - pad * 2f, nameSize * 1.3f);
-
-            // 큰 분류 아이콘: 대표 카드용 큰 그림이 있는 카드는 그것을, 아니면 효과 카드 그림의 아이콘을 키워 쓴다.
-            var iconSprite = data.DisplayName == _aceIconCardName ? RuneUiKit.LoadBoxSprite(_aceIconPath, "ico_그래픽") : null;
-            if (iconSprite == null)
-            {
-                iconSprite = RuneUiKit.LoadBoxSprite(EffectCardFace.GetArtPath(data), "ico_그래픽");
-            }
-
-            if (iconSprite != null)
-            {
-                float iconSize = _aceIconCss * scale;
-                float artTop = pad + codeSize * 1.3f;
-                // 아이콘 그림에 이미 문양 색(검정·빨강)이 들어 있어서 색을 곱하지 않는다.
-                var icon = AddImage("AceIcon", cardRect, Color.white);
-                icon.sprite = iconSprite;
-                icon.preserveAspect = true;
-                icon.raycastTarget = false;
-                PlaceTopLeft(icon.rectTransform, (size.x - iconSize) * 0.5f, artTop + (nameTop - artTop - iconSize) * 0.5f, iconSize, iconSize);
-            }
-        }
-
-        private static void PlaceTopLeft(RectTransform rect, float left, float top, float width, float height)
-        {
-            rect.anchorMin = rect.anchorMax = new Vector2(0f, 1f);
-            rect.pivot = new Vector2(0f, 1f);
-            rect.anchoredPosition = new Vector2(left, -top);
-            rect.sizeDelta = new Vector2(width, height);
         }
 
         // 스페이드 효과 카드 중 낮은 숫자부터 5장을 작은 카드로 늘어놓는다.
